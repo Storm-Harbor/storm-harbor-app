@@ -1,7 +1,10 @@
 # Storm Harbor
 
-Public website and authenticated control panel for **Storm Harbor**, an
-open-source declarative multicloud recovery platform.
+Public product website and transitional authentication/BFF scaffold for
+**Storm Harbor**, an open-source declarative multicloud recovery project.
+
+The separate [Harbor Lens demo](https://lens.stormharbor.io) is publicly available
+with synthetic data. This repository does not run visitor recovery operations.
 
 ## Requirements
 
@@ -34,7 +37,8 @@ APIs, controllers/operators, agents, CLIs and SDKs.** The current Next.js
 authentication/BFF is a transitional scaffold awaiting a behavior-preserving Go
 migration. The public static website uses browser HTML/CSS/JavaScript and
 frontend build tools, with no Node.js production server. Production recovery
-adapters and the Go runtime are not implemented yet.
+adapters and the recovery executor are not implemented yet. The separate offline
+Go CLI alpha validates example manifests; it does not provision or restore.
 
 Technical documentation remains in English. See the
 [platform contract](https://storm-harbor.github.io/storm-harbor-control-plane/architecture/platform-contract/).
@@ -61,8 +65,10 @@ country/region requests. Technical documentation stays in English.
 
 `PAGES_BASE_PATH` selects the repository subpath (empty for a custom domain), and
 `WEBSITE_URL` sets the absolute HTTPS site URL. The `Website` workflow validates
-the existing application and exports/deploys public content after updates to
-`develop`; pull requests build and validate without deploying. GitHub Actions
+the transitional application and exports/deploys public content after updates to
+`master`; `develop` and pull requests build and validate without deploying.
+Implementation PRs target `develop`, followed by a separate manually merged
+`develop` to `master` production promotion. GitHub Actions
 dependencies are pinned by commit SHA.
 
 For `stormharbor.io`, configure the Pages custom domain after DNS points to
@@ -72,7 +78,33 @@ GitHub. The apex needs GitHub Pages A records (`185.199.108.153`,
 not provide website routing. Never put Stripe credentials or customer data in
 the static site; sponsorship links must use verified hosted payment URLs.
 
-## Product surfaces
+## Business narrative and interactive recovery story
+
+The homepage leads to the canonical Lens demo from desktop/mobile navigation,
+the hero, interactive story, availability cards and closing section. It explains
+service continuity, recovery priorities, dependencies, adoption and current
+availability in all 25 locales. See [positioning and primary research](docs/product-positioning.md).
+
+The lazy-loaded JointJS Core 4.3.5 story has normal-operation, outage and isolated
+rehearsal scenarios. Select any of six steps with the graph or native keyboard
+controls to inspect business consequences. It reflows vertically on phones and
+keeps textual inspection usable if the optional diagram chunk fails. All data,
+statuses and objectives are illustrative. No credentials or infrastructure
+operations are involved. JointJS Core is free under MPL-2.0; its unmodified
+license and source location are exported in `/third-party-notices.txt`. JointJS+
+is not included.
+
+```bash
+yarn test:website
+```
+
+Browser acceptance runs against the public static output, including localization,
+scenario/step selection, keyboard use, responsive layouts, optional-diagram
+failure and demo navigation. External navigation stubs do not qualify the Lens
+application itself. No coverage qualification is claimed for the transitional
+application.
+
+## Transitional application surfaces
 
 - `/[locale]`: public product website;
 - `/[locale]/login`, `/register`, `/verify-email`, and `/mfa`: identity flows;

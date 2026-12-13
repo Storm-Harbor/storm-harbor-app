@@ -17,6 +17,13 @@ for (const locale of locales) {
     await expect(page.locator('a[href*="ioterax.com"]')).toHaveCount(0);
     await expect(page.getByRole("heading", {level: 1})).toContainText(messages.hero.title);
     await expect(page.getByRole("heading", {name: messages.platform.title, exact: true})).toBeVisible();
+    await expect(page.getByRole("heading", {name: messages.business.title, exact: true})).toBeVisible();
+    await expect(page.getByRole("heading", {name: messages.business.availableTitle, exact: true})).toBeVisible();
+    await expect(page.locator('a[href="https://lens.stormharbor.io"]')).toHaveCount(6);
+    await page.locator("#recovery-story").scrollIntoViewIfNeeded();
+    await expect(page.getByTestId("recovery-diagram")).toHaveAttribute("data-ready", "true");
+    await expect(page.getByTestId("recovery-diagram").locator(".joint-element")).toHaveCount(6);
+    await expect(page.getByTestId("business-impact")).toContainText(messages.business.outageOutcome);
     await expect(page.getByRole("link", {name: messages.auth.signIn, exact: true})).toHaveCount(0);
     await expect(page.locator("main")).toHaveCSS("background-color", "rgb(17, 24, 32)");
     await expect(page.locator("header nav")).toBeVisible();
@@ -98,4 +105,117 @@ test("unknown and authenticated paths return 404", async ({request, baseURL}) =>
     const response = await request.get(new URL(path, baseURL).href);
     expect(response.status()).toBe(404);
   }
+});
+
+
+test("business story explains scenarios and every step without contacting infrastructure", async ({page, baseURL}, testInfo) => {
+  const messages = JSON.parse(await readFile("messages/en-GB.json", "utf8"));
+  const failures: string[] = [];
+  const external: string[] = [];
+  page.on("pageerror", error => failures.push(error.message));
+  page.on("request", request => { if (new URL(request.url()).origin !== new URL(baseURL!).origin) external.push(request.url()); });
+  await page.goto(new URL("en-GB/", baseURL).href);
+  const story = page.locator("#recovery-story");
+  await story.scrollIntoViewIfNeeded();
+  const diagram = page.getByTestId("recovery-diagram");
+  await expect(diagram).toHaveAttribute("data-ready", "true");
+  for (const scenario of ["baseline", "outage", "rehearsal"]) {
+    await story.getByRole("button", {name: messages.business[scenario], exact: true}).click();
+    await expect(page.getByTestId("business-impact")).toContainText(messages.business[`${scenario}Outcome`]);
+    await expect(diagram).toHaveAttribute("data-ready", "true");
+    await expect(diagram.locator(".joint-element")).toHaveCount(6);
+    await expect(diagram.locator('[model-id="data"]')).toContainText(messages.business[scenario === "outage" ? "blocked" : "healthy"]);
+    if (scenario === "rehearsal") await expect(diagram.locator('[model-id="target"]')).toContainText(messages.business.verified);
+  }
+  for (const step of ["service", "apps", "data", "target", "check", "evidence"]) {
+    const button = story.getByRole("button", {name: new RegExp(messages.business[step] + "$")});
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("business-impact")).toContainText(messages.business[`${step}Detail`]);
+  }
+  await diagram.locator('[model-id="data"]').click();
+  await expect(page.getByTestId("business-impact")).toContainText(messages.business.dataDetail);
+  await expect(story).toContainText(messages.business.objectives);
+  await expect(story).toContainText(messages.business.sample);
+  await story.screenshot({path: testInfo.outputPath("business-story-desktop.png")});
+  const answer = page.locator("#questions details").nth(1);
+  await answer.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(answer).toHaveAttribute("open", "");
+  await expect(answer).toContainText(messages.business.faqTwoA);
+  expect(failures).toEqual([]);
+  expect(external).toEqual([]);
+});
+
+for (const locale of ["en-GB", "ar", "he-IL", "ur-PK"]) {
+  test(`story stays readable after mobile/desktop resize in ${locale}`, async ({page, baseURL}, testInfo) => {
+    const messages = JSON.parse(await readFile(`messages/${locale}.json`, "utf8"));
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto(new URL(`${locale}/`, baseURL).href);
+    const story = page.locator("#recovery-story");
+    await story.scrollIntoViewIfNeeded();
+    const diagram = page.getByTestId("recovery-diagram");
+    await expect(diagram).toHaveAttribute("data-ready", "true");
+    await expect(diagram.locator(".joint-element")).toHaveCount(6);
+    const before = await diagram.locator('[model-id="evidence"]').boundingBox();
+    expect(before!.height).toBeGreaterThan(70);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await story.getByRole("button", {name: messages.business.rehearsal, exact: true}).click();
+    await expect(page.getByTestId("business-impact")).toContainText(messages.business.rehearsalOutcome);
+    await story.screenshot({path: testInfo.outputPath(`business-story-${locale}-mobile.png`)});
+    await page.setViewportSize({width: 1440, height: 1000});
+    await expect.poll(async () => (await diagram.boundingBox())!.height).toBe(360);
+    await expect(diagram.locator(".joint-element")).toHaveCount(6);
+    const bounds = await diagram.boundingBox();
+    for (const node of await diagram.locator(".joint-element").all()) {
+      const box = await node.boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(bounds!.x);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width);
+    }
+  });
+}
+
+for (const width of [1440, 390]) {
+  test(`Lens demo opens the canonical destination at width ${width}`, async ({page, context, baseURL}) => {
+    const messages = JSON.parse(await readFile("messages/en-GB.json", "utf8"));
+    // This stub qualifies link behavior only. Live availability is probed separately.
+    await context.route("https://lens.stormharbor.io/**", route => route.fulfill({contentType: "text/html", body: "<title>Destination fixture</title>"}));
+    await page.setViewportSize({width, height: 1000});
+    await page.goto(new URL("en-GB/", baseURL).href);
+    if (width < 1280) await page.getByRole("button", {name: messages.nav.openMenu, exact: true}).click();
+    const popupPromise = page.waitForEvent("popup");
+    await page.locator("header").getByRole("link", {name: messages.business.demo, exact: true}).filter({visible: true}).click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL("https://lens.stormharbor.io/");
+    if (width < 1280) await expect(page.locator("#mobile-navigation")).toHaveCount(0);
+    await popup.close();
+  });
+}
+
+test("public narrative remains available without JavaScript", async ({browser, baseURL}) => {
+  const context = await browser.newContext({javaScriptEnabled: false});
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL("en-GB/", baseURL).href);
+    await expect(page.locator("#get-started")).toContainText("No cloud connection or real recovery.");
+    await expect(page.locator("#recovery-story")).toContainText("Orders are interrupted");
+    await expect(page.locator('#recovery-story a[href="https://lens.stormharbor.io"]')).toBeVisible();
+  } finally { await context.close(); }
+});
+
+
+test("optional diagram failure retains accessible step inspection", async ({page, baseURL}) => {
+  const messages = JSON.parse(await readFile("messages/en-GB.json", "utf8"));
+  await page.goto(new URL("en-GB/", baseURL).href);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("storm_harbor_locale"))).toBe("en-GB");
+  const diagram = page.getByTestId("recovery-diagram");
+  await expect(diagram.locator("svg")).toHaveCount(0);
+  // React is hydrated; block only subsequent optional chunks before scrolling.
+  await page.route("**/_next/static/chunks/**", route => route.abort());
+  await page.locator("#recovery-story").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("status")).toHaveText(messages.business.unavailable);
+  await page.locator("#recovery-story").getByRole("button", {name: /Customer orders$/}).click();
+  await expect(page.getByTestId("business-impact")).toContainText(messages.business.serviceDetail);
+  await expect(page.locator('#recovery-story a[href="https://lens.stormharbor.io"]')).toBeVisible();
 });

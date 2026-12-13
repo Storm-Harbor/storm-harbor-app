@@ -3,15 +3,16 @@
 import {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 import {Brand} from "./Brand";
-import {CloseIcon, GithubIcon, MenuIcon} from "./Icons";
+import {ArrowUpRightIcon, CloseIcon, MenuIcon} from "./Icons";
 import {Link} from "@/i18n/navigation";
+import {publicLinks} from "@/lib/public-links";
 
-const githubUrl = "https://github.com/Storm-Harbor/storm-harbor-control-plane";
-const docsUrl = "https://storm-harbor.github.io/storm-harbor-control-plane/";
+const docsUrl = publicLinks.docs;
 const showAuthentication = process.env.NEXT_PUBLIC_STATIC_WEBSITE !== "true";
 
 export function Header() {
   const t = useTranslations("nav");
+  const business = useTranslations("business");
   const authT = useTranslations("auth");
   const [open, setOpen] = useState(false);
 
@@ -32,19 +33,19 @@ export function Header() {
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Brand />
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={t("primaryLabel")}>
+        <nav className="hidden items-center gap-7 xl:flex" aria-label={t("primaryLabel")}>
           {navItems.map((item) => (
             <a key={item.href} href={item.href} className="nav-link">{item.label}</a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <a href={docsUrl} target="_blank" rel="noreferrer" className="button button-ghost h-10 px-4 text-xs">
             {t("docs")}
           </a>
-          <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-light h-10 px-4 text-xs">
-            <GithubIcon className="size-4" />
-            {t("github")}
+          <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-light h-10 px-4 text-xs">
+            <ArrowUpRightIcon className="size-4" />
+            {business("demo")}
           </a>
           {showAuthentication && <Link href="/login" className="button button-primary h-10 px-4 text-xs">
             {authT("signIn")}
@@ -52,7 +53,7 @@ export function Header() {
         </div>
 
         <button
-          className="flex size-10 items-center justify-center rounded border border-white/10 text-white lg:hidden"
+          className="flex size-10 items-center justify-center rounded border border-white/10 text-white xl:hidden"
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
@@ -64,7 +65,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="absolute inset-x-0 top-[72px] min-h-[calc(100dvh-72px)] border-t border-white/10 bg-[#111820] px-5 py-8 lg:hidden">
+        <div id="mobile-navigation" className="absolute inset-x-0 top-[72px] min-h-[calc(100dvh-72px)] border-t border-white/10 bg-[#111820] px-5 py-8 xl:hidden">
           <nav className="mx-auto flex max-w-lg flex-col" aria-label={t("primaryLabel")}>
             {navItems.map((item, index) => (
               <a
@@ -79,8 +80,8 @@ export function Header() {
             ))}
             <div className="mt-8 grid grid-cols-2 gap-3">
               <a href={docsUrl} target="_blank" rel="noreferrer" className="button button-ghost">{t("docs")}</a>
-              <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-primary">
-                <GithubIcon className="size-4" />{t("github")}
+              <a href={publicLinks.lens} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="button button-primary">
+                <ArrowUpRightIcon className="size-4" />{business("demo")}
               </a>
               {showAuthentication && <Link href="/login" onClick={() => setOpen(false)} className="button button-light col-span-2">
                 {authT("signIn")}
