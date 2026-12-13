@@ -138,7 +138,7 @@ test("business story explains scenarios and every step without contacting infras
   await expect(page.getByTestId("business-impact")).toContainText(messages.business.dataDetail);
   await expect(story).toContainText(messages.business.objectives);
   await expect(story).toContainText(messages.business.sample);
-  await story.screenshot({path: testInfo.outputPath("business-story-desktop.png")});
+  await story.screenshot({path: testInfo.outputPath("business-story-desktop.png"), style: "header, .skip-link { visibility: hidden !important; }"});
   const answer = page.locator("#questions details").nth(1);
   await answer.locator("summary").focus();
   await page.keyboard.press("Enter");
@@ -158,12 +158,20 @@ for (const locale of ["en-GB", "ar", "he-IL", "ur-PK"]) {
     const diagram = page.getByTestId("recovery-diagram");
     await expect(diagram).toHaveAttribute("data-ready", "true");
     await expect(diagram.locator(".joint-element")).toHaveCount(6);
+    for (const node of await diagram.locator(".joint-element").all()) {
+      const rect = await node.locator("rect").boundingBox();
+      for (const text of await node.locator("text").all()) {
+        const box = await text.boundingBox();
+        expect(box!.x).toBeGreaterThanOrEqual(rect!.x - 1);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(rect!.x + rect!.width + 1);
+      }
+    }
     const before = await diagram.locator('[model-id="evidence"]').boundingBox();
     expect(before!.height).toBeGreaterThan(70);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await story.getByRole("button", {name: messages.business.rehearsal, exact: true}).click();
     await expect(page.getByTestId("business-impact")).toContainText(messages.business.rehearsalOutcome);
-    await story.screenshot({path: testInfo.outputPath(`business-story-${locale}-mobile.png`)});
+    await story.screenshot({path: testInfo.outputPath(`business-story-${locale}-mobile.png`), style: "header, .skip-link { visibility: hidden !important; }"});
     await page.setViewportSize({width: 1440, height: 1000});
     await expect.poll(async () => (await diagram.boundingBox())!.height).toBe(360);
     await expect(diagram.locator(".joint-element")).toHaveCount(6);

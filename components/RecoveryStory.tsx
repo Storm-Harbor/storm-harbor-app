@@ -69,8 +69,8 @@ export function RecoveryStory() {
               markup: [{tagName: "rect", selector: "body"}, {tagName: "text", selector: "label"}, {tagName: "text", selector: "status"}],
               attrs: {
                 body: {width: "calc(w)", height: "calc(h)", rx: 5, ry: 5, fill: step === selected ? "#1c3150" : "#152131", stroke: step === selected ? "#dbeafe" : color, strokeWidth: step === selected ? 2 : 1, cursor: "pointer"},
-                label: {textWrap: {text: labels[index], width: nodeWidth - 28, height: 44}, x: direction === "rtl" ? nodeWidth - 14 : 14, y: 17, textAnchor: direction === "rtl" ? "end" : "start", textVerticalAnchor: "top", fontSize: 14, fontFamily: "system-ui, sans-serif", fontWeight: 600, fill: "#f1f5f9", style: {direction}, cursor: "pointer"},
-                status: {text: stateLabels[index], x: direction === "rtl" ? nodeWidth - 14 : 14, y: 72, textAnchor: direction === "rtl" ? "end" : "start", fontSize: 11, fontFamily: "system-ui, sans-serif", fill: color, style: {direction}, cursor: "pointer"},
+                label: {textWrap: {text: labels[index], width: nodeWidth - 28, height: 44}, x: direction === "rtl" ? nodeWidth - 14 : 14, y: 17, textAnchor: "start", textVerticalAnchor: "top", fontSize: 14, fontFamily: "system-ui, sans-serif", fontWeight: 600, fill: "#f1f5f9", style: {direction}, cursor: "pointer"},
+                status: {text: stateLabels[index], x: direction === "rtl" ? nodeWidth - 14 : 14, y: 72, textAnchor: "start", fontSize: 11, fontFamily: "system-ui, sans-serif", fill: color, style: {direction}, cursor: "pointer"},
               },
             });
           });
@@ -93,6 +93,7 @@ export function RecoveryStory() {
         cleanup = () => { resize.disconnect(); paper.remove(); graph.clear(); delete element.dataset.ready; };
         resize.observe(element);
         render();
+        setFailed(false);
         element.dataset.ready = "true";
       } catch {
         cleanup();
@@ -137,8 +138,8 @@ export function RecoveryStory() {
               </div>
             </div>
             <dl className="mt-7 space-y-4 border-t border-white/10 pt-5">
-              <div><dt className="text-xs leading-5 text-slate-400">{t("rto")}</dt><dd className="mt-1 font-mono text-xl text-white">60 min</dd></div>
-              <div><dt className="text-xs leading-5 text-slate-400">{t("rpo")}</dt><dd className="mt-1 font-mono text-xl text-white">15 min</dd></div>
+              <div><dt className="text-xs leading-5 text-slate-400">{t("rto")}</dt><dd className="mt-1 font-mono text-xl text-white"><bdi dir="ltr">60 min</bdi></dd></div>
+              <div><dt className="text-xs leading-5 text-slate-400">{t("rpo")}</dt><dd className="mt-1 font-mono text-xl text-white"><bdi dir="ltr">15 min</bdi></dd></div>
             </dl>
             <p className="mt-4 text-xs leading-5 text-slate-400">{t("objectives")}</p>
           </aside>
