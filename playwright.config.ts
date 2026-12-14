@@ -7,6 +7,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,
   retries: 0,
+  // Cold browser startup shares this budget; assertions retain their 5-second bound.
+  timeout: 60_000,
   reporter: "list",
   use: {
     baseURL: `http://127.0.0.1:4173${basePath}/`,

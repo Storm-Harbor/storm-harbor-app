@@ -15,10 +15,12 @@ import {
   RouteIcon,
   ShieldCheckIcon,
 } from "./Icons";
+import {RecoveryStory} from "./RecoveryStory";
+import {publicLinks} from "@/lib/public-links";
 import {ProductDashboard} from "./ProductDashboard";
 
-const githubUrl = "https://github.com/Storm-Harbor/storm-harbor-control-plane";
-const docsUrl = "https://storm-harbor.github.io/storm-harbor-control-plane/";
+const githubUrl = publicLinks.github;
+const docsUrl = publicLinks.docs;
 const licenseUrl = "https://www.apache.org/licenses/LICENSE-2.0";
 
 function SectionHeading({eyebrow, title, body, align = "left"}: {eyebrow: string; title: string; body?: string; align?: "left" | "center"}) {
@@ -61,11 +63,11 @@ export function HomePage() {
 
         <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-16 px-5 py-20 sm:px-8 lg:grid-cols-[.93fr_1.07fr] lg:px-12 lg:py-24">
           <div className="max-w-[680px]">
-            <div className="mb-8 inline-flex items-center gap-3 rounded-sm border border-blue-400/20 bg-blue-400/[0.07] px-3 py-2">
+            <div className="mb-8 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-blue-400/20 bg-blue-400/[0.07] px-3 py-2">
               <span className="status-pulse size-1.5 rounded-full bg-blue-400" />
               <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-300">{t("hero.eyebrow")}</span>
-              <span className="h-3 w-px bg-blue-300/20" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">{t("hero.status")}</span>
+              <span className="hidden h-3 w-px bg-blue-300/20 sm:block" />
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">{t("hero.status")}</span>
             </div>
 
             <h1 className="max-w-[12ch] text-[clamp(3.6rem,7.3vw,7.2rem)] font-semibold leading-[.9] tracking-[-0.075em] text-white">
@@ -76,8 +78,8 @@ export function HomePage() {
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#product" className="button button-primary h-13 px-6">
-                {t("hero.primaryCta")}<ArrowRightIcon className="size-4" />
+              <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-primary h-13 px-6">
+                {t("business.demo")}<ArrowRightIcon className="size-4" />
               </a>
               <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-ghost h-13 px-6">
                 <GithubIcon className="size-4" />{t("hero.secondaryCta")}
@@ -147,8 +149,10 @@ export function HomePage() {
         </div>
       </section>
 
+      <RecoveryStory />
+
       <section id="capabilities" className="section-shell border-b border-white/10 bg-[#111820]">
-        <SectionHeading eyebrow={t("capabilities.eyebrow")} title={t("capabilities.title")} body={t("capabilities.body")} />
+        <SectionHeading eyebrow={t("business.planned")} title={t("capabilities.title")} body={t("capabilities.body")} />
         <div className="mt-16 grid gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 lg:grid-cols-3">
           {capabilityCards.map(({number, icon: Icon, title, body, tag}) => (
             <article key={number} className="capability-card group relative bg-[#151e28] p-7 sm:p-9">
@@ -165,25 +169,22 @@ export function HomePage() {
       </section>
 
       <section className="section-shell border-b border-white/10 bg-[#151e28]">
-        <div className="grid items-center gap-14 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
-          <div>
-            <SectionHeading eyebrow={t("readiness.eyebrow")} title={t("readiness.title")} body={t("readiness.body")} />
-            <div className="mt-8 space-y-4">
-              {[t("readiness.pointOne"), t("readiness.pointTwo"), t("readiness.pointThree")].map((point) => (
-                <div key={point} className="flex gap-3 border-t border-white/10 pt-4 text-sm text-slate-300">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-blue-400" />{point}
-                </div>
-              ))}
-            </div>
-          </div>
-          <ProductDashboard />
+        <SectionHeading eyebrow={t("business.planned")} title={t("business.outcomesTitle")} />
+        <div className="mt-12 grid gap-8 lg:grid-cols-3">
+          {["One", "Two", "Three"].map((number, index) => (
+            <article key={number} className="border-t border-blue-400/40 pt-6">
+              <span className="font-mono text-xs text-blue-300">0{index + 1}</span>
+              <h3 className="mt-6 text-xl font-semibold text-white">{t(`business.outcome${number}Title`)}</h3>
+              <p className="mt-4 text-sm leading-7 text-slate-400">{t(`business.outcome${number}Body`)}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section id="architecture" className="section-shell relative border-b border-white/10 bg-[#f4f6f8] text-[#1d232a]">
         <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative">
-          <SectionHeading eyebrow={t("architecture.eyebrow")} title={t("architecture.title")} body={t("architecture.body")} align="center" />
+          <SectionHeading eyebrow={t("business.planned")} title={t("architecture.title")} body={t("architecture.body")} align="center" />
 
           <div className="architecture-flow mt-16 grid gap-4 lg:grid-cols-[1fr_40px_1.2fr_40px_1fr_40px_1fr] lg:items-stretch lg:gap-0">
             {[
@@ -215,7 +216,7 @@ export function HomePage() {
       </section>
 
       <section className="section-shell border-b border-white/10 bg-[#111820]">
-        <SectionHeading eyebrow={t("principles.eyebrow")} title={t("principles.title")} body={t("principles.body")} />
+        <SectionHeading eyebrow={t("business.planned")} title={t("principles.title")} body={t("principles.body")} />
         <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map(({icon: Icon, title, body}) => (
             <article key={title} className="border-t border-blue-400/50 pt-6">
@@ -239,6 +240,42 @@ export function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="get-started" className="section-shell border-b border-white/10 bg-[#111820]">
+        <SectionHeading eyebrow={t("business.now")} title={t("business.availableTitle")} body={t("business.availableBody")} />
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {[
+            {title: "lensTitle", body: "lensBody", status: "now", link: publicLinks.lens, cta: "demo"},
+            {title: "cliTitle", body: "cliBody", status: "now", link: publicLinks.cli, cta: "cli"},
+            {title: "runtimeTitle", body: "runtimeBody", status: "later", link: publicLinks.roadmap, cta: "roadmap"},
+          ].map(card => <article key={card.title} className="flex flex-col rounded border border-white/10 bg-[#151e28] p-7">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-blue-300">{t(`business.${card.status}`)}</span>
+            <h3 className="mt-5 text-xl font-semibold text-white">{t(`business.${card.title}`)}</h3>
+            <p className="mb-7 mt-4 flex-1 text-sm leading-7 text-slate-400">{t(`business.${card.body}`)}</p>
+            <a href={card.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-200 hover:text-white">{t(`business.${card.cta}`)}<ArrowUpRightIcon className="size-4 shrink-0" /></a>
+          </article>)}
+        </div>
+        <div className="mt-20 border-t border-white/10 pt-12">
+          <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white">{t("business.adoptTitle")}</h2>
+          <ol className="mt-10 grid gap-8 lg:grid-cols-3">
+            {["One", "Two", "Three"].map((number, index) => <li key={number} className="border-s border-blue-400/40 ps-6">
+              <span className="font-mono text-xs text-blue-300">0{index + 1}</span>
+              <h3 className="mt-4 text-lg font-semibold text-white">{t(`business.adopt${number}Title`)}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">{t(`business.adopt${number}Body`)}</p>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section id="questions" className="section-shell border-b border-white/10 bg-[#151e28]">
+        <h2 className="section-title">{t("business.faqTitle")}</h2>
+        <div className="mt-10 max-w-4xl">
+          {["One", "Two", "Three"].map(number => <details key={number} className="border-t border-white/10 py-6">
+            <summary className="cursor-pointer text-lg font-semibold text-white">{t(`business.faq${number}Q`)}</summary>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">{t(`business.faq${number}A`)}</p>
+          </details>)}
         </div>
       </section>
 
@@ -271,8 +308,8 @@ export function HomePage() {
           <h2 className="mx-auto max-w-[15ch] text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[.98] tracking-[-0.06em] text-white">{t("finalCta.title")}</h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">{t("finalCta.body")}</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={docsUrl} target="_blank" rel="noreferrer" className="button button-primary h-13 px-6">{t("finalCta.docs")}<ArrowUpRightIcon className="size-4" /></a>
-            <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-ghost h-13 px-6"><GithubIcon className="size-4" />{t("finalCta.github")}</a>
+            <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-primary h-13 px-6">{t("business.demo")}<ArrowUpRightIcon className="size-4" /></a>
+            <a href={docsUrl} target="_blank" rel="noreferrer" className="button button-ghost h-13 px-6">{t("finalCta.docs")}</a>
           </div>
         </div>
       </section>
@@ -285,6 +322,7 @@ export function HomePage() {
               <p className="mt-5 max-w-md text-xs leading-6 text-slate-500">{t("footer.tagline")}</p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-400">
+              <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="hover:text-white">{t("business.demo")}</a>
               <a href={docsUrl} target="_blank" rel="noreferrer" className="hover:text-white">{t("nav.docs")}</a>
               <a href={`${docsUrl}community/sponsorship/`} target="_blank" rel="noreferrer" className="hover:text-white">{t("nav.support")}</a>
               <a href={githubUrl} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>

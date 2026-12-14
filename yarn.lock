@@ -753,6 +753,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@joint/core@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@joint/core@npm:4.3.5"
+  checksum: 10c0/01740178adb929d6c3cca40d8ac5f3d4ee423e626590cd1e0e3bf465d019e53da0b8e12c834ee9596cd31941c4b24cb5d53efc7643fca32bd51803ecc2298fed
+  languageName: node
+  linkType: hard
+
 "@jridgewell/gen-mapping@npm:^0.3.12, @jridgewell/gen-mapping@npm:^0.3.5":
   version: 0.3.13
   resolution: "@jridgewell/gen-mapping@npm:0.3.13"
@@ -5256,6 +5263,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "storm-harbor-app@workspace:."
   dependencies:
+    "@joint/core": "npm:4.3.5"
     "@playwright/test": "npm:1.65.0"
     "@radix-ui/react-dropdown-menu": "npm:2.1.24"
     "@tailwindcss/postcss": "npm:4.3.3"

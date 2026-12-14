@@ -15,7 +15,9 @@ siteUrl.pathname = `${siteUrl.pathname.replace(/\/$/, "")}/`;
 if (siteUrl.protocol !== "https:") throw new Error("WEBSITE_URL must use HTTPS");
 
 await mkdir(resolve(root, "website/public"), {recursive: true});
-await cp(resolve(root, "public/logo.png"), resolve(root, "website/public/logo.png"));
+for (const asset of ["logo.png", "third-party-notices.txt"]) {
+  await cp(resolve(root, "public", asset), resolve(root, "website/public", asset));
+}
 const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build", ".", "--webpack"], {
   cwd: resolve(root, "website"),
   stdio: "inherit",
@@ -48,7 +50,7 @@ const languageLinks = await Promise.all(locales.map(async (locale) => {
 }));
 await writeFile(resolve(output, "index.html"), `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storm Harbor</title>
-<meta name="description" content="Declarative multicloud recovery for private projects."><link rel="icon" href="${basePath}/logo.png">
+<meta name="description" content="An open-source recovery control plane in development. Explore the Harbor Lens demo."><link rel="icon" href="${basePath}/logo.png">
 <style>body{font:1rem system-ui;background:#111820;color:#fff;max-width:40rem;margin:12vh auto;padding:2rem}a{color:#84a7ef}li{margin:.7rem 0}</style></head>
 <body><h1>Storm Harbor</h1><p>${defaultMessages.language.choose}</p><ul>${languageLinks.join("")}</ul>
 <script>(()=>{const locales=${JSON.stringify(locales)};const matchBrowserLocale=${matchBrowserLocale.toString()};let saved;try{saved=localStorage.getItem(${JSON.stringify(localeStorageKey)})}catch{}const browser=navigator.languages||[navigator.language];const preferred=locales.includes(saved)?saved:browser.map(matchBrowserLocale).find(Boolean)||${JSON.stringify(defaultLocale)};location.replace(${JSON.stringify(basePath)}+'/'+preferred+'/'+location.search+location.hash)})();</script>

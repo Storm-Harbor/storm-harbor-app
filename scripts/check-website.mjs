@@ -11,6 +11,7 @@ assert.ok(files.includes("404.html"), "unknown routes must have a real 404 page"
 assert.ok(files.includes("sitemap.xml"));
 assert.ok(files.includes("robots.txt"));
 assert.ok(files.includes(".nojekyll"));
+assert.ok(files.includes("third-party-notices.txt"), "JointJS license must accompany the static bundle");
 assert.ok(!files.some(file => /(^|[/\\])(api|console|login|register|mfa|verify-email)([/\\.]|$)/.test(file)), "private and authentication routes must not be exported");
 for (const locale of locales) {
   const html = await readFile(resolve(output, locale, "index.html"), "utf8");
@@ -19,6 +20,10 @@ for (const locale of locales) {
   assert.ok(!/iot\.?erax|ioterax\.com/i.test(html), `${locale}: corporate attribution must not be exported`);
   for (const alternate of locales) {
     assert.ok(html.includes(`hrefLang="${alternate}"`) || html.includes(`hreflang="${alternate}"`), `${locale}: missing alternate ${alternate}`);
+  }
+  assert.ok(html.includes('href="https://lens.stormharbor.io"'), `${locale}: canonical Lens demo link must be rendered`);
+  for (const section of ["recovery-story", "get-started", "questions"]) {
+    assert.ok(html.includes(`id="${section}"`), `${locale}: missing product journey ${section}`);
   }
   assert.ok(html.includes("Storm Harbor") && html.includes("DigitalOcean"), `${locale}: product and multicloud content must be rendered`);
   assert.ok(!/href="[^"]*\/(login|console)(\/|\")/.test(html), `${locale}: public site must not advertise unavailable authentication`);
