@@ -42,7 +42,8 @@ button {
 
 a:focus-visible,
 button:focus-visible,
-[role="menuitem"]:focus-visible {
+[role="menuitem"]:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--storm-blue-light);
   outline-offset: 3px;
 }
@@ -617,3 +618,16 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* JointJS Core supplies the SVG model. Keep the public story readable at phone widths. */
+.recovery-diagram {
+  width: 100%; min-height: 360px; direction: ltr;
+  background-image: radial-gradient(rgba(132, 167, 239, .13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.recovery-diagram svg { display: block; overflow: visible; }
+@media (max-width: 639px) {
+  .recovery-diagram { min-height: 650px; }
+}
+
+.hero-section h1 { overflow-wrap: anywhere; hyphens: auto; }
