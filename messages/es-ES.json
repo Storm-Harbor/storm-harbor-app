@@ -45,6 +45,9 @@
     "support": "Apoya el proyecto"
   },
   "hero": {
+    "businessValue": "Storm Harbor ayuda a tu empresa a ensayar cómo recuperarse de una interrupción para volver a operar antes y reducir el impacto en clientes e ingresos.",
+    "pauseScenarios": "Pausar la rotación de imágenes",
+    "playScenarios": "Reanudar la rotación de imágenes",
     "eyebrow": "Preparación continua para DR en open source",
     "status": "Demo disponible · motor en desarrollo",
     "title": "Planifica la recuperación.",

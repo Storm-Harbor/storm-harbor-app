@@ -15,8 +15,8 @@ siteUrl.pathname = `${siteUrl.pathname.replace(/\/$/, "")}/`;
 if (siteUrl.protocol !== "https:") throw new Error("WEBSITE_URL must use HTTPS");
 
 await mkdir(resolve(root, "website/public"), {recursive: true});
-for (const asset of ["logo.png", "third-party-notices.txt"]) {
-  await cp(resolve(root, "public", asset), resolve(root, "website/public", asset));
+for (const asset of ["logo.png", "third-party-notices.txt", "lens-previews"]) {
+  await cp(resolve(root, "public", asset), resolve(root, "website/public", asset), {recursive: true});
 }
 const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build", ".", "--webpack"], {
   cwd: resolve(root, "website"),

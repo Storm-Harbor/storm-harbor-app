@@ -45,6 +45,9 @@
     "support": "Soutenir le projet"
   },
   "hero": {
+    "businessValue": "Storm Harbor aide votre entreprise à s’entraîner à reprendre son activité après une interruption, pour redémarrer plus vite et limiter les conséquences pour vos clients et votre chiffre d’affaires.",
+    "pauseScenarios": "Mettre le défilement en pause",
+    "playScenarios": "Reprendre le défilement",
     "eyebrow": "Préparation continue au DR en open source",
     "status": "Démo disponible · moteur en développement",
     "title": "Préparer la reprise.",

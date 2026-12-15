@@ -45,6 +45,9 @@
     "support": "Support the project"
   },
   "hero": {
+    "businessValue": "Storm Harbor helps your company rehearse how it would recover from a disruption, so you can get back to business faster and limit the impact on customers and revenue.",
+    "pauseScenarios": "Pause preview rotation",
+    "playScenarios": "Resume preview rotation",
     "eyebrow": "Open-source continuous DR readiness",
     "status": "Live demo · runtime in development",
     "title": "Plan recovery.",

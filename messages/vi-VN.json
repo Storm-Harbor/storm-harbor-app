@@ -45,6 +45,9 @@
     "support": "Ủng hộ dự án"
   },
   "hero": {
+    "businessValue": "Storm Harbor giúp doanh nghiệp của bạn diễn tập khôi phục sau gián đoạn để sớm hoạt động trở lại và giảm tác động đến khách hàng cũng như doanh thu.",
+    "pauseScenarios": "Tạm dừng chuyển ảnh",
+    "playScenarios": "Tiếp tục chuyển ảnh",
     "eyebrow": "Mã nguồn mở cho khả năng sẵn sàng khôi phục liên tục",
     "status": "Demo có sẵn · bộ máy đang phát triển",
     "title": "Lập kế hoạch khôi phục.",

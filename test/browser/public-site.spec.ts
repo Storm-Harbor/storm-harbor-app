@@ -16,6 +16,7 @@ for (const locale of locales) {
     await expect(page.locator("body")).not.toContainText(/iot\.?erax/i);
     await expect(page.locator('a[href*="ioterax.com"]')).toHaveCount(0);
     await expect(page.getByRole("heading", {level: 1})).toContainText(messages.hero.title);
+    await expect(page.locator(".hero-section h1 + p")).toHaveText(messages.hero.businessValue);
     await expect(page.getByRole("heading", {name: messages.platform.title, exact: true})).toBeVisible();
     await expect(page.getByRole("heading", {name: messages.business.title, exact: true})).toBeVisible();
     await expect(page.getByRole("heading", {name: messages.business.availableTitle, exact: true})).toBeVisible();
@@ -32,6 +33,47 @@ for (const locale of locales) {
     expect(failures).toEqual([]);
   });
 }
+
+test("hero presents three local previews and their rotation can be paused", async ({page, baseURL}) => {
+  const messages = JSON.parse(await readFile("messages/en-GB.json", "utf8"));
+  await page.clock.install();
+  await page.goto(new URL("en-GB/", baseURL).href);
+  const preview = page.getByRole("figure", {name: messages.dashboard.ariaLabel});
+  const images = preview.locator("img");
+  await expect(images).toHaveCount(3);
+  await expect.poll(() => images.evaluateAll(nodes => nodes.every(node => {
+    const image = node as HTMLImageElement;
+    return image.complete && image.naturalWidth > 0 && new URL(image.src).origin === location.origin;
+  }))).toBe(true);
+  await expect(images.nth(0)).toHaveAttribute("data-active", "true");
+  await page.clock.runFor(7200);
+  await expect(images.nth(1)).toHaveAttribute("data-active", "true");
+  await preview.getByRole("button", {name: messages.hero.pauseScenarios}).click();
+  await page.getByRole("heading", {level: 1}).click();
+  await page.clock.fastForward(8000);
+  await expect(images.nth(1)).toHaveAttribute("data-active", "true");
+  const evidence = preview.getByRole("button", {name: messages.business.evidence, exact: true});
+  await evidence.focus();
+  await evidence.press("Enter");
+  await expect(evidence).toHaveAttribute("aria-pressed", "true");
+  await expect(images.nth(2)).toHaveAttribute("data-active", "true");
+});
+
+test("hero keeps manual selection with reduced motion on mobile", async ({page, baseURL}) => {
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.setViewportSize({width: 390, height: 844});
+  await page.clock.install();
+  await page.goto(new URL("ar/", baseURL).href);
+  const preview = page.locator(".hero-scenarios");
+  const images = preview.locator("img");
+  await page.clock.runFor(8000);
+  await expect(images.first()).toHaveAttribute("data-active", "true");
+  await expect(preview.locator(".hero-scenarios-playback")).toBeHidden();
+  await preview.getByRole("button").nth(1).click();
+  await expect(images.nth(1)).toHaveAttribute("data-active", "true");
+  await expect(images.nth(1)).toHaveCSS("transition-property", "none");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 
 test("language selection works on static hosting and explicit URLs override stored preferences", async ({page, baseURL}) => {
   const english = JSON.parse(await readFile("messages/en-GB.json", "utf8"));

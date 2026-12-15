@@ -17,7 +17,7 @@ import {
 } from "./Icons";
 import {RecoveryStory} from "./RecoveryStory";
 import {publicLinks} from "@/lib/public-links";
-import {ProductDashboard} from "./ProductDashboard";
+import {HeroScenarios} from "./HeroScenarios";
 
 const githubUrl = publicLinks.github;
 const docsUrl = publicLinks.docs;
@@ -56,13 +56,13 @@ export function HomePage() {
 
   return (
     <main className="overflow-hidden bg-[#111820] text-slate-300">
-      <section className="hero-section relative flex min-h-[900px] items-center overflow-hidden border-b border-white/10 pt-[72px] lg:min-h-[860px]">
+      <section className="hero-section relative flex items-center overflow-hidden border-b border-white/10 pt-[72px] lg:min-h-[860px]">
         <div className="pointer-events-none absolute inset-0 opacity-70"><GraphBackground /></div>
         <div className="hero-grid pointer-events-none absolute inset-0" />
         <div className="hero-glow pointer-events-none absolute inset-0" />
 
-        <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-16 px-5 py-20 sm:px-8 lg:grid-cols-[.93fr_1.07fr] lg:px-12 lg:py-24">
-          <div className="max-w-[680px]">
+        <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[.93fr_1.07fr] lg:gap-8 lg:px-12 lg:py-24">
+          <div className="relative z-10 min-w-0 max-w-[680px]">
             <div className="mb-8 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-blue-400/20 bg-blue-400/[0.07] px-3 py-2">
               <span className="status-pulse size-1.5 rounded-full bg-blue-400" />
               <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-300">{t("hero.eyebrow")}</span>
@@ -73,7 +73,10 @@ export function HomePage() {
             <h1 className="max-w-[12ch] text-[clamp(3.6rem,7.3vw,7.2rem)] font-semibold leading-[.9] tracking-[-0.075em] text-white">
               {t("hero.title")} <span className="text-gradient-blue">{t("hero.titleAccent")}</span>
             </h1>
-            <p className="mt-8 max-w-[620px] text-lg leading-relaxed text-slate-400 sm:text-xl">
+            <p className="hero-business-value mt-7 max-w-[39ch] border-s-2 border-blue-400 ps-4 text-pretty text-lg font-medium leading-snug text-white sm:ps-5 sm:text-2xl">
+              {t("hero.businessValue")}
+            </p>
+            <p className="mt-5 max-w-[620px] text-base leading-relaxed text-slate-400 sm:text-lg">
               {t("hero.body")}
             </p>
 
@@ -93,10 +96,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[690px] lg:mx-0">
-            <div className="absolute -inset-8 bg-blue-500/10 blur-3xl" />
-            <ProductDashboard />
-          </div>
+          <HeroScenarios />
         </div>
       </section>
 

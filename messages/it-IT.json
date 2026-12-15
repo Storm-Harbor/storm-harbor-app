@@ -45,6 +45,9 @@
     "support": "Sostieni il progetto"
   },
   "hero": {
+    "businessValue": "Storm Harbor aiuta la tua azienda a simulare il ripristino dopo un’interruzione, per riprendere prima l’attività e limitare l’impatto su clienti e ricavi.",
+    "pauseScenarios": "Metti in pausa la rotazione delle immagini",
+    "playScenarios": "Riprendi la rotazione delle immagini",
     "eyebrow": "Preparazione continua al DR open source",
     "status": "Demo disponibile · motore in sviluppo",
     "title": "Pianifica il ripristino.",
