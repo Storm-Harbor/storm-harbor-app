@@ -45,6 +45,9 @@
     "support": "Wesprzyj projekt"
   },
   "hero": {
+    "businessValue": "Storm Harbor pomaga Twojej firmie przećwiczyć powrót do działania po zakłóceniu, by szybciej wznowić pracę i ograniczyć wpływ na klientów oraz przychody.",
+    "pauseScenarios": "Wstrzymaj zmianę obrazów",
+    "playScenarios": "Wznów zmianę obrazów",
     "eyebrow": "Otwarta platforma ciągłej gotowości do odtwarzania",
     "status": "Demo dostępne · silnik w rozwoju",
     "title": "Planuj odtwarzanie.",

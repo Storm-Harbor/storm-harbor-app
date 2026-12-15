@@ -45,6 +45,9 @@
     "support": "Dukung proyek"
   },
   "hero": {
+    "businessValue": "Storm Harbor membantu perusahaan Anda berlatih memulihkan operasi setelah gangguan, sehingga bisnis bisa berjalan kembali lebih cepat dan dampak terhadap pelanggan serta pendapatan dapat dibatasi.",
+    "pauseScenarios": "Jeda pergantian gambar",
+    "playScenarios": "Lanjutkan pergantian gambar",
     "eyebrow": "Kesiapan pemulihan berkelanjutan dengan sumber terbuka",
     "status": "Demo tersedia · mesin dikembangkan",
     "title": "Rencanakan pemulihan.",

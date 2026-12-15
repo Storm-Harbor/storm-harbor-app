@@ -45,6 +45,9 @@
     "support": "Apoie o projeto"
   },
   "hero": {
+    "businessValue": "O Storm Harbor ajuda a sua empresa a ensaiar a recuperação antes de uma crise, para retomar a atividade mais depressa e reduzir o impacto nos clientes e nas receitas.",
+    "pauseScenarios": "Pausar a rotação das imagens",
+    "playScenarios": "Retomar a rotação das imagens",
     "eyebrow": "Preparação contínua para DR em open source",
     "status": "Demo disponível · runtime em desenvolvimento",
     "title": "Planeie a recuperação.",

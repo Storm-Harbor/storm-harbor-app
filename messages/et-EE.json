@@ -45,6 +45,9 @@
     "support": "Toeta projekti"
   },
   "hero": {
+    "businessValue": "Storm Harbor aitab teie ettevõttel harjutada häirest taastumist, et töö kiiremini taastada ning vähendada mõju klientidele ja tulule.",
+    "pauseScenarios": "Peata piltide vaheldumine",
+    "playScenarios": "Jätka piltide vaheldumist",
     "eyebrow": "Avatud lähtekoodiga pidev taastevalmidus",
     "status": "Demo saadaval · mootor arendamisel",
     "title": "Plaani taastamist.",
