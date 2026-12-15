@@ -45,6 +45,9 @@
     "support": "Projeyi destekle"
   },
   "hero": {
+    "businessValue": "Storm Harbor, şirketinizin bir kesintiden sonra toparlanmayı prova etmesine yardımcı olur. Böylece faaliyetlerinize daha hızlı dönebilir, müşterileriniz ve geliriniz üzerindeki etkiyi azaltabilirsiniz.",
+    "pauseScenarios": "Görsel geçişlerini duraklat",
+    "playScenarios": "Görsel geçişlerini sürdür",
     "eyebrow": "Açık kaynaklı sürekli kurtarma hazırlığı",
     "status": "Canlı demo · motor geliştiriliyor",
     "title": "Kurtarmayı planlayın.",

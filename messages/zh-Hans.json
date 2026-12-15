@@ -45,6 +45,9 @@
     "support": "支持项目"
   },
   "hero": {
+    "businessValue": "Storm Harbor 帮助您的企业演练如何从业务中断中恢复，以便更快恢复运营，并减轻对客户和营收的影响。",
+    "pauseScenarios": "暂停预览轮播",
+    "playScenarios": "继续预览轮播",
     "eyebrow": "开源的持续灾难恢复就绪平台",
     "status": "演示已上线 · 引擎开发中",
     "title": "规划恢复。",

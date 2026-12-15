@@ -45,6 +45,9 @@
     "support": "Projekt unterstützen"
   },
   "hero": {
+    "businessValue": "Storm Harbor hilft Ihrem Unternehmen, die Wiederaufnahme des Betriebs nach einer Unterbrechung zu üben, damit Sie schneller weiterarbeiten und die Folgen für Kunden und Umsatz begrenzen können.",
+    "pauseScenarios": "Bildwechsel pausieren",
+    "playScenarios": "Bildwechsel fortsetzen",
     "eyebrow": "Kontinuierliche Open-Source-DR-Bereitschaft",
     "status": "Live-Demo · Engine in Entwicklung",
     "title": "Wiederherstellung planen.",

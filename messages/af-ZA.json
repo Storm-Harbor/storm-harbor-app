@@ -45,6 +45,9 @@
     "support": "Ondersteun die projek"
   },
   "hero": {
+    "businessValue": "Storm Harbor help jou onderneming om herstel ná ’n onderbreking in te oefen, sodat jy vinniger weer aan die werk kan kom en die impak op kliënte en inkomste kan beperk.",
+    "pauseScenarios": "Onderbreek die beeldwisseling",
+    "playScenarios": "Hervat die beeldwisseling",
     "eyebrow": "Oopbron vir deurlopende herstelgereedheid",
     "status": "Demo beskikbaar · enjin in ontwikkeling",
     "title": "Beplan herstel.",

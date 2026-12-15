@@ -45,6 +45,9 @@
     "support": "프로젝트 후원"
   },
   "hero": {
+    "businessValue": "Storm Harbor는 기업이 업무 중단에 대비해 복구를 미리 연습하도록 돕습니다. 이를 통해 운영을 더 빨리 재개하고 고객과 매출에 미치는 영향을 줄일 수 있습니다.",
+    "pauseScenarios": "미리보기 전환 일시 중지",
+    "playScenarios": "미리보기 전환 다시 시작",
     "eyebrow": "오픈 소스 기반의 지속적인 복구 준비",
     "status": "데모 공개 · 엔진 개발 중",
     "title": "복구를 계획하세요.",
