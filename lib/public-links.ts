@@ -1,4 +1,5 @@
 export const publicLinks = {
+  email: "hello@stormharbor.io",
   lens: "https://lens.stormharbor.io",
   github: "https://github.com/Storm-Harbor/storm-harbor-control-plane",
   docs: "https://storm-harbor.github.io/storm-harbor-control-plane/",
