@@ -15,6 +15,10 @@ for (const locale of locales) {
     await expect(page.locator("html")).toHaveAttribute("dir", localeDirection(locale));
     await expect(page.locator("body")).not.toContainText(/iot\.?erax/i);
     await expect(page.locator('a[href*="ioterax.com"]')).toHaveCount(0);
+    const contact = page.locator("footer").getByRole("link", {name: "hello@stormharbor.io", exact: true});
+    await expect(contact).toBeVisible();
+    await expect(contact).toHaveAttribute("href", "mailto:hello@stormharbor.io");
+    await expect(contact.locator("bdi")).toHaveCSS("direction", "ltr");
     await expect(page.getByRole("heading", {level: 1})).toContainText(messages.hero.title);
     await expect(page.locator(".hero-section h1 + p")).toHaveText(messages.hero.businessValue);
     await expect(page.getByRole("heading", {name: messages.platform.title, exact: true})).toBeVisible();

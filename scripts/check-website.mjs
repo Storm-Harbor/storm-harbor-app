@@ -22,6 +22,7 @@ for (const locale of locales) {
     assert.ok(html.includes(`hrefLang="${alternate}"`) || html.includes(`hreflang="${alternate}"`), `${locale}: missing alternate ${alternate}`);
   }
   assert.ok(html.includes('href="https://lens.stormharbor.io"'), `${locale}: canonical Lens demo link must be rendered`);
+  assert.equal(html.match(/href="mailto:[^"]*"/g)?.join(" "), 'href="mailto:hello@stormharbor.io"', `${locale}: expected only the public contact address`);
   for (const section of ["recovery-story", "get-started", "questions"]) {
     assert.ok(html.includes(`id="${section}"`), `${locale}: missing product journey ${section}`);
   }

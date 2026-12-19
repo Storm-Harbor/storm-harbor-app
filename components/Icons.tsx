@@ -36,6 +36,10 @@ export function GithubIcon(props: IconProps) {
   );
 }
 
+export function MailIcon(props: IconProps) {
+  return <svg {...baseProps} {...props}><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg>;
+}
+
 export function MenuIcon(props: IconProps) {
   return <svg {...baseProps} {...props}><path d="M4 7h16M4 12h16M4 17h16" /></svg>;
 }
