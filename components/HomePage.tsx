@@ -11,6 +11,7 @@ import {
   GaugeIcon,
   GithubIcon,
   LayersIcon,
+  MailIcon,
   NetworkIcon,
   RouteIcon,
   ShieldCheckIcon,
@@ -320,6 +321,10 @@ export function HomePage() {
             <div>
               <Brand />
               <p className="mt-5 max-w-md text-xs leading-6 text-slate-500">{t("footer.tagline")}</p>
+              <a href={`mailto:${publicLinks.email}`} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-blue-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
+                <MailIcon className="size-4" />
+                <bdi dir="ltr">{publicLinks.email}</bdi>
+              </a>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-400">
               <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="hover:text-white">{t("business.demo")}</a>
