@@ -1,7 +1,7 @@
 import {setRequestLocale} from "next-intl/server";
 import {Header} from "@/components/Header";
 import {HomePage} from "@/components/HomePage";
-import {LanguageSwitcher} from "@/components/LanguageSwitcher";
+import {Footer} from "@/components/Footer";
 
 export default async function Page({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -10,7 +10,7 @@ export default async function Page({params}: {params: Promise<{locale: string}>}
     <>
       <Header />
       <HomePage />
-      <LanguageSwitcher />
+      <Footer />
     </>
   );
 }

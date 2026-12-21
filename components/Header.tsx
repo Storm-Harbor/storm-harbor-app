@@ -25,17 +25,18 @@ export function Header() {
     {href: "#product", label: t("product")},
     {href: "#capabilities", label: t("capabilities")},
     {href: "#architecture", label: t("architecture")},
-    {href: "#open-source", label: t("openSource")},
+    {href: "#open-source", label: <bdi translate="no" lang="en">{t("openSource")}</bdi>},
+    {href: "#contact", label: t("contact")},
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#111820]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <Brand />
+    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#041120]/90 backdrop-blur-xl">
+      <div className="header-inner mx-auto flex items-center justify-between">
+        <Brand className="header-brand" />
 
-        <nav className="hidden items-center gap-7 xl:flex" aria-label={t("primaryLabel")}>
+        <nav className="hidden items-center gap-5 xl:flex" aria-label={t("primaryLabel")}>
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">{item.label}</a>
+            <a key={item.href} href={item.href} className={item.href === "#contact" ? "nav-link nav-contact" : "nav-link"}>{item.label}</a>
           ))}
         </nav>
 
@@ -65,7 +66,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="absolute inset-x-0 top-[72px] min-h-[calc(100dvh-72px)] border-t border-white/10 bg-[#111820] px-5 py-8 xl:hidden">
+        <div id="mobile-navigation" className="absolute inset-x-0 top-[68px] h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#111820] px-5 pt-4 pb-20 xl:hidden">
           <nav className="mx-auto flex max-w-lg flex-col" aria-label={t("primaryLabel")}>
             {navItems.map((item, index) => (
               <a
@@ -78,7 +79,7 @@ export function Header() {
                 <span className="font-mono text-xs text-blue-400">0{index + 1}</span>
               </a>
             ))}
-            <div className="mt-8 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a href={docsUrl} target="_blank" rel="noreferrer" className="button button-ghost">{t("docs")}</a>
               <a href={publicLinks.lens} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="button button-primary">
                 <ArrowUpRightIcon className="size-4" />{business("demo")}

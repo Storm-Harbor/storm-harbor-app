@@ -15,8 +15,16 @@ siteUrl.pathname = `${siteUrl.pathname.replace(/\/$/, "")}/`;
 if (siteUrl.protocol !== "https:") throw new Error("WEBSITE_URL must use HTTPS");
 
 await mkdir(resolve(root, "website/public"), {recursive: true});
-for (const asset of ["logo.png", "third-party-notices.txt", "lens-previews"]) {
+for (const asset of ["logo.png", "lighthouse.webp", "footer-lighthouse.webp", "third-party-notices.txt", "lens-previews"]) {
   await cp(resolve(root, "public", asset), resolve(root, "website/public", asset), {recursive: true});
+}
+// Only ship the presentation and captions for configured public locales.
+await mkdir(resolve(root, "website/public/films"), {recursive: true});
+for (const locale of locales) {
+  for (const extension of ["mp4", "vtt"]) {
+    const file = `films/${locale}.${extension}`;
+    await cp(resolve(root, "public", file), resolve(root, "website/public", file));
+  }
 }
 const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build", ".", "--webpack"], {
   cwd: resolve(root, "website"),
@@ -50,7 +58,7 @@ const languageLinks = await Promise.all(locales.map(async (locale) => {
 }));
 await writeFile(resolve(output, "index.html"), `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storm Harbor</title>
-<meta name="description" content="An open-source recovery control plane in development. Explore the Harbor Lens demo."><link rel="icon" href="${basePath}/logo.png">
+<meta name="description" content="${defaultMessages.meta.description.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")}"><link rel="icon" href="${basePath}/logo.png">
 <style>body{font:1rem system-ui;background:#111820;color:#fff;max-width:40rem;margin:12vh auto;padding:2rem}a{color:#84a7ef}li{margin:.7rem 0}</style></head>
 <body><h1>Storm Harbor</h1><p>${defaultMessages.language.choose}</p><ul>${languageLinks.join("")}</ul>
 <script>(()=>{const locales=${JSON.stringify(locales)};const matchBrowserLocale=${matchBrowserLocale.toString()};let saved;try{saved=localStorage.getItem(${JSON.stringify(localeStorageKey)})}catch{}const browser=navigator.languages||[navigator.language];const preferred=locales.includes(saved)?saved:browser.map(matchBrowserLocale).find(Boolean)||${JSON.stringify(defaultLocale)};location.replace(${JSON.stringify(basePath)}+'/'+preferred+'/'+location.search+location.hash)})();</script>

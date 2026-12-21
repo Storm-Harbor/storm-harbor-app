@@ -79,3 +79,30 @@ export function CodeIcon(props: IconProps) {
 export function GaugeIcon(props: IconProps) {
   return <svg {...baseProps} {...props}><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="m12 13 4-4m-8 9h8"/></svg>;
 }
+
+export function CopyIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+    </svg>
+  );
+}
+
+export function LockIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <rect x="3.5" y="10" width="17" height="12" rx="2" />
+      <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2" />
+    </svg>
+  );
+}
+
+export function SettingsIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="m10 2-.8 2.5L7 5.8l-2.6-.4-2 3.4 1.7 2v2.4l-1.7 2 2 3.4 2.6-.4 2.2 1.3L10 22h4l.8-2.5 2.2-1.3 2.6.4 2-3.4-1.7-2v-2.4l1.7-2-2-3.4-2.6.4-2.2-1.3L14 2Z" />
+    </svg>
+  );
+}

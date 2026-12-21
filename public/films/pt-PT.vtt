@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.421 --> 00:00:03.332
+Imagine que toda a sua infraestrutura
+deixa de funcionar.
+
+00:00:03.515 --> 00:00:08.291
+De um momento para o outro, a sua equipa
+e os seus clientes ficam sem acesso às aplicações.
+
+00:00:08.623 --> 00:00:12.195
+Mesmo com os dados a salvo,
+quanto tempo levaria a retomar a atividade?
+
+00:00:12.388 --> 00:00:14.863
+Ainda teria de repor
+a rede e os servidores.
+
+00:00:15.392 --> 00:00:19.843
+Com o Storm Harbor, pode pôr o plano
+de recuperação à prova antes que ocorra uma falha.
+
+00:00:20.006 --> 00:00:23.548
+Ao medir o tempo de cada etapa,
+percebe onde surgem os atrasos.
+
+00:00:23.965 --> 00:00:26.506
+Quando foi a última vez que
+a sua equipa testou o plano?
+
+00:00:26.789 --> 00:00:30.468
+Cada minuto de paragem pode aumentar os custos
+e reduzir as receitas.
+
+00:00:31.115 --> 00:00:33.884
+Cabe-lhe a si decidir
+o que o Storm Harbor pode fazer.
+
+00:00:34.047 --> 00:00:37.991
+O sistema só executa as tarefas que autorizar
+e não guarda os seus recursos.
+
+00:00:38.278 --> 00:00:41.316
+Pode usar a inteligência artificial
+do próprio Storm Harbor.
+
+00:00:41.459 --> 00:00:45.069
+Se preferir, pode integrar a solução
+que a sua equipa já utiliza.
+
+00:00:45.499 --> 00:00:49.227
+Durante o exercício, a sua equipa
+acompanha a recuperação passo a passo.
+
+00:00:49.410 --> 00:00:53.841
+Primeiro, a infraestrutura.
+Depois, os recursos e as aplicações.
+
+00:00:54.311 --> 00:00:56.708
+E como é que sabe se
+o serviço voltou a funcionar?
+
+00:00:57.001 --> 00:01:00.716
+Experimente iniciar sessão,
+abrir um registo e guardar uma alteração.
+
+00:01:01.136 --> 00:01:04.505
+No Harbor Lens, pode consultar
+o histórico desta sessão.
+
+00:01:04.698 --> 00:01:07.904
+Está previsto que possa guardar
+os resultados de cada exercício.
+
+00:01:08.454 --> 00:01:11.046
+O Storm Harbor é um projeto Open Source.
+
+00:01:11.394 --> 00:01:12.614
+Quer participar?

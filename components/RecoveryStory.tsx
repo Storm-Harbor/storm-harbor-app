@@ -1,36 +1,88 @@
 "use client";
 
 import {useEffect, useRef, useState} from "react";
-import {useLocale, useTranslations} from "next-intl";
-import {localeDirection} from "@/i18n/config";
+import {useFormatter, useTranslations} from "next-intl";
 import {publicLinks} from "@/lib/public-links";
-import {ArrowUpRightIcon} from "./Icons";
+import {ArrowRightIcon, ArrowUpRightIcon, CheckIcon} from "./Icons";
+import {RecoveryArtwork} from "./RecoveryArtwork";
 
 const steps = ["service", "apps", "data", "target", "check", "evidence"] as const;
 const scenarios = ["baseline", "outage", "rehearsal"] as const;
+type Scenario = typeof scenarios[number];
+type Step = typeof steps[number];
+const focusStep = {baseline: "service", outage: "data", rehearsal: "check"} as const;
 const states = {
   baseline: ["healthy", "healthy", "healthy", "plannedState", "plannedState", "plannedState"],
   outage: ["impacted", "impacted", "blocked", "plannedState", "blocked", "plannedState"],
   rehearsal: ["healthy", "healthy", "healthy", "verified", "verified", "verified"],
 } as const;
-const colors = {healthy: "#60a5fa", impacted: "#fbbf24", blocked: "#fb7185", plannedState: "#94a3b8", verified: "#5eead4"};
 
-export function RecoveryStory() {
-  const t = useTranslations("business");
-  const locale = useLocale();
-  const direction = localeDirection(locale);
-  const [scenario, setScenario] = useState<typeof scenarios[number]>("outage");
-  const [selected, setSelected] = useState<typeof steps[number]>("data");
-  const [failed, setFailed] = useState(false);
+const paths = {
+  baseline: "M2 12h5l3-8 4 16 3-8h5",
+  outage: "M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v4m0 4h.01",
+  rehearsal: "M12 2 3.5 5.5V12q0 6 8.5 10 8.5-4 8.5-10V5.5Z M8.5 12l2.5 2.5 5-5",
+  service: "M2 3h3l3 13h11l3-9H6 M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0 M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
+  apps: "M4 3.5h16q2 0 2 2v13q0 2-2 2H4q-2 0-2-2v-13q0-2 2-2ZM2 9h20M6 6.25h.1m3 0h.1M7 13h4m-4 4h9",
+  data: "M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0 M4 6v12a8 3.5 0 0 0 16 0V6 M4 12a8 3.5 0 0 0 16 0",
+  target: "M6 17a5 5 0 0 1-1-9.9A7 7 0 0 1 18.4 9 4.25 4.25 0 0 1 18 17M12 12v10m-4-4 4 4 4-4",
+  check: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M8 12l3 3 5-6",
+  evidence: "M5 2h10l4 4v16H5ZM14 2v5h5M9 11h6m-6 4h6m-6 4h3",
+  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 6v6l4 2",
+  history: "M3 11a9 9 0 1 1 1.5 6M3 5v6h6m3-4v5l-3 3",
+};
+
+function StoryIcon({name}: {name: keyof typeof paths}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={paths[name]} />
+    </svg>
+  );
+}
+
+// Route turns around the artwork so the paths never cross a step's text.
+function artworkLink(shapes: typeof import("@joint/core").shapes, box: DOMRect, from: DOMRect, to: DOMRect,
+  color: string, state: typeof states[Scenario][number]) {
+  const turn = to.top >= from.bottom;
+  const right = turn ? from.left > box.left + box.width / 2 : to.left > from.left;
+  const edge = right ? box.width - 10 : 10;
+  const source = {x: (right ? from.right : from.left) - box.left, y: from.top + from.height * .64 - box.top};
+  const enterFromRight = turn ? right : !right;
+  const target = {x: (enterFromRight ? to.right : to.left) - box.left, y: to.top + to.height * .64 - box.top};
+  const blocked = state === "blocked";
+  const planned = state === "plannedState";
+  const link = new shapes.standard.Link({
+    source, target,
+    vertices: turn ? [{x: edge, y: source.y}, {x: edge, y: target.y}] : [],
+    connector: {name: "rounded", args: {radius: 16}},
+    attrs: {line: {
+      stroke: color, strokeWidth: 1.8, strokeOpacity: planned ? .5 : .9,
+      strokeDasharray: blocked ? "3 5" : planned ? "5 6" : "12 6",
+      class: blocked || planned ? "flow-still" : "flow-running",
+      targetMarker: {type: "none"},
+    }},
+  });
+  link.appendLabel({
+    position: {distance: .5},
+    markup: [{tagName: "circle", selector: "rim"}, {tagName: "path", selector: "mark"}],
+    attrs: {
+      rim: {r: 8, fill: "#0b1d30", stroke: blocked ? color : "none"},
+      mark: {d: blocked ? "M-3-3 3 3M3-3-3 3" : turn ? "M-4-2 0 2 4-2" : right ? "M-2-4 2 0-2 4" : "M2-4-2 0 2 4",
+        fill: "none", stroke: color, strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round"},
+    },
+  });
+  return link;
+}
+
+// Native controls own the labels, focus and hit areas. Only the connecting paths need JointJS.
+function useRecoveryLinks(scenario: Scenario) {
   const host = useRef<HTMLDivElement>(null);
-  const labels = steps.map(step => t(step));
-  const stateLabels = states[scenario].map(state => t(state));
-  // Serialize only presentation labels so React's locale updates rebuild the canvas.
-  const presentation = JSON.stringify({labels, stateLabels});
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const element = host.current;
-    if (!element) return;
+    const canvas = element?.querySelector<HTMLElement>(".recovery-wires");
+    if (!element || !canvas) return;
     let disposed = false;
     let cleanup = () => {};
     const observer = new IntersectionObserver(async entries => {
@@ -39,62 +91,32 @@ export function RecoveryStory() {
       try {
         const {dia, shapes} = await import("@joint/core");
         if (disposed) return;
-        const {labels, stateLabels} = JSON.parse(presentation) as {labels: string[]; stateLabels: string[]};
         const graph = new dia.Graph({}, {cellNamespace: shapes});
-        const canvas = document.createElement("div");
-        element.append(canvas);
+        const layer = document.createElement("div");
+        canvas.append(layer);
         const paper = new dia.Paper({
-          el: canvas, model: graph, cellViewNamespace: shapes,
-          width: element.clientWidth, height: 360, gridSize: 1,
+          el: layer, model: graph, cellViewNamespace: shapes,
           interactive: false, async: false, background: {color: "transparent"},
-          defaultConnectionPoint: {name: "boundary"},
         });
-        element.querySelector("svg")?.setAttribute("aria-hidden", "true");
+        const artwork = Array.from(element.querySelectorAll(".story-art"));
         const render = () => {
-          const width = element.clientWidth;
-          if (!width) return;
-          const narrow = width < 600;
-          const height = narrow ? 650 : 360;
-          paper.setDimensions(width, height);
-          const nodeWidth = narrow ? Math.min(width - 48, 300) : (width - 100) / 3;
-          const nodeHeight = 88;
-          const nodes = steps.map((step, index) => {
-            const column = index < 3 ? index : 5 - index;
-            const x = narrow ? (width - nodeWidth) / 2 : 20 + column * (nodeWidth + 30);
-            const y = narrow ? 12 + index * 108 : index < 3 ? 32 : 232;
-            const state = states[scenario][index];
-            const color = colors[state];
-            return new shapes.standard.Rectangle({
-              id: step, position: {x, y}, size: {width: nodeWidth, height: nodeHeight},
-              markup: [{tagName: "rect", selector: "body"}, {tagName: "text", selector: "label"}, {tagName: "text", selector: "status"}],
-              attrs: {
-                body: {width: "calc(w)", height: "calc(h)", rx: 5, ry: 5, fill: step === selected ? "#1c3150" : "#152131", stroke: step === selected ? "#dbeafe" : color, strokeWidth: step === selected ? 2 : 1, cursor: "pointer"},
-                label: {textWrap: {text: labels[index], width: nodeWidth - 28, height: 44}, x: direction === "rtl" ? nodeWidth - 14 : 14, y: 17, textAnchor: "start", textVerticalAnchor: "top", fontSize: 14, fontFamily: "system-ui, sans-serif", fontWeight: 600, fill: "#f1f5f9", style: {direction}, cursor: "pointer"},
-                status: {text: stateLabels[index], x: direction === "rtl" ? nodeWidth - 14 : 14, y: 72, textAnchor: "start", fontSize: 11, fontFamily: "system-ui, sans-serif", fill: color, style: {direction}, cursor: "pointer"},
-              },
-            });
+          const box = canvas.getBoundingClientRect();
+          if (!box.width) return;
+          paper.setDimensions(box.width, box.height);
+          const rects = artwork.map(icon => icon.getBoundingClientRect());
+          const links = rects.slice(1).map((next, index) => {
+            const color = getComputedStyle(artwork[index + 1]).color;
+            return artworkLink(shapes, box, rects[index], next, color, states[scenario][index + 1]);
           });
-          const links = nodes.slice(0, -1).map((node, index) => {
-            const color = colors[states[scenario][index + 1]];
-            return new shapes.standard.Link({
-              source: {id: node.id, anchor: {name: narrow || index === 2 ? "bottom" : index < 2 ? "right" : "left"}},
-              target: {id: nodes[index + 1].id, anchor: {name: narrow || index === 2 ? "top" : index < 2 ? "left" : "right"}},
-              attrs: {line: {stroke: color, strokeWidth: 1.5, strokeDasharray: scenario === "rehearsal" ? "0" : "5 5", targetMarker: {type: "path", d: "M 7 -4 0 0 7 4 z", fill: color, stroke: "none"}}},
-              connector: {name: "rounded", args: {radius: 12}},
-            });
-          });
-          graph.resetCells([...links, ...nodes]);
+          graph.resetCells(links);
+          element.dataset.ready = "true";
         };
-        paper.on("element:pointerclick", (view: {model: {id: string | number}}) => {
-          const step = steps.find(step => step === view.model.id);
-          if (step) setSelected(step);
-        });
         const resize = new ResizeObserver(render);
         cleanup = () => { resize.disconnect(); paper.remove(); graph.clear(); delete element.dataset.ready; };
         resize.observe(element);
+        artwork.forEach(icon => resize.observe(icon));
         render();
         setFailed(false);
-        element.dataset.ready = "true";
       } catch {
         cleanup();
         if (!disposed) setFailed(true);
@@ -102,47 +124,97 @@ export function RecoveryStory() {
     }, {rootMargin: "200px"});
     observer.observe(element);
     return () => { disposed = true; observer.disconnect(); cleanup(); };
-  }, [scenario, selected, presentation, direction]);
+  }, [scenario]);
+
+  return {host, failed};
+}
+
+export function RecoveryStory() {
+  const t = useTranslations("business");
+  const format = useFormatter();
+  const minutes = (value: number) => format.number(value, {style: "unit", unit: "minute"});
+  const [scenario, setScenario] = useState<Scenario>("outage");
+  const [selected, setSelected] = useState<Step>(focusStep.outage);
+  const {host, failed} = useRecoveryLinks(scenario);
+  const selectedIndex = steps.indexOf(selected);
+  const state = states[scenario][selectedIndex];
+  const chooseScenario = (value: Scenario) => {
+    setScenario(value);
+    setSelected(focusStep[value]);
+  };
 
   return (
-    <section id="recovery-story" className="section-shell border-b border-white/10 bg-[#151e28]" aria-labelledby="story-title">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-3xl">
-          <div className="section-eyebrow">{t("sample")}</div>
-          <h2 id="story-title" className="section-title mt-5">{t("title")}</h2>
-          <p className="section-body mt-5">{t("intro")}</p>
+    <section id="recovery-story" className="section-shell" aria-labelledby="story-title">
+      <div className="story-heading">
+        <div>
+          <div className="hero-kicker">{t("sample")}</div>
+          <h2 id="story-title" className="section-title">{t("title")}</h2>
+          <p>{t("intro")}</p>
         </div>
-        <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-primary px-5">{t("demo")}<ArrowUpRightIcon className="size-4" /></a>
+        <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button">
+          {t("demo")}<ArrowUpRightIcon className="size-5 shrink-0" />
+        </a>
       </div>
-      <div className="mt-10 overflow-hidden rounded-lg border border-blue-300/20 bg-[#0f1824] shadow-2xl">
-        <div role="group" aria-label={t("scenarioLabel")} className="flex flex-wrap gap-2 border-b border-white/10 p-4">
-          {scenarios.map(value => <button key={value} type="button" aria-pressed={scenario === value} onClick={() => setScenario(value)} className={`rounded border px-4 py-3 text-xs font-semibold ${scenario === value ? "border-blue-300/50 bg-blue-500/20 text-blue-100" : "border-white/10 text-slate-400 hover:text-white"}`}>{t(value)}</button>)}
+      <div className="story-console order-comparison" data-scenario={scenario}>
+        <div className="order-scenarios" role="group" aria-label={t("scenarioLabel")}>
+          {scenarios.map(value => (
+            <button key={value} type="button" aria-pressed={scenario === value} onClick={() => chooseScenario(value)}
+              data-scenario={value} aria-labelledby={`scenario-${value}`} aria-describedby={`outcome-${value}`}
+              aria-controls="order-flow">
+              <StoryIcon name={value} />
+              <strong id={`scenario-${value}`}>{t(value)}</strong>
+              {scenario === value ? <CheckIcon /> : <ArrowRightIcon />}
+              <span id={`outcome-${value}`} data-testid={scenario === value ? "business-impact" : undefined}>
+                {t(`${value}Outcome`)}
+              </span>
+            </button>
+          ))}
         </div>
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
-          <figure className="min-w-0 p-3 sm:p-5" aria-label={t("graphLabel")}>
-            <div ref={host} data-testid="recovery-diagram" className="recovery-diagram" aria-hidden="true" />
-            {failed && <p role="status" className="p-4 text-sm text-amber-200">{t("unavailable")}</p>}
-            <figcaption className="px-3 py-4 text-xs leading-6 text-slate-400">{t("hint")}</figcaption>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={t("graphLabel")}>
-              {steps.map((step, index) => <button key={step} type="button" aria-pressed={selected === step} onClick={() => setSelected(step)} className={`rounded border p-3 text-start text-xs leading-5 ${selected === step ? "border-blue-300/50 bg-blue-400/10 text-white" : "border-white/10 text-slate-400"}`}><span className="me-2 font-mono text-blue-300">0{index + 1}</span>{t(step)}</button>)}
+        <div className="story-body" id="order-flow">
+          <figure className="story-map" aria-label={t("graphLabel")}>
+            {failed && <p role="status">{t("unavailable")}</p>}
+            <div ref={host} data-testid="recovery-diagram" className="order-diagram" role="group" aria-label={t("graphLabel")}>
+              <div className="recovery-wires" aria-hidden="true" />
+              {steps.map((step, index) => {
+                const status = states[scenario][index];
+                const active = selected === step;
+                return (
+                  <button type="button" key={step} data-step={step} data-state={status}
+                    aria-pressed={active} onClick={() => setSelected(step)}
+                    aria-labelledby={`step-name-${step}`} aria-describedby={`step-state-${step}`}>
+                    <span className="story-art"><RecoveryArtwork step={step} /></span>
+                    <bdi dir="ltr" className="story-number">0{index + 1}</bdi>
+                    <span id={`step-name-${step}`} className="story-name">{t(step)}</span>
+                    <span id={`step-state-${step}`} className="story-state">{t(status)}</span>
+                  </button>
+                );
+              })}
             </div>
+            <figcaption>{t("hint")}</figcaption>
           </figure>
-          <aside className="border-t border-white/10 bg-blue-500/[0.03] p-6 lg:border-s lg:border-t-0">
-            <div aria-live="polite" aria-atomic="true" data-testid="business-impact">
-              <div className="section-eyebrow">{t("outcomeLabel")}</div>
-              <p className="mt-4 text-lg font-semibold leading-7 text-white">{t(`${scenario}Outcome`)}</p>
-              <div className="mt-7 border-t border-white/10 pt-5">
-                <h3 className="text-sm font-semibold text-blue-200">{t(selected)}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-400">{t(`${selected}Detail`)}</p>
-                <p className="mt-3 text-xs font-semibold" style={{color: colors[states[scenario][steps.indexOf(selected)]]}}>{t(states[scenario][steps.indexOf(selected)])}</p>
-              </div>
+          <div className="story-detail" data-state={state} aria-live="polite" aria-atomic="true">
+            <div className="order-inspect">
+              <bdi dir="ltr">0{selectedIndex + 1} / 0{steps.length}</bdi>
+              {[-1, 1].map(delta => {
+                const nextIndex = (selectedIndex + delta + steps.length) % steps.length;
+                const next = steps[nextIndex];
+                return <button key={delta} type="button" aria-label={`${t(next)} · 0${nextIndex + 1}/0${steps.length}`}
+                  onClick={() => setSelected(next)}><ArrowRightIcon /></button>;
+              })}
             </div>
-            <dl className="mt-7 space-y-4 border-t border-white/10 pt-5">
-              <div><dt className="text-xs leading-5 text-slate-400">{t("rto")}</dt><dd className="mt-1 font-mono text-xl text-white"><bdi dir="ltr">60 min</bdi></dd></div>
-              <div><dt className="text-xs leading-5 text-slate-400">{t("rpo")}</dt><dd className="mt-1 font-mono text-xl text-white"><bdi dir="ltr">15 min</bdi></dd></div>
+            <div>
+              <h3><StoryIcon name={selected} />{t(selected)}</h3>
+              <span className="story-state">{t(state)}</span>
+            </div>
+            <p>{t(`${selected}Detail`)}</p>
+          </div>
+          <div className="story-targets">
+            <dl>
+              <div><dt>{t("rto")}</dt><dd><StoryIcon name="clock" /><bdi>{minutes(60)}</bdi></dd></div>
+              <div><dt>{t("rpo")}</dt><dd><StoryIcon name="history" /><bdi>{minutes(15)}</bdi></dd></div>
             </dl>
-            <p className="mt-4 text-xs leading-5 text-slate-400">{t("objectives")}</p>
-          </aside>
+            <p>{t("objectives")}</p>
+          </div>
         </div>
       </div>
     </section>

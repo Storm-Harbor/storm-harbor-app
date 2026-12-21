@@ -2,6 +2,7 @@
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {useLocale, useTranslations} from "next-intl";
+import {useEffect, useRef, useState} from "react";
 import {usePathname, useRouter} from "@/i18n/navigation";
 import {localeDirection, localeOptions, storeLocale} from "@/i18n/config";
 import {CheckIcon, ChevronDownIcon} from "./Icons";
@@ -13,12 +14,24 @@ function LocaleFlag({code, flag}: {code: string; flag: string}) {
   return <span className="text-sm leading-none" aria-hidden="true">{flag}</span>;
 }
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({dockInFooter = false}: {dockInFooter?: boolean}) {
   const t = useTranslations("language");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const current = localeOptions.find((option) => option.code === locale) ?? localeOptions[0];
+  const slot = useRef<HTMLDivElement>(null);
+  const [floating, setFloating] = useState(!dockInFooter);
+
+  useEffect(() => {
+    if (!dockInFooter || !slot.current) return;
+    // Measure the slot, since the floating button itself always intersects the viewport.
+    const observer = new IntersectionObserver(([entry]) => setFloating(!entry.isIntersecting), {
+      rootMargin: "0px 0px 48px",
+    });
+    observer.observe(slot.current);
+    return () => observer.disconnect();
+  }, [dockInFooter]);
 
   const changeLanguage = (newLocale: (typeof localeOptions)[number]["code"]) => {
     if (newLocale === locale) return;
@@ -27,13 +40,13 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] right-[max(12px,env(safe-area-inset-right))] z-[80] sm:bottom-5 sm:right-5">
+    <div ref={slot} className={dockInFooter ? "flex min-h-10 min-w-px items-center" : undefined}>
       <DropdownMenu.Root dir={localeDirection(locale)}>
         <DropdownMenu.Trigger asChild>
-          <button className="language-trigger" type="button" aria-label={t("choose")}>
+          <button className={floating ? "language-trigger language-floating" : "language-trigger"} type="button" aria-label={t("choose")}>
             <LocaleFlag code={current.code} flag={current.flag} />
-            <bdi className="language-current hidden sm:inline">{t(current.code)}</bdi>
-            <ChevronDownIcon className="hidden size-3.5 opacity-60 sm:block" />
+            <bdi className="language-current">{t(current.code)}</bdi>
+            <ChevronDownIcon className="size-4" />
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
