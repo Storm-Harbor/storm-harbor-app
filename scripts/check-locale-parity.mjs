@@ -26,4 +26,33 @@ for (const [locale, catalog] of catalogs) {
     assert.ok(!/iot\.?erax/i.test(catalog[key]), `${locale}:${key}: corporate reference`);
   }
 }
-console.log(`${locales.length} locale catalogs match ${referenceLocale} (${keys.length} keys), including interpolation.`);
+// Match the public terminology in the same context as the reference locale.
+// Native articles, word order, suffixes and explanations may differ.
+const fixedTerms = [
+  "Storm Harbor", "Harbor Lens", "Disaster Recovery", "Open Source", "Control Plane",
+  "Apache License 2.0", "RTO", "RPO", "SRE", "API", "OIDC", "RAG", "CLI", "YAML",
+  "Go", "CRD", "Kubernetes", "Terraform", "GitOps", "Git", "GitHub", "GitHub App",
+  "AWS", "Azure", "DigitalOcean", "OCI", "GCP", "PostgreSQL",
+];
+const publicKeys = keys.filter(key => !/^(auth|console|language)\./.test(key));
+const required = publicKeys.map(key => [key, fixedTerms.filter(term => reference[key].includes(term))]);
+for (const [locale, catalog] of catalogs) {
+  assert.equal(catalog["nav.openSource"], "Open Source", locale);
+  for (const [key, terms] of required) {
+    for (const term of terms) {
+      assert.ok(catalog[key].includes(term), `${locale}:${key}: expected ${term}`);
+    }
+  }
+  for (const key of ["hero.eyebrow", "footer.openSource"]) {
+    assert.ok(["Disaster Recovery", "Open Source"].every(term => catalog[key].includes(term)), `${locale}:${key}`);
+  }
+  for (const key of ["problem.title", "audience.sreBody"]) {
+    assert.match(catalog[key], /runbooks?/i, `${locale}:${key}`);
+  }
+  assert.match(catalog["business.faqOneQ"], /backups?/i, locale);
+  for (const field of ["checks", "workloads", "backup", "database", "secret"]) {
+    const key = `lensPanel.${field}`;
+    assert.equal(catalog[key], reference[key], `${locale}:${key}: technical label`);
+  }
+}
+console.log(`${locales.length} locale catalogs match ${referenceLocale} (${keys.length} keys), including interpolation and public terminology.`);

@@ -75,8 +75,48 @@ For `stormharbor.io`, configure the Pages custom domain after DNS points to
 GitHub. The apex needs GitHub Pages A records (`185.199.108.153`,
 `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) or a supported equivalent;
 `www` can CNAME to `storm-harbor.github.io`. Domain verification TXT alone does
-not provide website routing. Never put Stripe credentials or customer data in
-the static site; sponsorship links must use verified hosted payment URLs.
+not provide website routing. Keep credentials and private data out of the
+static site.
+
+## Contact
+
+The public `#contact` section asks which service needs to recover first and
+how quickly. The visitor can open a draft in their own email application or
+copy `hello@stormharbor.io`. The address and email link work without
+JavaScript. The website sends no messages and collects no payment details.
+
+## Public terminology
+
+Use **Disaster Recovery**, **Open Source** and **Control Plane** in all website
+locales. Preserve product names, provider names, the licence name and technical
+identifiers. Use the English terms *runbook* and *backup* with local grammar
+and pair RTO and RPO with explanations in the reader’s language. Translate
+ordinary verbs, descriptions and actions, including recovery of a service.
+The hero illustration uses synthetic data. Its four example resource labels
+and Readiness checks stay in English. Its surrounding text is localised.
+
+`yarn check:locales` checks terminology by message key. The static check also
+checks product names and Open Source in the film captions. The first and third
+scenes use the Disaster Recovery heading. Keep narration in the local language.
+
+## Localized presentation
+
+The homepage links to a film timed to the narration in the current locale.
+Scene lengths vary by language and follow the end of each spoken passage.
+Opening the film mounts a native player with controls and a selectable
+WebVTT caption track. A keyboard-accessible link over the final slide’s
+email opens the same draft as the contact section. It remains available
+after playback and disappears on rewind. The link belongs to the web player,
+so standalone MP4 files only display the address. When replacing a film,
+check its email position and update `contactStart` in
+`components/PresentationVideo.tsx` to match the new cut.
+Closing the dialog releases the media. With JavaScript disabled, the link
+opens the MP4 directly. No film is requested on initial navigation.
+
+Each locale requires a matching `public/films/<locale>.mp4` and
+`public/films/<locale>.vtt`. Use the 10-scene cut with two timed cues per
+scene. The film illustrates the intended recovery workflow. The live Lens
+demo uses synthetic data and automated recovery remains in development.
 
 ## Business narrative and interactive recovery story
 
@@ -85,10 +125,11 @@ the hero, interactive story, availability cards and closing section. It explains
 service continuity, recovery priorities, dependencies, adoption and current
 availability in all 25 locales. See [positioning and primary research](docs/product-positioning.md).
 
-The lazy-loaded JointJS Core 4.3.5 story has normal-operation, outage and isolated
-rehearsal scenarios. Select any of six steps with the graph or native keyboard
-controls to inspect business consequences. It reflows vertically on phones and
-keeps textual inspection usable if the optional diagram chunk fails. All data,
+The order flow compares normal operation, a regional outage and an isolated
+recovery rehearsal. All three outcomes stay visible. Selecting a scenario
+highlights the relevant step. Each of the six illustrated steps is a native
+button. The diagram uses three columns on wide screens and two on phones.
+Step details remain available if JointJS Core 4.3.5 fails to load. All data,
 statuses and objectives are illustrative. No credentials or infrastructure
 operations are involved. JointJS Core is free under MPL-2.0; its unmodified
 license and source location are exported in `/third-party-notices.txt`. JointJS+

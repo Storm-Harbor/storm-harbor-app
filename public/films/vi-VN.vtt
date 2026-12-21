@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.428 --> 00:00:03.003
+Nếu toàn bộ hạ tầng ngừng hoạt động thì sao?
+
+00:00:03.256 --> 00:00:06.242
+Nhân viên và khách hàng sẽ không truy cập được ứng dụng.
+
+00:00:06.579 --> 00:00:10.595
+Tài nguyên vẫn an toàn. Bao lâu nữa bạn có thể hoạt động lại?
+
+00:00:10.743 --> 00:00:13.290
+Bạn vẫn phải khôi phục mạng và máy chủ.
+
+00:00:13.820 --> 00:00:17.395
+Với Storm Harbor, bạn có thể diễn tập kế hoạch khôi phục.
+
+00:00:17.508 --> 00:00:20.486
+Đo thời gian từng bước để tìm nguyên nhân chậm trễ.
+
+00:00:20.914 --> 00:00:24.107
+Bạn đã cập nhật kế hoạch và phân tích những thiếu sót chưa?
+
+00:00:24.340 --> 00:00:27.774
+Mỗi phút gián đoạn có thể làm tăng chi phí và giảm doanh thu.
+
+00:00:28.413 --> 00:00:30.661
+Bạn kiểm soát tài nguyên của sản phẩm.
+
+00:00:30.884 --> 00:00:35.236
+Storm Harbor chỉ thực hiện nhiệm vụ được duyệt và không lưu tài nguyên của bạn.
+
+00:00:35.563 --> 00:00:39.691
+Storm Harbor có thể tự cấu hình bằng trí tuệ nhân tạo tích hợp.
+
+00:00:39.804 --> 00:00:42.500
+Bạn cũng có thể kết nối mô hình của riêng mình.
+
+00:00:42.929 --> 00:00:45.844
+Mỗi lần diễn tập hướng dẫn nhóm khôi phục từng bước.
+
+00:00:45.897 --> 00:00:48.350
+Từ hạ tầng và tài nguyên đến ứng dụng.
+
+00:00:48.821 --> 00:00:51.419
+Làm sao biết dịch vụ đã hoạt động trở lại?
+
+00:00:51.692 --> 00:00:54.732
+Hãy đăng nhập, mở một bản ghi và lưu thay đổi.
+
+00:00:55.162 --> 00:00:57.473
+Harbor Lens hiển thị lịch sử phiên này.
+
+00:00:57.686 --> 00:01:00.699
+Chúng tôi dự kiến lưu kết quả diễn tập lâu dài.
+
+00:01:01.259 --> 00:01:03.783
+Storm Harbor là
+dự án Open Source.
+
+00:01:04.131 --> 00:01:05.733
+Bạn muốn tham gia chứ?

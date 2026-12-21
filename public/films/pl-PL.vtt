@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.437 --> 00:00:03.763
+Co by było, gdyby cała infrastruktura przestała działać?
+
+00:00:04.016 --> 00:00:07.100
+Twój zespół i klienci straciliby dostęp do aplikacji.
+
+00:00:07.441 --> 00:00:11.085
+Zasoby są bezpieczne. Jak szybko wznowisz pracę?
+
+00:00:11.233 --> 00:00:13.526
+Trzeba jeszcze przywrócić sieć i serwery.
+
+00:00:14.048 --> 00:00:17.121
+Ze Storm Harbor przećwiczysz plan przywracania usług.
+
+00:00:17.234 --> 00:00:20.309
+Zmierz czas każdego etapu i znajdź przyczyny opóźnień.
+
+00:00:20.744 --> 00:00:23.531
+Czy plan odtwarzania i analiza luk są aktualne?
+
+00:00:23.764 --> 00:00:27.445
+Każda minuta przestoju może zwiększyć koszty i zmniejszyć przychody.
+
+00:00:28.086 --> 00:00:30.635
+To ty kontrolujesz zasoby swojego produktu.
+
+00:00:30.858 --> 00:00:35.247
+Storm Harbor wykonuje tylko zatwierdzone zadania i nie przechowuje zasobów.
+
+00:00:35.565 --> 00:00:39.479
+Storm Harbor może skonfigurować się sam dzięki sztucznej inteligencji.
+
+00:00:39.592 --> 00:00:41.961
+Możesz też podłączyć własny model.
+
+00:00:42.402 --> 00:00:45.962
+Każda próba prowadzi zespół przez kolejne etapy odtwarzania.
+
+00:00:46.015 --> 00:00:48.765
+Od infrastruktury i zasobów po aplikacje.
+
+00:00:49.221 --> 00:00:51.754
+Skąd wiesz, że usługa znów działa?
+
+00:00:52.027 --> 00:00:55.146
+Zaloguj się, otwórz rekord i zapisz zmianę.
+
+00:00:55.573 --> 00:00:58.496
+Harbor Lens pokazuje historię bieżącej sesji.
+
+00:00:58.709 --> 00:01:01.575
+Planujemy długoterminowe przechowywanie wyników prób.
+
+00:01:02.136 --> 00:01:05.262
+Storm Harbor to
+projekt Open Source.
+
+00:01:05.610 --> 00:01:06.790
+Dołączysz?
