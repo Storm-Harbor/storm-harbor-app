@@ -460,6 +460,15 @@ async function expectMailDraft(link: Locator) {
   await expect(link).toHaveAttribute("data-draft", "mailto:hello@stormharbor.io");
 }
 
+test("the static preview serves byte ranges for film seeking", async ({request, baseURL}) => {
+  const response = await request.get(new URL("films/pt-BR.mp4", baseURL).href, {
+    headers: {Range: "bytes=1024-2047"},
+  });
+  expect(response.status()).toBe(206);
+  expect(response.headers()["content-range"]).toMatch(/^bytes 1024-2047\/\d+$/);
+  expect(await response.body()).toHaveLength(1024);
+});
+
 test("the film email follows the closing slide, including replay and rewind", async ({page, baseURL}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto(new URL("pt-BR/", baseURL).href);
@@ -476,8 +485,12 @@ test("the film email follows the closing slide, including replay and rewind", as
     return;
   }
   const video = dialog.locator("video");
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
+  // Metadata alone does not mean the browser can seek to the closing slide.
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
+    v.seekable.length ? v.seekable.end(v.seekable.length - 1) : 0
+  )).toBeGreaterThan(83);
   await video.evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 83; });
+  await expect(link).toBeVisible();
   await expectMailDraft(link);
   await video.evaluate((v: HTMLVideoElement) => { v.currentTime = 80; });
   await expect(link).toHaveCount(0);
