@@ -63,13 +63,34 @@ Traditional Chinese preference does not implicitly select Simplified Chinese.
 Hindi, Hebrew, Urdu and Afrikaans are the owner-authorized choices for the
 country/region requests. Technical documentation stays in English.
 
-`PAGES_BASE_PATH` selects the repository subpath (empty for a custom domain), and
-`WEBSITE_URL` sets the absolute HTTPS site URL. The `Website` workflow validates
-the transitional application and exports/deploys public content after updates to
-`master`; `develop` and pull requests build and validate without deploying.
-Implementation PRs target `develop`, followed by a separate manually merged
-`develop` to `master` production promotion. GitHub Actions
-dependencies are pinned by commit SHA.
+`PAGES_BASE_PATH` selects the repository subpath (empty for the custom domain), and
+`WEBSITE_URL` sets the absolute HTTPS site URL. The Website workflow validates the
+public export on pull requests and pushes to `develop` and `master`. A manual
+dispatch only runs validation. Production stays on GitHub Pages.
+
+### Publish a qualified website
+
+1. Merge the reviewed issue PR into `develop` manually. Confirm the integrated
+   checks and independent qualification of that revision. Review and manually
+   merge the separate promotion PR from `develop` to `master`.
+2. The protected master push builds and tests the production export once.
+   Only this push stages a Pages artifact. The build has no deployment access.
+3. The `website-quality` job waits for an independent approval matching this
+   repository, branch, revision, run and attempt. It uses short-lived read
+   access and the dedicated website App to record a public pass. Neither
+   the verifier nor the deployment job runs repository code.
+4. Pages deploys the same artifact automatically after checking the App author,
+   attempt and current protected head. A missing, invalid or expired approval
+   stops publication. Retry by rerunning **all** jobs for the current push.
+   Each attempt requires a fresh approval. Cancel pending runs to withdraw
+   approval. Rollback uses a reviewed revert and fresh qualification.
+5. Check the Pages revision, https://stormharbor.io/, all 25 locales, captions,
+   film seeking, contact links and the absence of private routes.
+
+Administrators must restrict both environments to protected `master`, configure
+the read-only receipt and App bindings, and verify both before setting the
+repository variable `PAGES_GATE_ENABLED` to `true`. With it unset, validation
+still runs and publishing is disabled. Never put credentials into variables.
 
 For `stormharbor.io`, configure the Pages custom domain after DNS points to
 GitHub. The apex needs GitHub Pages A records (`185.199.108.153`,
