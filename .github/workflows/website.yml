@@ -16,8 +16,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .node-version
@@ -25,34 +29,146 @@ jobs:
       - run: yarn install --immutable
       - name: Validate existing application and locales
         run: yarn check
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        id: pages
       - name: Export public website only
         env:
-          PAGES_BASE_PATH: ${{ github.ref != 'refs/heads/master' && '/storm-harbor-app' || steps.pages.outputs.base_path }}
-          WEBSITE_URL: ${{ steps.pages.outputs.base_url || 'https://storm-harbor.github.io/storm-harbor-app/' }}
+          PAGES_BASE_PATH: ${{ github.ref != 'refs/heads/master' && '/storm-harbor-app' || '' }}
+          WEBSITE_URL: ${{ github.ref == 'refs/heads/master' && 'https://stormharbor.io/' || 'https://storm-harbor.github.io/storm-harbor-app/' }}
         run: |
-          export WEBSITE_URL="${WEBSITE_URL/#http:/https:}"
           yarn build:website
           yarn check:website
           yarn playwright install --with-deps chromium
           yarn test:website
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.ref_protected && github.repository_id == '1338670616'
+        name: Stage the tested Pages artifact
         with:
           path: website/out
 
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+  quality:
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+      github.repository_id == '1338670616' && github.ref_protected &&
+      vars.PAGES_GATE_ENABLED == 'true'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: website-quality
     permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Require the protected head and configured identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROVIDER: ${{ vars.PAGES_RECEIPT_PROVIDER }}
+          READER: ${{ vars.PAGES_RECEIPT_READER }}
+          CLIENT: ${{ vars.PAGES_GATE_CLIENT_ID }}
+          INSTALLATION: ${{ vars.PAGES_GATE_INSTALLATION_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = Storm-Harbor/storm-harbor-app
+          test "$GITHUB_REF_PROTECTED" = true
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          [[ "$PROVIDER" =~ ^projects/[0-9]+/locations/global/workloadIdentityPools/storm-pages-receipts/providers/github-reader$ ]]
+          [[ "$READER" =~ ^storm-pages-reader@[a-z0-9-]+\.iam\.gserviceaccount\.com$ ]]
+          [[ -n "$CLIENT" && "$INSTALLATION" =~ ^[1-9][0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/branches/master" |
+            jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha' >/dev/null
+      - name: Obtain short-lived read access without a key file
+        id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.PAGES_RECEIPT_PROVIDER }}
+          service_account: ${{ vars.PAGES_RECEIPT_READER }}
+          token_format: access_token
+          access_token_lifetime: 2700s
+          access_token_scopes: https://www.googleapis.com/auth/devstorage.read_only
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Wait for the independent verdict on this exact build
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          BUCKET: ${{ vars.PAGES_RECEIPT_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "$ACCESS" && "$BUCKET" =~ ^storm-pages-[a-z0-9-]+$ ]]
+          object="v1%2F1338670616%2Fmaster%2F$GITHUB_SHA%2F$GITHUB_RUN_ID%2F$GITHUB_RUN_ATTEMPT.json"
+          url="https://storage.googleapis.com/storage/v1/b/$BUCKET/o/$object?alt=media"
+          for ((i=0; i<80; i++)); do
+            code=$(curl -q -sS --proto '=https' --max-time 10 --max-filesize 1024 \
+              -H "Authorization: Bearer $ACCESS" -w '%{http_code}' -o receipt.json "$url")
+            case "$code" in
+              404) sleep 30 ;;
+              200)
+                jq -es --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '
+                  length == 1 and (.[0] | . == {
+                    v:1, repository:"1338670616", branch:"master", sha:$sha,
+                    run:$run, attempt:$attempt, gate:"OK", issued:.issued
+                  } and (.issued|type) == "number" and .issued <= now and .issued >= now - 900)
+                ' receipt.json >/dev/null
+                exit 0 ;;
+              *) exit 1 ;;
+            esac
+          done
+          echo "No independent verdict for this build." >&2
+          exit 1
+      - name: Request the website status identity through federation
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PAGES_GATE_CLIENT_ID }}
+          owner: Storm-Harbor
+          repositories: storm-harbor-app
+          permission-metadata: read
+          permission-statuses: write
+      - name: Record only the public result
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+          INSTALLED: ${{ steps.app.outputs.installation-id }}
+          EXPECTED: ${{ vars.PAGES_GATE_INSTALLATION_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$SLUG" = storm-harbor-site-gate
+          test "$INSTALLED" = "$EXPECTED"
+          gh api installation/repositories |
+            jq -e '.total_count == 1 and .repositories[0].id == 1338670616' >/dev/null
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state=success -f context='Storm Harbor / Website quality' \
+            -f description="master $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" |
+            jq -e '.creator.id == 372366205 and .state == "success"' >/dev/null
+
+  deploy:
+    needs: [build, quality]
+    if: >-
+      success() && github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+      github.ref_protected && github.repository_id == '1338670616' &&
+      needs.quality.result == 'success' && vars.PAGES_GATE_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      statuses: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Verify the status author, build attempt and current master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses?per_page=100" |
+            jq -e --arg attempt "master $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" '
+              map(select(.context == "Storm Harbor / Website quality"))[0] |
+              .creator.id == 372366205 and .description == $attempt and .state == "success"
+            ' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/branches/master" |
+            jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha' >/dev/null
       - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment
