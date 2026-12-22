@@ -1,6 +1,35 @@
 import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {test} from "node:test";
-import {localeDirection, matchBrowserLocale} from "../i18n/config.ts";
+import {fileURLToPath} from "node:url";
+import {localeDirection, locales, matchBrowserLocale} from "../i18n/config.ts";
+
+test("catalog parity ignores order but preserves repeated interpolation names", t => {
+  const cwd = mkdtempSync(join(tmpdir(), "storm-locales-"));
+  t.after(() => rmSync(cwd, {recursive: true, force: true}));
+  cpSync(new URL("../messages/", import.meta.url), join(cwd, "messages"), {recursive: true});
+  const script = fileURLToPath(new URL("../scripts/check-locale-parity.mjs", import.meta.url));
+  const check = () => spawnSync(process.execPath, [script], {cwd, encoding: "utf8"});
+  const target = locales.at(-1);
+  const path = code => join(cwd, "messages", `${code}.json`);
+  for (const code of locales) {
+    const catalog = JSON.parse(readFileSync(path(code), "utf8"));
+    catalog.meta.title = code === target ? "{z} {a} {z}" : "{a} {z} {z}";
+    writeFileSync(path(code), JSON.stringify(Object.fromEntries(Object.entries(catalog).reverse())));
+  }
+  const accepted = check();
+  assert.equal(accepted.status, 0, accepted.stderr);
+  const catalog = JSON.parse(readFileSync(path(target), "utf8"));
+  catalog.meta.title = "{z} {a}";
+  writeFileSync(path(target), JSON.stringify(catalog));
+  assert.match(check().stderr, /meta\.title: interpolation parity/);
+  delete catalog.meta.title;
+  writeFileSync(path(target), JSON.stringify(catalog));
+  assert.match(check().stderr, /catalog keys/);
+});
 
 test("browser language selection preserves script and accepts canonical language aliases", () => {
   const cases = {

@@ -3,6 +3,12 @@ import {readFile, readdir} from "node:fs/promises";
 import {resolve} from "node:path";
 import {locales} from "../i18n/config.ts";
 
+// Compare identifiers by code unit, independently of the runner's locale.
+function compareNames(left, right) {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
+}
+
 function flatten(value, prefix = "") {
   return Object.fromEntries(Object.entries(value).flatMap(([key, child]) => {
     const path = prefix ? `${prefix}.${key}` : key;
@@ -11,15 +17,15 @@ function flatten(value, prefix = "") {
   }));
 }
 const files = (await readdir("messages")).filter(name => name.endsWith(".json") && !name.startsWith("._"));
-assert.deepEqual(files.sort(), locales.map(code => `${code}.json`).sort(), "Configured locales and catalogs must match.");
+assert.deepEqual(files.sort(compareNames), locales.map(code => `${code}.json`).sort(compareNames), "Configured locales and catalogs must match.");
 const catalogs = await Promise.all(locales.map(async locale => [
   locale, flatten(JSON.parse(await readFile(resolve("messages", `${locale}.json`), "utf8")))
 ]));
 const [referenceLocale, reference] = catalogs[0];
-const keys = Object.keys(reference).sort();
-const placeholders = text => [...text.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)(?:\s*[,}])/g)].map(match => match[1]).sort();
+const keys = Object.keys(reference).sort(compareNames);
+const placeholders = text => [...text.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)(?:\s*[,}])/g)].map(match => match[1]).sort(compareNames);
 for (const [locale, catalog] of catalogs) {
-  assert.deepEqual(Object.keys(catalog).sort(), keys, `${locale}: catalog keys`);
+  assert.deepEqual(Object.keys(catalog).sort(compareNames), keys, `${locale}: catalog keys`);
   for (const key of keys) {
     assert.ok(typeof catalog[key] === "string" && catalog[key].trim(), `${locale}:${key}: non-empty text required`);
     assert.deepEqual(placeholders(catalog[key]), placeholders(reference[key]), `${locale}:${key}: interpolation parity`);
