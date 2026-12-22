@@ -1,6 +1,20 @@
 import {expect, test, type Locator} from "@playwright/test";
 import {readFile} from "node:fs/promises";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {GraphBackground} from "../../components/GraphBackground";
 import {localeDirection, locales, localeStorageKey} from "../../i18n/config";
+
+test("the decorative graph stays out of keyboard navigation", async ({page}) => {
+  const graph = renderToStaticMarkup(createElement(GraphBackground));
+  await page.setContent(`<button>Start</button>${graph}<button>End</button>`);
+  const canvas = page.locator("canvas");
+  await expect(canvas).toHaveJSProperty("inert", true);
+  await canvas.evaluate(element => element.setAttribute("tabindex", "0"));
+  await page.getByRole("button", {name: "Start"}).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", {name: "End"})).toBeFocused();
+});
 
 for (const locale of locales) {
   test(`public journey renders ${locale} with styles and no authenticated entry points`, async ({page, baseURL}) => {
