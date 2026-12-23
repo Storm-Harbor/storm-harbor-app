@@ -19,7 +19,7 @@ export default defineConfig({
       : {},
   },
   webServer: {
-    command: `python3 -m http.server 4173 --bind 127.0.0.1 --directory ${basePath ? "website/preview" : "website/out"}`,
+    command: "node test/serve-website.mjs",
     url: `http://127.0.0.1:4173${basePath}/`,
     reuseExistingServer: false,
     stdout: "ignore",

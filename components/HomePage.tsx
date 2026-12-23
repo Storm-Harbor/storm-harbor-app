@@ -1,35 +1,35 @@
 import {useTranslations} from "next-intl";
-import {Brand} from "./Brand";
-import {GraphBackground} from "./GraphBackground";
+import {PresentationVideo} from "./PresentationVideo";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  CheckIcon,
   CodeIcon,
   FileCheckIcon,
   FingerprintIcon,
   GaugeIcon,
   GithubIcon,
   LayersIcon,
-  MailIcon,
+  LockIcon,
   NetworkIcon,
   RouteIcon,
   ShieldCheckIcon,
 } from "./Icons";
 import {RecoveryStory} from "./RecoveryStory";
 import {publicLinks} from "@/lib/public-links";
+import {ContactSection} from "./ContactSection";
+import {LensPanel} from "./LensPanel";
+import {TechnicalText} from "./TechnicalText";
 import {HeroScenarios} from "./HeroScenarios";
 
 const githubUrl = publicLinks.github;
 const docsUrl = publicLinks.docs;
-const licenseUrl = "https://www.apache.org/licenses/LICENSE-2.0";
 
 function SectionHeading({eyebrow, title, body, align = "left"}: {eyebrow: string; title: string; body?: string; align?: "left" | "center"}) {
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
       <div className="section-eyebrow">{eyebrow}</div>
       <h2 className="section-title mt-5">{title}</h2>
-      {body && <p className="section-body mt-5">{body}</p>}
+      {body && <p className="section-body mt-5"><TechnicalText>{body}</TechnicalText></p>}
     </div>
   );
 }
@@ -57,49 +57,52 @@ export function HomePage() {
 
   return (
     <main className="overflow-hidden bg-[#111820] text-slate-300">
-      <section className="hero-section relative flex items-center overflow-hidden border-b border-white/10 pt-[72px] lg:min-h-[860px]">
-        <div className="pointer-events-none absolute inset-0 opacity-70"><GraphBackground /></div>
-        <div className="hero-grid pointer-events-none absolute inset-0" />
-        <div className="hero-glow pointer-events-none absolute inset-0" />
-
-        <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[.93fr_1.07fr] lg:gap-8 lg:px-12 lg:py-24">
-          <div className="relative z-10 min-w-0 max-w-[680px]">
-            <div className="mb-8 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-blue-400/20 bg-blue-400/[0.07] px-3 py-2">
-              <span className="status-pulse size-1.5 rounded-full bg-blue-400" />
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-300">{t("hero.eyebrow")}</span>
-              <span className="hidden h-3 w-px bg-blue-300/20 sm:block" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">{t("hero.status")}</span>
-            </div>
-
-            <h1 className="max-w-[12ch] text-[clamp(3.6rem,7.3vw,7.2rem)] font-semibold leading-[.9] tracking-[-0.075em] text-white">
-              {t("hero.title")} <span className="text-gradient-blue">{t("hero.titleAccent")}</span>
-            </h1>
-            <p className="hero-business-value mt-7 max-w-[39ch] border-s-2 border-blue-400 ps-4 text-pretty text-lg font-medium leading-snug text-white sm:ps-5 sm:text-2xl">
-              {t("hero.businessValue")}
-            </p>
-            <p className="mt-5 max-w-[620px] text-base leading-relaxed text-slate-400 sm:text-lg">
-              {t("hero.body")}
-            </p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-primary h-13 px-6">
-                {t("business.demo")}<ArrowRightIcon className="size-4" />
+      <section className="hero-section">
+        <div
+          aria-hidden="true"
+          className="hero-harbor"
+          style={{backgroundImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ""}/lighthouse.webp)`}}
+        />
+        <div className="lens-layout hero-layout">
+          <div className="hero-content">
+            <div className="hero-kicker"><bdi dir="ltr" lang="en" translate="no">{t("hero.eyebrow")}</bdi></div>
+            <h1>{t("hero.title")} <span>{t("hero.titleAccent")}</span></h1>
+            <p>{t("hero.businessValue")}</p>
+            <div className="hero-actions">
+              <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-primary">
+                {t("hero.demo")}<ArrowUpRightIcon className="size-5 shrink-0" />
               </a>
-              <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-ghost h-13 px-6">
+              <PresentationVideo />
+            </div>
+            <ul className="hero-benefits">
+              <li><CodeIcon /><bdi lang="en" translate="no">{t("nav.openSource")}</bdi></li>
+              <li><LockIcon />{t("hero.ownership")}</li>
+              <li><LayersIcon />{t("hero.infrastructure")}</li>
+            </ul>
+            <p className="hero-status">{t("hero.status")}</p>
+          </div>
+          <LensPanel />
+        </div>
+      </section>
+
+      <section id="lens-demo" className="lens-tour border-b border-white/10">
+        <div className="lens-layout py-16 lg:py-24">
+          <div className="relative z-10">
+            <SectionHeading eyebrow={t("business.now")} title={t("business.lensTitle")} body={t("business.lensBody")} />
+            <div className="mt-7 flex flex-wrap items-center gap-6">
+              <a href="#recovery-story" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-300 hover:text-white">
+                {t("business.rehearsal")}<ArrowRightIcon className="size-4 rtl:rotate-180" />
+              </a>
+              <a href={githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white">
                 <GithubIcon className="size-4" />{t("hero.secondaryCta")}
               </a>
             </div>
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-slate-500">
-              <span className="flex items-center gap-1.5"><CheckIcon className="size-3.5 text-blue-400" />Apache 2.0</span>
-              <span className="flex items-center gap-1.5"><CheckIcon className="size-3.5 text-blue-400" />{t("hero.cloudAgnostic")}</span>
-              <span className="flex items-center gap-1.5"><CheckIcon className="size-3.5 text-blue-400" />{t("hero.noLockIn")}</span>
-            </div>
           </div>
-
           <HeroScenarios />
         </div>
       </section>
+
+      <ContactSection />
 
       <section className="border-b border-white/10 bg-[#151e28]" aria-label={t("integrations.label")}>
         <div className="mx-auto grid max-w-[1440px] sm:grid-cols-[1.1fr_2.9fr] lg:grid-cols-[.8fr_4.2fr]">
@@ -109,7 +112,7 @@ export function HomePage() {
           <div className="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-4 lg:grid-cols-8">
             {["AWS", "Azure", "DigitalOcean", "Oracle Cloud", "GCP", "Terraform", "Kubernetes", "GitHub"].map((name) => (
               <div key={name} className="flex min-h-16 items-center justify-center px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400 sm:min-h-20">
-                {name}
+                <bdi translate="no" lang="en">{name}</bdi>
               </div>
             ))}
           </div>
@@ -127,7 +130,7 @@ export function HomePage() {
             <article key={title} className="border-t border-blue-400/40 pt-6">
               <Icon className="size-6 text-blue-400" />
               <h3 className="mt-6 text-xl font-semibold tracking-tight text-white">{title}</h3>
-              <p className="mt-4 text-sm leading-7 text-slate-400">{body}</p>
+              <p className="mt-4 text-sm leading-7 text-slate-400"><TechnicalText>{body}</TechnicalText></p>
             </article>
           ))}
         </div>
@@ -137,12 +140,12 @@ export function HomePage() {
         <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
           <div>
             <div className="section-eyebrow text-blue-700">{t("problem.eyebrow")}</div>
-            <h2 className="mt-5 max-w-[13ch] text-[clamp(2.5rem,5vw,5.2rem)] font-semibold leading-[.96] tracking-[-0.06em] text-[#151a20]">
-              {t("problem.title")}
+            <h2 className="mt-5 max-w-[13ch] text-[clamp(2.5rem,5vw,5.2rem)] font-semibold leading-[1.09] tracking-[-0.025em] text-[#151a20]">
+              <TechnicalText>{t("problem.title")}</TechnicalText>
             </h2>
           </div>
           <div className="flex flex-col justify-end lg:pb-1">
-            <p className="max-w-3xl text-xl leading-relaxed text-slate-600 sm:text-2xl sm:leading-relaxed">{t("problem.body")}</p>
+            <p className="max-w-3xl text-xl leading-relaxed text-slate-600 sm:text-2xl sm:leading-relaxed"><TechnicalText>{t("problem.body")}</TechnicalText></p>
             <blockquote className="mt-10 border-l-4 border-blue-600 pl-6 text-xl font-semibold leading-snug tracking-[-0.025em] text-slate-900 sm:text-2xl">
               {t("problem.question")}
             </blockquote>
@@ -162,8 +165,8 @@ export function HomePage() {
                 <Icon className="size-7 text-blue-400 transition-transform duration-300 group-hover:-translate-y-1" />
               </div>
               <h3 className="mt-14 text-2xl font-semibold tracking-[-0.035em] text-white">{title}</h3>
-              <p className="mt-4 min-h-24 text-sm leading-7 text-slate-400">{body}</p>
-              <div className="mt-8 border-t border-white/10 pt-4 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-blue-300">{tag}</div>
+              <p className="mt-4 min-h-24 text-sm leading-7 text-slate-400"><TechnicalText>{body}</TechnicalText></p>
+              <div className="mt-8 border-t border-white/10 pt-4 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-blue-300"><bdi translate="no" lang="en">{tag}</bdi></div>
             </article>
           ))}
         </div>
@@ -199,7 +202,7 @@ export function HomePage() {
                   <span className="font-mono text-[9px] opacity-50">/{step.index}</span>
                   <h3 className="mt-12 text-xl font-semibold tracking-[-0.03em]">{step.title}</h3>
                   <p className="mt-3 text-sm leading-6 opacity-70">{step.body}</p>
-                  <div className="mt-8 border-t border-current/10 pt-3 font-mono text-[8px] uppercase tracking-wider opacity-60">{step.meta}</div>
+                  <div className="mt-8 border-t border-current/10 pt-3 font-mono text-[8px] uppercase tracking-wider opacity-60"><bdi translate="no" lang="en">{step.meta}</bdi></div>
                 </article>
                 {index < 3 && (
                   <div className="flex items-center justify-center text-blue-600 lg:rotate-0">
@@ -223,7 +226,7 @@ export function HomePage() {
             <article key={title} className="border-t border-blue-400/50 pt-6">
               <Icon className="size-6 text-blue-400" />
               <h3 className="mt-8 text-lg font-semibold tracking-tight text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-400">{body}</p>
+              <p className="mt-3 text-sm leading-6 text-slate-400"><TechnicalText>{body}</TechnicalText></p>
             </article>
           ))}
         </div>
@@ -237,7 +240,7 @@ export function HomePage() {
               <article key={number} className="group grid gap-4 border-t border-white/10 py-7 sm:grid-cols-[48px_.7fr_1.3fr] sm:items-start">
                 <span className="font-mono text-[9px] text-blue-400">/{number}</span>
                 <h3 className="text-lg font-semibold tracking-tight text-white">{title}</h3>
-                <p className="text-sm leading-6 text-slate-400">{body}</p>
+                <p className="text-sm leading-6 text-slate-400"><TechnicalText>{body}</TechnicalText></p>
               </article>
             ))}
           </div>
@@ -254,7 +257,7 @@ export function HomePage() {
           ].map(card => <article key={card.title} className="flex flex-col rounded border border-white/10 bg-[#151e28] p-7">
             <span className="font-mono text-[10px] uppercase tracking-wider text-blue-300">{t(`business.${card.status}`)}</span>
             <h3 className="mt-5 text-xl font-semibold text-white">{t(`business.${card.title}`)}</h3>
-            <p className="mb-7 mt-4 flex-1 text-sm leading-7 text-slate-400">{t(`business.${card.body}`)}</p>
+            <p className="mb-7 mt-4 flex-1 text-sm leading-7 text-slate-400"><TechnicalText>{t(`business.${card.body}`)}</TechnicalText></p>
             <a href={card.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-200 hover:text-white">{t(`business.${card.cta}`)}<ArrowUpRightIcon className="size-4 shrink-0" /></a>
           </article>)}
         </div>
@@ -274,8 +277,8 @@ export function HomePage() {
         <h2 className="section-title">{t("business.faqTitle")}</h2>
         <div className="mt-10 max-w-4xl">
           {["One", "Two", "Three"].map(number => <details key={number} className="border-t border-white/10 py-6">
-            <summary className="cursor-pointer text-lg font-semibold text-white">{t(`business.faq${number}Q`)}</summary>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">{t(`business.faq${number}A`)}</p>
+            <summary className="cursor-pointer text-lg font-semibold text-white"><TechnicalText>{t(`business.faq${number}Q`)}</TechnicalText></summary>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400"><TechnicalText>{t(`business.faq${number}A`)}</TechnicalText></p>
           </details>)}
         </div>
       </section>
@@ -284,8 +287,8 @@ export function HomePage() {
         <div className="open-source-lines pointer-events-none absolute inset-0" />
         <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.1fr_.9fr] lg:px-12 lg:py-32">
           <div>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-blue-100">{t("openSource.eyebrow")}</div>
-            <h2 className="mt-5 max-w-[14ch] text-[clamp(2.8rem,5.5vw,5.8rem)] font-semibold leading-[.94] tracking-[-0.065em]">{t("openSource.title")}</h2>
+            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-blue-100"><bdi dir="ltr" lang="en" translate="no">{t("openSource.eyebrow")}</bdi></div>
+            <h2 className="mt-5 max-w-[14ch] text-[clamp(2.8rem,5.5vw,5.8rem)] font-semibold leading-[1.09] tracking-[-0.025em]">{t("openSource.title")}</h2>
           </div>
           <div className="flex flex-col justify-end">
             <p className="max-w-2xl text-lg leading-8 text-blue-50">{t("openSource.body")}</p>
@@ -293,7 +296,7 @@ export function HomePage() {
               <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-light h-12 px-5">
                 <GithubIcon className="size-4" />{t("openSource.githubCta")}<ArrowUpRightIcon className="size-4" />
               </a>
-              <a href={licenseUrl} target="_blank" rel="noreferrer" className="button border border-white/25 bg-transparent h-12 px-5 text-white hover:bg-white/10">
+              <a href={publicLinks.license} target="_blank" rel="noreferrer" className="button border border-white/25 bg-transparent h-12 px-5 text-white hover:bg-white/10">
                 <CodeIcon className="size-4" />Apache 2.0
               </a>
             </div>
@@ -306,7 +309,7 @@ export function HomePage() {
           <div className="mx-auto mb-8 flex size-14 items-center justify-center rounded-full border border-blue-400/30 bg-blue-400/10">
             <ShieldCheckIcon className="size-7 text-blue-400" />
           </div>
-          <h2 className="mx-auto max-w-[15ch] text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[.98] tracking-[-0.06em] text-white">{t("finalCta.title")}</h2>
+          <h2 className="mx-auto max-w-[15ch] text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[1.09] tracking-[-0.025em] text-white">{t("finalCta.title")}</h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">{t("finalCta.body")}</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="button button-primary h-13 px-6">{t("business.demo")}<ArrowUpRightIcon className="size-4" /></a>
@@ -314,32 +317,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-
-      <footer className="border-t-2 border-blue-600 bg-[#0a0f14]">
-        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Brand />
-              <p className="mt-5 max-w-md text-xs leading-6 text-slate-500">{t("footer.tagline")}</p>
-              <a href={`mailto:${publicLinks.email}`} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-blue-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
-                <MailIcon className="size-4" />
-                <bdi dir="ltr">{publicLinks.email}</bdi>
-              </a>
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-400">
-              <a href={publicLinks.lens} target="_blank" rel="noreferrer" className="hover:text-white">{t("business.demo")}</a>
-              <a href={docsUrl} target="_blank" rel="noreferrer" className="hover:text-white">{t("nav.docs")}</a>
-              <a href={`${docsUrl}community/sponsorship/`} target="_blank" rel="noreferrer" className="hover:text-white">{t("nav.support")}</a>
-              <a href={githubUrl} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
-              <a href={licenseUrl} target="_blank" rel="noreferrer" className="hover:text-white">Apache 2.0</a>
-            </div>
-          </div>
-          <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-5 font-mono text-[9px] uppercase tracking-wider text-slate-600 sm:flex-row sm:justify-between">
-            <span>© 2026 Storm Harbor</span>
-            <span>{t("footer.openSource")}</span>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

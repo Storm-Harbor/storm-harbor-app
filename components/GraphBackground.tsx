@@ -147,5 +147,5 @@ export function GraphBackground() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute inset-0 size-full" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="absolute inset-0 size-full" inert />;
 }

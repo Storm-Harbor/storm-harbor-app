@@ -1,6 +1,6 @@
 # Product positioning and public demo
 
-The product website addresses engineering and business owners responsible for service continuity. Its primary conversion is exploring the live, synthetic Harbor Lens demo at <https://lens.stormharbor.io>. Secondary paths are the offline CLI guide, technical plan and public source. No registration, sales funnel or payment activation is introduced.
+The product website addresses engineering and business owners responsible for service continuity. Its primary conversion is exploring the live, synthetic Harbor Lens demo at <https://lens.stormharbor.io>. Secondary paths are the offline CLI guide, technical plan and public source. The contact section invites visitors to describe a service they need to recover and the time available. Visitors can copy the team address or open their own email application. The films close with the same invitation to contact the team.
 
 ## Business narrative
 
@@ -32,7 +32,7 @@ Reviewed 2026-12-14. These primary sources inform the problem framing, not claim
 
 ## Presentation and acceptance
 
-Keep the accepted blue, dark and light visual identity. Load JointJS only near the story viewport; destroy observers and the SVG view on updates and unmount. The graph reflows vertically on narrow screens. Native buttons mirror the diagram's steps and support keyboard inspection. Textual details remain usable when the optional diagram chunk fails; the graph is not the only source of information. No animation or automatic scenario playback is required.
+Keep all three order outcomes visible while visitors explore the six illustrated steps. Load JointJS near the story viewport and dispose of observers and the SVG view on updates and unmount. JointJS connects the illustrations inside native buttons. The diagram follows the page’s reading direction and changes from three columns to two on narrow screens. The detail panel moves below the diagram on phones. Visitors can select steps and read their details even if JointJS fails to load. Respect reduced motion preferences.
 
 All 25 product locales contain the same authored public keys, including Arabic, Hebrew and Urdu direction. Technical documentation remains English. Public static artifacts continue to exclude authentication, API and customer-console routes. Existing transitional authentication catalogs are not qualified by this change.
 
