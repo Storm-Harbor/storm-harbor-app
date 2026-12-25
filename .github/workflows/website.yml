@@ -114,6 +114,41 @@ jobs:
           done
           echo "No independent verdict for this build." >&2
           exit 1
+      - name: Verify the effective read-only boundary
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          BUCKET: ${{ vars.PAGES_RECEIPT_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "$ACCESS" && "$BUCKET" =~ ^storm-pages-[a-z0-9-]+$ ]] || exit 1
+          [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]*$ && "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || exit 1
+          response=$(mktemp)
+          trap 'rm -f -- "$response"' EXIT
+          check_storage() {
+            local expected=$1 status
+            shift
+            status=$(curl -q -sS --proto '=https' --max-time 10 --max-filesize 16384 \
+              -H "Authorization: Bearer $ACCESS" -w '%{http_code}' -o "$response" "$@")
+            case "$expected:$status" in
+              denied:403)
+                jq -se 'length == 1 and .[0].error.code == 403 and
+                  any(.[0].error.errors[]?; .reason == "forbidden" or .reason == "insufficientPermissions")' "$response" >/dev/null 2>&1 || exit 1 ;;
+              *)
+                echo "Unexpected storage response ($status) for $expected" >&2
+                exit 1 ;;
+            esac
+          }
+
+          # Synthetic objects cannot be interpreted as release verdicts.
+          base="https://storage.googleapis.com/storage/v1/b/$BUCKET/o"
+          name="v1%2F1338670616%2Fmaster%2F_probes%2Freader-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          check_storage denied "$base?prefix=$name&maxResults=1"
+          check_storage denied "$base/outside%2F$name"
+          check_storage denied -X DELETE "$base/$name?ifGenerationMatch=1"
+          check_storage denied -H 'Content-Type: application/json' --data-binary '{}' \
+            "https://storage.googleapis.com/upload/storage/v1/b/$BUCKET/o?uploadType=media&ifGenerationMatch=1&name=$name"
+          echo "Read-only access checks passed"
       - name: Request the website status identity through federation
         id: app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
