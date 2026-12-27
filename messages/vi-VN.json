@@ -105,6 +105,17 @@
     "body": "Gián đoạn ảnh hưởng đến kinh doanh. Cơ sở dữ liệu, nhà cung cấp danh tính hoặc quyền còn thiếu có thể dừng toàn dịch vụ dù có sao lưu. Thiết kế Storm Harbor kết nối phụ thuộc với hành trình rõ ràng, người chịu trách nhiệm và kiểm tra dịch vụ.",
     "question": "Dịch vụ này có thể khôi phục ngay trong giới hạn RTO và RPO đã thống nhất không?"
   },
+  "cyber": {
+    "eyebrow": "An ninh mạng · Diễn tập dự kiến",
+    "title": "Đã an toàn để nhận đơn hàng trở lại chưa?",
+    "body": "Các nhóm sẽ có thể đánh giá mức độ phơi nhiễm trước các cuộc tấn công mạng riêng biệt hoặc trong buổi diễn tập khôi phục. Kết quả sẽ cho biết biện pháp nào hiệu quả, biện pháp nào thất bại và khâu nào còn thiếu bằng chứng.",
+    "recovery": "Đạt mục tiêu khôi phục",
+    "recoveryDetail": "Trong ví dụ này, chức năng thanh toán hoạt động trở lại sau 24 phút. Thời gian gián đoạn và lượng dữ liệu bị mất đều nằm trong giới hạn đã thống nhất.",
+    "risk": "Rủi ro truy cập",
+    "riskDetail": "Tài khoản khẩn cấp vẫn truy cập được dù quyền đã hết hạn.",
+    "decision": "Quyết định của người phụ trách",
+    "decisionDetail": "Người phụ trách dịch vụ tiếp tục tạm ngừng nhận đơn cho đến khi nhóm thu hồi quyền truy cập và xác minh kết quả."
+  },
   "capabilities": {
     "eyebrow": "Một Control Plane · ba kết quả",
     "title": "Hiểu rõ. Chứng minh. Khôi phục.",

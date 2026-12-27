@@ -67,6 +67,13 @@ for (const locale of locales) {
     await expect(page.getByRole("heading", {name: messages.platform.title, exact: true})).toBeVisible();
     await expect(page.getByRole("heading", {name: messages.business.title, exact: true})).toBeVisible();
     await expect(page.getByRole("heading", {name: messages.business.availableTitle, exact: true})).toBeVisible();
+    const {cyber} = messages;
+    const review = page.getByRole("region", {name: cyber.title, exact: true});
+    await expect(review.locator(".section-eyebrow")).toHaveText(cyber.eyebrow);
+    await expect(review.locator("p")).toHaveText(cyber.body);
+    await expect(review.locator("dt")).toHaveText([cyber.recovery, cyber.risk, cyber.decision]);
+    await expect(review.locator("dd")).toHaveText([cyber.recoveryDetail, cyber.riskDetail, cyber.decisionDetail]);
+    await expect(review.locator("button, form, img, video, canvas, svg")).toHaveCount(0);
     await expect(page.locator('a[href="https://lens.stormharbor.io"]')).toHaveCount(6);
     await page.locator("#recovery-story").scrollIntoViewIfNeeded();
     await expect(page.getByTestId("recovery-diagram")).toHaveAttribute("data-ready", "true");
@@ -82,6 +89,9 @@ for (const locale of locales) {
     await expect(page.locator("header nav")).toBeVisible();
     await expect(page.locator("header nav")).toHaveCSS("display", "flex");
     await expect.poll(() => page.evaluate(key => localStorage.getItem(key), localeStorageKey)).toBe(locale);
+    await page.setViewportSize({width: 360, height: 800});
+    await expect(review).toHaveCSS("direction", localeDirection(locale));
+    expect(await review.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
     expect(failures).toEqual([]);
   });
 }

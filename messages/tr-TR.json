@@ -105,6 +105,17 @@
     "body": "Kesinti işi etkiler. Veritabanı, kimlik sağlayıcısı veya eksik izin, yedekler olsa bile tüm hizmeti durdurabilir. Storm Harbor tasarımı bu bağımlılıkları açık yolculuk, sorumlular ve hizmet kontrollerine bağlar.",
     "question": "Bu hizmet şimdi, üzerinde anlaşılan RTO ve RPO içinde kurtarılabilir mi?"
   },
+  "cyber": {
+    "eyebrow": "Siber güvenlik · Planlanan tatbikat",
+    "title": "Yeniden sipariş almak güvenli mi?",
+    "body": "Ekipler siber saldırılara ne kadar açık olduklarını ayrı olarak veya kurtarma tatbikatı sırasında değerlendirebilecek. Hangi önlemlerin işe yaradığı, hangilerinin yetersiz kaldığı ve nerede kanıt eksik olduğu görülecek.",
+    "recovery": "Kurtarma hedeflerine ulaşıldı",
+    "recoveryDetail": "Bu örnekte ödeme sistemi 24 dakika içinde yeniden çalışıyor. Kesinti süresi ve veri kaybı belirlenen sınırlar içinde.",
+    "risk": "Erişim riski",
+    "riskDetail": "Acil durum hesabı, yetki süresi dolmasına rağmen hâlâ erişim sağlayabiliyor.",
+    "decision": "İnsan kararı",
+    "decisionDetail": "Hizmet sorumlusu, ekip erişimi iptal edip sonucu doğrulayana kadar sipariş alımını başlatmıyor."
+  },
   "capabilities": {
     "eyebrow": "Tek Control Plane · üç sonuç",
     "title": "Bilin. Kanıtlayın. Kurtarın.",

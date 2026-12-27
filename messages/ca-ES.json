@@ -103,6 +103,17 @@
     "body": "La indisponibilitat afecta el negoci. Una base de dades, un proveïdor d’identitat o un permís absent pot aturar tot un servei fins i tot amb còpies de seguretat. El disseny de Storm Harbor connecta aquestes dependències amb un recorregut explícit, responsables i comprovacions rellevants.",
     "question": "Es pot recuperar aquest servei ara, dins de l'RTO i l'RPO acordats?"
   },
+  "cyber": {
+    "eyebrow": "Ciberseguretat · Exercici previst",
+    "title": "És segur tornar a acceptar comandes?",
+    "body": "Els equips podran avaluar l’exposició a ciberatacs per separat o durant un exercici de recuperació. La revisió indicarà quines mesures de protecció han funcionat, quines han fallat i on falten proves.",
+    "recovery": "Objectius de recuperació assolits",
+    "recoveryDetail": "En aquest exemple, el procés de compra torna a funcionar en 24 minuts. La interrupció i la pèrdua de dades es mantenen dins dels límits acordats.",
+    "risk": "Risc d’accés",
+    "riskDetail": "Un compte d’emergència conserva l’accés un cop vençut el termini autoritzat.",
+    "decision": "Decisió humana",
+    "decisionDetail": "La persona responsable del servei manté les compres suspeses fins que l’equip revoqui l’accés i comprovi la correcció."
+  },
   "capabilities": {
     "eyebrow": "Un Control Plane · tres resultats",
     "title": "Coneix. Demostra. Recupera.",
