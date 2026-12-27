@@ -10,6 +10,12 @@ The interactive JointJS story presents three deliberately synthetic states: a no
 
 The story connects three desired outcomes to a practical adoption path: protect the service, focus recovery investment, and give technical and business owners a common view. Users define one service and objectives, version its proposed YAML journey, then prepare for future approved rehearsal and verification. The page labels future operating-model sections and repeats availability boundaries near entry points.
 
+## Cybersecurity and the decision to reopen
+
+The [exercise design](https://github.com/Storm-Harbor/storm-harbor-control-plane/issues/81) gives service owners a second question after recovery. Is it safe to accept orders again? The planned review can stand alone or accompany a recovery exercise. It separates verified safeguards, known gaps and missing evidence.
+
+The text following the diagram is a separate fictional example. Checkout returns in 24 minutes within its agreed limits, but emergency access remains active. A person defers reopening until the team verifies the correction. The example makes no claim about an actual service, an attack probability or an available security scanner. It changes no scenario, image, dashboard or film.
+
 ## Capability truth
 
 - **Available:** public Harbor Lens demo with synthetic journeys, failure scenarios, diagrams and history. It does not connect visitor clouds or execute real recovery.

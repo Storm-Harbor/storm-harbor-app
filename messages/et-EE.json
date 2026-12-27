@@ -105,6 +105,17 @@
     "body": "Seisak mõjutab ettevõtet. Andmebaas, identiteedipakkuja või puuduv õigus võib peatada terve teenuse ka varukoopiate olemasolul. Storm Harbori kavand seob sõltuvused selge teekonna, vastutajate ja teenusele oluliste kontrollidega.",
     "question": "Kas teenuse saab praegu taastada kokkulepitud RTO ja RPO piires?"
   },
+  "cyber": {
+    "eyebrow": "Küberturvalisus · Kavandatav õppus",
+    "title": "Kas tellimusi on jälle ohutu vastu võtta?",
+    "body": "Meeskonnad saavad tulevikus hinnata küberrünnetest tulenevat ohtu eraldi või taasteõppuse käigus. Hindamine näitab, millised kaitsemeetmed toimisid, millised ei toiminud ja kus napib tõendeid.",
+    "recovery": "Taaste-eesmärgid on täidetud",
+    "recoveryDetail": "Selles näites töötab ostukassa taas 24 minuti pärast. Nii seisak kui ka andmekadu jäävad kokkulepitud piiridesse.",
+    "risk": "Juurdepääsurisk",
+    "riskDetail": "Hädaolukorra kontol on juurdepääs ka pärast loa kehtivusaja lõppu.",
+    "decision": "Inimese otsus",
+    "decisionDetail": "Teenuse eest vastutaja hoiab kassa suletuna, kuni meeskond tühistab juurdepääsu ja kontrollib tulemust."
+  },
   "capabilities": {
     "eyebrow": "Üks Control Plane · kolm tulemust",
     "title": "Tea. Tõenda. Taasta.",

@@ -103,6 +103,17 @@
     "body": "Ausfallzeit betrifft das Geschäft. Eine Datenbank, ein Identitätsanbieter oder eine fehlende Berechtigung kann trotz Backups den gesamten Dienst stoppen. Das Konzept von Storm Harbor verbindet diese Abhängigkeiten mit einem klaren Ablauf, Verantwortlichen und relevanten Prüfungen.",
     "question": "Kann dieser Service jetzt innerhalb seiner vereinbarten RTO und RPO wiederhergestellt werden?"
   },
+  "cyber": {
+    "eyebrow": "Cybersicherheit · Geplante Übung",
+    "title": "Können wir wieder sicher Bestellungen annehmen?",
+    "body": "Teams sollen die Gefährdung durch Cyberangriffe separat oder im Rahmen einer Wiederherstellungsübung beurteilen können. Die Auswertung zeigt, welche Schutzmaßnahmen greifen, welche versagen und wo Nachweise fehlen.",
+    "recovery": "Wiederherstellungsziele erreicht",
+    "recoveryDetail": "In diesem Beispiel funktioniert die Kasse nach 24 Minuten wieder. Ausfallzeit und Datenverlust liegen innerhalb der vereinbarten Grenzen.",
+    "risk": "Zugriffsrisiko",
+    "riskDetail": "Ein Notfallkonto hat nach Ablauf der Berechtigung weiterhin Zugriff.",
+    "decision": "Entscheidung der Verantwortlichen",
+    "decisionDetail": "Die Serviceleitung lässt die Kasse gesperrt, bis das Team den Zugriff entzogen und die Korrektur überprüft hat."
+  },
   "capabilities": {
     "eyebrow": "Eine Control Plane · drei Ergebnisse",
     "title": "Erkennen. Belegen. Wiederherstellen.",

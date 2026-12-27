@@ -105,6 +105,17 @@
     "body": "Stilstand raak die besigheid. ’n Databasis, identiteitsverskaffer of ontbrekende toestemming kan ’n hele diens stop ondanks rugsteun. Storm Harbor se ontwerp verbind hierdie afhanklikhede met ’n duidelike reis, eienaars en relevante dienskontroles.",
     "question": "Kan hierdie diens nou binne die ooreengekome RTO en RPO herstel?"
   },
+  "cyber": {
+    "eyebrow": "Kuberveiligheid · Beplande oefening",
+    "title": "Is dit veilig om weer bestellings te aanvaar?",
+    "body": "Spanne sal hul blootstelling aan kuberaanvalle afsonderlik of tydens ’n hersteloefening kan beoordeel. Die beoordeling sal wys watter beskermingsmaatreëls gewerk het, watter misluk het en waar bewyse ontbreek.",
+    "recovery": "Hersteldoelwitte bereik",
+    "recoveryDetail": "In hierdie voorbeeld werk die betaalstelsel weer ná 24 minute. Stilstand en dataverlies bly binne die ooreengekome perke.",
+    "risk": "Toegangsrisiko",
+    "riskDetail": "’n Noodrekening het steeds toegang nadat die magtiging verval het.",
+    "decision": "Menslike besluit",
+    "decisionDetail": "Die diensverantwoordelike hou bestellings terug totdat die span die toegang ingetrek en die regstelling bevestig het."
+  },
   "capabilities": {
     "eyebrow": "Een Control Plane · drie uitkomste",
     "title": "Weet. Bewys. Herstel.",

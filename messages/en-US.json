@@ -103,6 +103,17 @@
     "body": "Downtime is a business event. A database, identity provider or missing permission can stop a whole service even when backups exist. The Storm Harbor design connects these dependencies to an explicit recovery journey, clear owners and checks that matter to the service.",
     "question": "Can this service recover now, within its agreed RTO and RPO?"
   },
+  "cyber": {
+    "eyebrow": "Cybersecurity · Planned exercise",
+    "title": "Is it safe to take orders again?",
+    "body": "Teams will be able to assess exposure to cyberattacks in a separate review or during a recovery exercise. The review will show which safeguards worked, which failed and where evidence is missing.",
+    "recovery": "Recovery targets met",
+    "recoveryDetail": "In this example, checkout is back in 24 minutes. Both downtime and data loss are within the agreed limits.",
+    "risk": "Access risk",
+    "riskDetail": "An emergency account still works after its access should have expired.",
+    "decision": "Human decision",
+    "decisionDetail": "The service owner keeps checkout closed until the team revokes access and verifies the fix."
+  },
   "capabilities": {
     "eyebrow": "One Control Plane · three outcomes",
     "title": "Know. Prove. Recover.",
