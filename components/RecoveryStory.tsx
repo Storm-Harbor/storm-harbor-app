@@ -1,10 +1,12 @@
 "use client";
 
 import {useEffect, useRef, useState} from "react";
+import Image from "next/image";
 import {useFormatter, useTranslations} from "next-intl";
 import {publicLinks} from "@/lib/public-links";
-import {ArrowRightIcon, ArrowUpRightIcon, CheckIcon} from "./Icons";
+import {ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CloseIcon} from "./Icons";
 import {RecoveryArtwork} from "./RecoveryArtwork";
+import securityCampus from "../public/security-campus-4k.webp";
 
 const steps = ["service", "apps", "data", "target", "check", "evidence"] as const;
 const scenarios = ["baseline", "outage", "rehearsal"] as const;
@@ -18,6 +20,7 @@ const states = {
 } as const;
 
 const paths = {
+  owner: "M13.7 7.5a4.3 4.3 0 1 1-8.6 0 4.3 4.3 0 1 1 8.6 0M1.9 20v-1.6a5.1 5.1 0 0 1 5.2-5h4.2 M14 16.8l2.5 2.5 5.5-6",
   baseline: "M2 12h5l3-8 4 16 3-8h5",
   outage: "M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v4m0 4h.01",
   rehearsal: "M12 2 3.5 5.5V12q0 6 8.5 10 8.5-4 8.5-10V5.5Z M8.5 12l2.5 2.5 5-5",
@@ -218,5 +221,68 @@ export function RecoveryStory() {
         </div>
       </div>
     </section>
+  );
+}
+
+const reviewTopics = [
+  ["exposure", "outage"], ["safeguards", "check"], ["priorities", "owner"],
+] as const;
+const assessmentAreas = [
+  "identity", "isolation", "secrets", "supplyChain", "backups", "privacy", "response", "restoredService",
+] as const;
+
+export function CyberResilience() {
+  const t = useTranslations("cyber");
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <section id="cyber-resilience" aria-labelledby="cyber-title">
+        <div className="cyber-scene">
+          <Image src={securityCampus} alt="" fill unoptimized loading="lazy" />
+        </div>
+        <div className="cyber-copy">
+          <div className="cyber-eyebrow">{t("eyebrow")}</div>
+          <h2 id="cyber-title">{t("title")}</h2>
+          <p>{t("body")}</p>
+          <dl>
+            {reviewTopics.map(([topic, icon]) => (
+              <div key={topic}>
+                <dt><StoryIcon name={icon} />{t(`${topic}.title`)}</dt>
+                <dd>{t(`${topic}.detail`)}</dd>
+              </div>
+            ))}
+          </dl>
+          <button type="button" className="cyber-open" aria-haspopup="dialog" aria-controls="cyber-areas"
+            onClick={() => dialog.current?.showModal()}>
+            {t("open")}<ArrowRightIcon className="size-5 shrink-0 rtl:rotate-180" />
+          </button>
+        </div>
+      </section>
+      <dialog id="cyber-areas" ref={dialog} aria-labelledby="cyber-areas-title">
+        <div className="cyber-bar">
+          <span className="cyber-eyebrow">{t("eyebrow")}</span>
+          <form method="dialog">
+            <button type="submit" aria-label={t("close")}><CloseIcon className="size-5" /></button>
+          </form>
+        </div>
+        <div className="cyber-content">
+          <h3 id="cyber-areas-title">{t("caption")}</h3>
+          <p>{t("intro")}</p>
+          <ol>
+            {assessmentAreas.map((area, index) => (
+              <li key={area}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h4>{t(`areas.${area}.title`)}</h4>
+                  <p>{t(`areas.${area}.question`)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="cyber-note">{t("note")}</p>
+        </div>
+      </dialog>
+    </>
   );
 }

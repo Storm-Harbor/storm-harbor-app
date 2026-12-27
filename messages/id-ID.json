@@ -60,7 +60,7 @@
     "openVideo": "Buka video",
     "pauseScenarios": "Jeda pergantian gambar",
     "playScenarios": "Lanjutkan pergantian gambar",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo tersedia · Mesin pemulihan sedang dikembangkan",
     "title": "Jika semuanya berhenti sekarang, berapa lama hingga Anda",
     "titleAccent": "bisa beroperasi lagi?",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "Keamanan siber · Rencana latihan",
-    "title": "Apakah sudah aman untuk menerima pesanan lagi?",
-    "body": "Tim akan dapat menilai paparan terhadap serangan siber secara terpisah atau dalam latihan pemulihan. Hasilnya akan menunjukkan perlindungan yang berfungsi, yang gagal, dan bagian yang masih kekurangan bukti.",
-    "recovery": "Target pemulihan tercapai",
-    "recoveryDetail": "Dalam contoh ini, proses pembayaran kembali berfungsi dalam 24 menit. Durasi gangguan dan kehilangan data masih dalam batas yang disepakati.",
-    "risk": "Risiko akses",
-    "riskDetail": "Akun darurat masih bisa digunakan setelah izin aksesnya kedaluwarsa.",
-    "decision": "Keputusan penanggung jawab",
-    "decisionDetail": "Penanggung jawab layanan menunda penerimaan pesanan hingga tim mencabut akses dan memastikan perbaikan berhasil."
+    "title": "Seberapa rentan layanan Anda terhadap serangan siber?",
+    "body": "Sebelum terjadi insiden, tim Anda akan dapat menilai risiko setiap layanan dan dependensinya secara terpisah atau dalam latihan pemulihan bencana.",
+    "exposure": {
+      "title": "Paparan dan dampak bisnis",
+      "detail": "Ancaman apa yang sudah diketahui dapat mengganggu operasi, membahayakan data, atau menghambat pemulihan?"
+    },
+    "safeguards": {
+      "title": "Efektivitas perlindungan",
+      "detail": "Perlindungan mana yang berhasil, mana yang gagal, dan di mana bukti yang andal masih kurang?"
+    },
+    "priorities": {
+      "title": "Prioritas perbaikan",
+      "detail": "Tim menilai risiko yang tersisa, menentukan prioritas perbaikan, serta menetapkan penanggung jawab, tenggat, dan pengujian ulang."
+    },
+    "open": "Jelajahi 8 area penilaian",
+    "caption": "Apa yang akan dinilai dalam latihan?",
+    "close": "Tutup",
+    "intro": "Tim akan menggunakan bukti terkini yang telah disetujui untuk menilai layanan, dependensinya, dan lingkungan pemulihan.",
+    "note": "Jika 8 dari 10 aset memiliki hasil tinjauan terkini, bukti untuk 2 aset lainnya masih kurang. Meski cakupan luas, satu kelemahan kritis dapat menghalangi pemulihan yang aman.",
+    "areas": {
+      "identity": {
+        "title": "Identitas dan hak akses",
+        "question": "Siapa yang dapat memulihkan layanan? Adakah bukti bahwa akses sementara sudah dicabut?"
+      },
+      "isolation": {
+        "title": "Infrastruktur dan isolasi",
+        "question": "Dapatkah gangguan menyebar ke layanan lain atau lingkungan pemulihan?"
+      },
+      "secrets": {
+        "title": "Rahasia dan kredensial",
+        "question": "Dapatkah pemulihan mengaktifkan kembali kredensial lama atau akses yang telah dicabut?"
+      },
+      "supplyChain": {
+        "title": "Rantai pasok perangkat lunak",
+        "question": "Apakah versi yang digunakan berasal dari sumber tepercaya? Kerentanan yang diketahui mana yang memengaruhinya?"
+      },
+      "backups": {
+        "title": "Cadangan",
+        "question": "Apakah salinan terisolasi dan utuh? Kapan terakhir kali tim membuktikan bahwa salinan dapat dipulihkan?"
+      },
+      "privacy": {
+        "title": "Privasi",
+        "question": "Apakah penggunaan, akses, lokasi, dan masa penyimpanan data sesuai dengan aturan organisasi?"
+      },
+      "response": {
+        "title": "Respons insiden",
+        "question": "Berapa lama waktu yang dibutuhkan tim untuk mendeteksi, mengonfirmasi, dan membatasi insiden simulasi?"
+      },
+      "restoredService": {
+        "title": "Layanan yang dipulihkan",
+        "question": "Setelah simulasi, apakah data tetap utuh serta kontrol akses dan pemantauan berfungsi?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Satu Control Plane · tiga hasil",

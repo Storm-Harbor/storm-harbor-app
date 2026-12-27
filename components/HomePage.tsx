@@ -14,7 +14,7 @@ import {
   RouteIcon,
   ShieldCheckIcon,
 } from "./Icons";
-import {RecoveryStory} from "./RecoveryStory";
+import {CyberResilience, RecoveryStory} from "./RecoveryStory";
 import {publicLinks} from "@/lib/public-links";
 import {ContactSection} from "./ContactSection";
 import {LensPanel} from "./LensPanel";
@@ -155,27 +155,7 @@ export function HomePage() {
 
       <RecoveryStory />
 
-      <section id="cyber-resilience" aria-labelledby="cyber-title" className="section-shell grid items-center gap-10 border-b border-white/10 bg-[#151e28] lg:grid-cols-2 lg:gap-20">
-        <div className="min-w-0">
-          <div className="section-eyebrow">{t("cyber.eyebrow")}</div>
-          <h2 id="cyber-title" className="section-title mt-5">{t("cyber.title")}</h2>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">{t("cyber.body")}</p>
-        </div>
-        <dl className="min-w-0 divide-y divide-white/15 border-y border-white/15">
-          <div className="py-6">
-            <dt className="font-semibold text-teal-300">{t("cyber.recovery")}</dt>
-            <dd className="mt-2 leading-7 text-slate-200">{t("cyber.recoveryDetail")}</dd>
-          </div>
-          <div className="py-6">
-            <dt className="font-semibold text-amber-300">{t("cyber.risk")}</dt>
-            <dd className="mt-2 leading-7 text-slate-200">{t("cyber.riskDetail")}</dd>
-          </div>
-          <div className="py-6">
-            <dt className="font-semibold text-blue-300">{t("cyber.decision")}</dt>
-            <dd className="mt-2 leading-7 text-slate-200">{t("cyber.decisionDetail")}</dd>
-          </div>
-        </dl>
-      </section>
+      <CyberResilience />
 
       <section id="capabilities" className="section-shell border-b border-white/10 bg-[#111820]">
         <SectionHeading eyebrow={t("business.planned")} title={t("capabilities.title")} body={t("capabilities.body")} />

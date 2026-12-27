@@ -60,7 +60,7 @@
     "openVideo": "Abrir vídeo",
     "pauseScenarios": "Pausar la rotación de imágenes",
     "playScenarios": "Reanudar la rotación de imágenes",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo disponible · Motor en desarrollo",
     "title": "Si todo se detuviera ahora, ¿cuánto tardarías",
     "titleAccent": "en volver a operar?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Ciberseguridad · Ejercicio previsto",
-    "title": "¿Es seguro volver a aceptar pedidos?",
-    "body": "Los equipos podrán evaluar la exposición a ciberataques por separado o durante un ejercicio de recuperación. La revisión mostrará qué medidas de protección funcionaron, cuáles fallaron y dónde faltan pruebas.",
-    "recovery": "Objetivos de recuperación cumplidos",
-    "recoveryDetail": "En este ejemplo, el proceso de compra vuelve a funcionar en 24 minutos. La interrupción y la pérdida de datos se mantienen dentro de los límites acordados.",
-    "risk": "Riesgo de acceso",
-    "riskDetail": "Una cuenta de emergencia conserva el acceso una vez vencido el plazo autorizado.",
-    "decision": "Decisión humana",
-    "decisionDetail": "La persona responsable del servicio mantiene las compras suspendidas hasta que el equipo revoque el acceso y verifique la corrección."
+    "title": "¿Hasta qué punto están expuestos tus servicios a ciberataques?",
+    "body": "Antes de un incidente, tu equipo podrá evaluar los riesgos de cada servicio y sus dependencias, por separado o durante un ejercicio de recuperación ante desastres.",
+    "exposure": {
+      "title": "Exposición e impacto en el negocio",
+      "detail": "¿Qué amenazas conocidas pueden interrumpir la actividad, comprometer los datos o impedir la recuperación?"
+    },
+    "safeguards": {
+      "title": "Eficacia de las defensas",
+      "detail": "¿Qué medidas funcionaron, cuáles fallaron y dónde faltan pruebas fiables?"
+    },
+    "priorities": {
+      "title": "Prioridades de corrección",
+      "detail": "El equipo valora el riesgo residual, decide qué corregir primero y asigna responsables, plazos y nuevas pruebas."
+    },
+    "open": "Explorar las 8 áreas de evaluación",
+    "caption": "¿Qué se evaluará en el ejercicio?",
+    "close": "Cerrar",
+    "intro": "El equipo utilizará evidencias autorizadas y actualizadas para evaluar el servicio, sus dependencias y el entorno de recuperación.",
+    "note": "Si 8 de 10 activos tienen una revisión vigente, faltan pruebas sobre los otros 2. Incluso con una cobertura amplia, un solo fallo crítico puede impedir una recuperación segura.",
+    "areas": {
+      "identity": {
+        "title": "Identidad y privilegios",
+        "question": "¿Quién puede recuperar el servicio? ¿Consta que se revocó el acceso temporal?"
+      },
+      "isolation": {
+        "title": "Infraestructura y aislamiento",
+        "question": "¿Puede un fallo afectar a otros servicios o al entorno de recuperación?"
+      },
+      "secrets": {
+        "title": "Secretos y credenciales",
+        "question": "¿Puede la restauración reactivar credenciales antiguas o accesos revocados?"
+      },
+      "supplyChain": {
+        "title": "Cadena de suministro de software",
+        "question": "¿Es fiable el origen de la versión desplegada? ¿Qué vulnerabilidades conocidas le afectan?"
+      },
+      "backups": {
+        "title": "Copias de seguridad",
+        "question": "¿Están aisladas e íntegras? ¿Cuándo demostró el equipo que puede restaurarlas?"
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "question": "¿Cumplen el uso, el acceso, la ubicación y la conservación de los datos las normas de la organización?"
+      },
+      "response": {
+        "title": "Respuesta a incidentes",
+        "question": "¿Cuánto tarda el equipo en detectar, reconocer y contener el incidente simulado?"
+      },
+      "restoredService": {
+        "title": "Servicio restaurado",
+        "question": "Tras la recuperación simulada, ¿se mantiene la integridad de los datos y funcionan los controles de acceso y la supervisión?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Un Control Plane · tres resultados",

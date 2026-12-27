@@ -60,7 +60,7 @@
     "openVideo": "Abrir vídeo",
     "pauseScenarios": "Pausar a rotação das imagens",
     "playScenarios": "Retomar a rotação das imagens",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo disponível · Motor em desenvolvimento",
     "title": "Se tudo parasse agora, quanto tempo levaria",
     "titleAccent": "para voltar a operar?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Cibersegurança · Exercício planejado",
-    "title": "É seguro voltar a receber pedidos?",
-    "body": "As equipes poderão avaliar a exposição a ataques cibernéticos separadamente ou durante um exercício de recuperação. A análise mostrará quais proteções funcionaram, quais falharam e onde faltam evidências.",
-    "recovery": "Metas de recuperação atingidas",
-    "recoveryDetail": "Neste exemplo, o checkout volta a funcionar em 24 minutos. A indisponibilidade e a perda de dados ficam dentro dos limites acordados.",
-    "risk": "Risco de acesso",
-    "riskDetail": "Uma conta de emergência continua com acesso mesmo depois do prazo autorizado.",
-    "decision": "Decisão humana",
-    "decisionDetail": "A pessoa responsável pelo serviço mantém o checkout fechado até a equipe revogar o acesso e confirmar a correção."
+    "title": "Quão expostos estão seus serviços a ataques?",
+    "body": "Antes de um incidente, sua equipe poderá avaliar os riscos de cada serviço e de suas dependências. A análise poderá ser independente ou integrada ao exercício de recuperação de desastres.",
+    "exposure": {
+      "title": "Exposição e impacto no negócio",
+      "detail": "Quais ameaças conhecidas podem interromper a operação, comprometer dados ou impedir a recuperação?"
+    },
+    "safeguards": {
+      "title": "Eficácia das defesas",
+      "detail": "Quais proteções funcionaram, quais falharam e onde ainda faltam evidências confiáveis?"
+    },
+    "priorities": {
+      "title": "Prioridades de correção",
+      "detail": "A equipe avalia o risco que permanece, decide o que corrigir primeiro e define responsáveis, prazos e novos testes."
+    },
+    "open": "Explorar as 8 áreas da avaliação",
+    "caption": "O que o exercício vai avaliar?",
+    "close": "Fechar",
+    "intro": "A equipe usará evidências autorizadas e atuais para avaliar o serviço, suas dependências e o ambiente de recuperação.",
+    "note": "Se 8 de 10 ativos têm uma avaliação atual, ainda faltam evidências sobre 2. Mesmo com ampla cobertura, uma única falha crítica pode impedir a recuperação segura.",
+    "areas": {
+      "identity": {
+        "title": "Identidade e privilégios",
+        "question": "Quem pode recuperar o serviço? Há evidência de que o acesso temporário foi revogado?"
+      },
+      "isolation": {
+        "title": "Infraestrutura e isolamento",
+        "question": "Uma falha em um ambiente pode atingir outros serviços ou o ambiente de recuperação?"
+      },
+      "secrets": {
+        "title": "Segredos e credenciais",
+        "question": "A restauração pode reativar credenciais antigas ou acessos já revogados?"
+      },
+      "supplyChain": {
+        "title": "Cadeia de fornecimento de software",
+        "question": "A origem da versão em uso é confiável? Há vulnerabilidades conhecidas que se aplicam a ela?"
+      },
+      "backups": {
+        "title": "Backups",
+        "question": "As cópias estão isoladas e íntegras? Quando a equipe comprovou que consegue restaurá-las?"
+      },
+      "privacy": {
+        "title": "Privacidade",
+        "question": "O uso, o acesso, a localização e a retenção dos dados respeitam as regras da organização?"
+      },
+      "response": {
+        "title": "Resposta a incidentes",
+        "question": "Quanto tempo a equipe leva para detectar, reconhecer e conter o incidente simulado?"
+      },
+      "restoredService": {
+        "title": "Serviço restaurado",
+        "question": "Após a recuperação simulada, os dados permanecem íntegros e os controles de acesso e o monitoramento funcionam?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Um Control Plane · três resultados",

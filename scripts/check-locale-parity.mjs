@@ -44,6 +44,7 @@ const publicKeys = keys.filter(key => !/^(auth|console|language)\./.test(key));
 const required = publicKeys.map(key => [key, fixedTerms.filter(term => reference[key].includes(term))]);
 for (const [locale, catalog] of catalogs) {
   assert.equal(catalog["nav.openSource"], "Open Source", locale);
+  assert.equal(catalog["hero.eyebrow"], "Open Source Disaster Recovery and Cybersecurity", locale);
   for (const [key, terms] of required) {
     for (const term of terms) {
       assert.ok(catalog[key].includes(term), `${locale}:${key}: expected ${term}`);

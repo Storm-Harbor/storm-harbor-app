@@ -60,7 +60,7 @@
     "openVideo": "Video öffnen",
     "pauseScenarios": "Bildwechsel pausieren",
     "playScenarios": "Bildwechsel fortsetzen",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo verfügbar · Engine in Entwicklung",
     "title": "Wenn jetzt alles ausfiele, wann wären Sie",
     "titleAccent": "wieder einsatzbereit?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Cybersicherheit · Geplante Übung",
-    "title": "Können wir wieder sicher Bestellungen annehmen?",
-    "body": "Teams sollen die Gefährdung durch Cyberangriffe separat oder im Rahmen einer Wiederherstellungsübung beurteilen können. Die Auswertung zeigt, welche Schutzmaßnahmen greifen, welche versagen und wo Nachweise fehlen.",
-    "recovery": "Wiederherstellungsziele erreicht",
-    "recoveryDetail": "In diesem Beispiel funktioniert die Kasse nach 24 Minuten wieder. Ausfallzeit und Datenverlust liegen innerhalb der vereinbarten Grenzen.",
-    "risk": "Zugriffsrisiko",
-    "riskDetail": "Ein Notfallkonto hat nach Ablauf der Berechtigung weiterhin Zugriff.",
-    "decision": "Entscheidung der Verantwortlichen",
-    "decisionDetail": "Die Serviceleitung lässt die Kasse gesperrt, bis das Team den Zugriff entzogen und die Korrektur überprüft hat."
+    "title": "Wie stark sind Ihre Dienste durch Cyberangriffe gefährdet?",
+    "body": "Ihr Team wird Risiken für Dienste und deren Abhängigkeiten vor einem Vorfall bewerten können, einzeln oder im Rahmen einer Wiederherstellungsübung.",
+    "exposure": {
+      "title": "Gefährdung und geschäftliche Folgen",
+      "detail": "Welche bekannten Bedrohungen könnten den Betrieb stören, Daten gefährden oder die Wiederherstellung verhindern?"
+    },
+    "safeguards": {
+      "title": "Wirksamkeit der Schutzmaßnahmen",
+      "detail": "Welche Maßnahmen haben funktioniert, welche sind gescheitert und wo fehlen belastbare Nachweise?"
+    },
+    "priorities": {
+      "title": "Prioritäten für die Behebung",
+      "detail": "Das Team bewertet das Restrisiko, setzt Prioritäten und legt Zuständigkeiten, Fristen und Nachprüfungen fest."
+    },
+    "open": "Alle 8 Prüfbereiche ansehen",
+    "caption": "Was wird in der Übung geprüft?",
+    "close": "Schließen",
+    "intro": "Das Team wird den Dienst, seine Abhängigkeiten und die Wiederherstellungsumgebung anhand aktueller, freigegebener Nachweise bewerten.",
+    "note": "Liegen für 8 von 10 Systemen aktuelle Prüfungen vor, fehlen Nachweise für 2. Auch bei hoher Abdeckung kann ein einziger kritischer Mangel eine sichere Wiederherstellung verhindern.",
+    "areas": {
+      "identity": {
+        "title": "Identitäten und Berechtigungen",
+        "question": "Wer darf den Dienst wiederherstellen? Wurde der Entzug temporärer Rechte nachgewiesen?"
+      },
+      "isolation": {
+        "title": "Infrastruktur und Isolation",
+        "question": "Kann ein Ausfall auf andere Dienste oder die Wiederherstellungsumgebung übergreifen?"
+      },
+      "secrets": {
+        "title": "Geheimnisse und Zugangsdaten",
+        "question": "Kann eine Wiederherstellung alte Zugangsdaten oder entzogene Rechte reaktivieren?"
+      },
+      "supplyChain": {
+        "title": "Softwarelieferkette",
+        "question": "Stammt die eingesetzte Version aus einer vertrauenswürdigen Quelle? Welche bekannten Schwachstellen betreffen sie?"
+      },
+      "backups": {
+        "title": "Datensicherungen",
+        "question": "Sind die Kopien isoliert und intakt? Wann hat das Team zuletzt eine erfolgreiche Wiederherstellung nachgewiesen?"
+      },
+      "privacy": {
+        "title": "Datenschutz",
+        "question": "Entsprechen Nutzung, Zugriff, Speicherort und Aufbewahrung der Daten den internen Vorgaben?"
+      },
+      "response": {
+        "title": "Reaktion auf Vorfälle",
+        "question": "Wie lange braucht das Team, um den simulierten Vorfall zu erkennen, zu bestätigen und einzudämmen?"
+      },
+      "restoredService": {
+        "title": "Wiederhergestellter Dienst",
+        "question": "Sind die Daten nach der Simulation intakt? Funktionieren Zugriffskontrollen und Überwachung?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Eine Control Plane · drei Ergebnisse",

@@ -115,6 +115,8 @@ and pair RTO and RPO with explanations in the reader’s language. Translate
 ordinary verbs, descriptions and actions, including recovery of a service.
 The hero illustration uses synthetic data. Its four example resource labels
 and Readiness checks stay in English. Its surrounding text is localised.
+Keep the hero label “Open Source Disaster Recovery and Cybersecurity” in
+English across all locales.
 
 `yarn check:locales` checks terminology by message key. The static check also
 checks product names and Open Source in the film captions. The first and third
@@ -145,6 +147,12 @@ The homepage leads to the canonical Lens demo from desktop/mobile navigation,
 the hero, interactive story, availability cards and closing section. It explains
 service continuity, recovery priorities, dependencies, adoption and current
 availability in all 25 locales. See [positioning and primary research](docs/product-positioning.md).
+
+The cybersecurity section introduces a planned review that can run on its
+own or alongside a recovery exercise. Its dialog explains eight assessment
+areas and distinguishes evidence coverage from safety. The site collects
+no assessment data. The decorative campus image loads on demand from the
+static export. The lighthouse, existing demo and films retain their roles.
 
 The order flow compares normal operation, a regional outage and an isolated
 recovery rehearsal. All three outcomes stay visible. Selecting a scenario

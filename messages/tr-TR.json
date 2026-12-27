@@ -60,7 +60,7 @@
     "openVideo": "Videoyu aç",
     "pauseScenarios": "Görsel geçişlerini duraklat",
     "playScenarios": "Görsel geçişlerini sürdür",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo hazır · Kurtarma motoru geliştiriliyor",
     "title": "Şu an her şey dursa yeniden çalışmaya başlamanız",
     "titleAccent": "ne kadar sürer?",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "Siber güvenlik · Planlanan tatbikat",
-    "title": "Yeniden sipariş almak güvenli mi?",
-    "body": "Ekipler siber saldırılara ne kadar açık olduklarını ayrı olarak veya kurtarma tatbikatı sırasında değerlendirebilecek. Hangi önlemlerin işe yaradığı, hangilerinin yetersiz kaldığı ve nerede kanıt eksik olduğu görülecek.",
-    "recovery": "Kurtarma hedeflerine ulaşıldı",
-    "recoveryDetail": "Bu örnekte ödeme sistemi 24 dakika içinde yeniden çalışıyor. Kesinti süresi ve veri kaybı belirlenen sınırlar içinde.",
-    "risk": "Erişim riski",
-    "riskDetail": "Acil durum hesabı, yetki süresi dolmasına rağmen hâlâ erişim sağlayabiliyor.",
-    "decision": "İnsan kararı",
-    "decisionDetail": "Hizmet sorumlusu, ekip erişimi iptal edip sonucu doğrulayana kadar sipariş alımını başlatmıyor."
+    "title": "Hizmetleriniz siber saldırılara ne kadar açık?",
+    "body": "Ekibiniz bir olay yaşanmadan önce her hizmetin ve bağımlılıklarının risklerini tek başına veya felaket kurtarma tatbikatı kapsamında değerlendirebilecek.",
+    "exposure": {
+      "title": "Tehditler ve iş üzerindeki etkiler",
+      "detail": "Bilinen hangi tehditler işleri aksatabilir, verileri tehlikeye atabilir veya kurtarmayı engelleyebilir?"
+    },
+    "safeguards": {
+      "title": "Savunmaların etkinliği",
+      "detail": "Hangi önlemler işe yaradı, hangileri başarısız oldu ve nerede güvenilir kanıt eksik?"
+    },
+    "priorities": {
+      "title": "Düzeltme öncelikleri",
+      "detail": "Ekip kalan riski değerlendirir, düzeltme sırasını belirler ve her eksik için bir sorumlu, son tarih ve yeniden test planı atar."
+    },
+    "open": "8 değerlendirme alanını inceleyin",
+    "caption": "Tatbikatta neler değerlendirilecek?",
+    "close": "Kapat",
+    "intro": "Ekip, hizmeti, bağımlılıklarını ve kurtarma ortamını güncel ve kullanımına izin verilmiş kanıtlara dayanarak değerlendirecek.",
+    "note": "10 varlıktan 8’inin güncel değerlendirmesi varsa diğer 2 varlık için kanıt eksiktir. Kapsam geniş olsa bile tek bir kritik eksik güvenli kurtarmayı engelleyebilir.",
+    "areas": {
+      "identity": {
+        "title": "Kimlik ve yetkiler",
+        "question": "Hizmeti kim kurtarabilir? Geçici erişimin kaldırıldığına dair kanıt var mı?"
+      },
+      "isolation": {
+        "title": "Altyapı ve yalıtım",
+        "question": "Bir arıza diğer hizmetlere veya kurtarma ortamına yayılabilir mi?"
+      },
+      "secrets": {
+        "title": "Gizli bilgiler ve kimlik bilgileri",
+        "question": "Geri yükleme eski kimlik bilgilerini veya iptal edilen erişimi yeniden etkinleştirebilir mi?"
+      },
+      "supplyChain": {
+        "title": "Yazılım tedarik zinciri",
+        "question": "Kullanılan sürüm güvenilir bir kaynaktan mı geliyor? Bilinen hangi açıklar bu sürümü etkiliyor?"
+      },
+      "backups": {
+        "title": "Yedekler",
+        "question": "Kopyalar yalıtılmış ve sağlam mı? Ekip en son ne zaman bunları geri yükleyebildiğini kanıtladı?"
+      },
+      "privacy": {
+        "title": "Gizlilik",
+        "question": "Veri kullanımı, erişimi, konumu ve saklama süresi kurumun kurallarına uygun mu?"
+      },
+      "response": {
+        "title": "Olay müdahalesi",
+        "question": "Ekibin simüle edilen olayı algılaması, teyit etmesi ve kontrol altına alması ne kadar sürüyor?"
+      },
+      "restoredService": {
+        "title": "Kurtarılan hizmet",
+        "question": "Tatbikat sonrasında veri bütünlüğü korunuyor mu? Erişim denetimleri ve izleme çalışıyor mu?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Tek Control Plane · üç sonuç",

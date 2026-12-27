@@ -60,7 +60,7 @@
     "openVideo": "Ava video",
     "pauseScenarios": "Peata piltide vaheldumine",
     "playScenarios": "Jätka piltide vaheldumist",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo on saadaval · Taastemootor on arendamisel",
     "title": "Kui kõik praegu seiskuks, kui kaua kuluks",
     "titleAccent": "töö taastamiseks?",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "Küberturvalisus · Kavandatav õppus",
-    "title": "Kas tellimusi on jälle ohutu vastu võtta?",
-    "body": "Meeskonnad saavad tulevikus hinnata küberrünnetest tulenevat ohtu eraldi või taasteõppuse käigus. Hindamine näitab, millised kaitsemeetmed toimisid, millised ei toiminud ja kus napib tõendeid.",
-    "recovery": "Taaste-eesmärgid on täidetud",
-    "recoveryDetail": "Selles näites töötab ostukassa taas 24 minuti pärast. Nii seisak kui ka andmekadu jäävad kokkulepitud piiridesse.",
-    "risk": "Juurdepääsurisk",
-    "riskDetail": "Hädaolukorra kontol on juurdepääs ka pärast loa kehtivusaja lõppu.",
-    "decision": "Inimese otsus",
-    "decisionDetail": "Teenuse eest vastutaja hoiab kassa suletuna, kuni meeskond tühistab juurdepääsu ja kontrollib tulemust."
+    "title": "Kui haavatavad on teie teenused küberrünnete suhtes?",
+    "body": "Teie meeskond saab juba enne intsidenti hinnata iga teenuse ja selle sõltuvuste riske kas eraldi või avariitaasteõppuse käigus.",
+    "exposure": {
+      "title": "Ohud ja mõju äritegevusele",
+      "detail": "Millised teadaolevad ohud võivad töö katkestada, andmeid kahjustada või taastamist takistada?"
+    },
+    "safeguards": {
+      "title": "Kaitsemeetmete tõhusus",
+      "detail": "Millised meetmed toimisid, millised mitte ja kus puuduvad usaldusväärsed tõendid?"
+    },
+    "priorities": {
+      "title": "Paranduste järjekord",
+      "detail": "Meeskond hindab jääkriski, seab prioriteedid ning määrab vastutajad, tähtajad ja kordustestid."
+    },
+    "open": "Tutvu 8 hindamisvaldkonnaga",
+    "caption": "Mida õppusel hinnatakse?",
+    "close": "Sulge",
+    "intro": "Meeskond hindab teenust, selle sõltuvusi ja taastekeskkonda ajakohaste tõendite põhjal, mille kasutamine on lubatud.",
+    "note": "Kui 10 varast 8 on hiljuti üle vaadatud, puuduvad 2 kohta ajakohased tõendid. Isegi ulatusliku kontrolli korral võib üks kriitiline puudus takistada turvalist taastamist.",
+    "areas": {
+      "identity": {
+        "title": "Identiteet ja õigused",
+        "question": "Kes saab teenuse taastada? Kas ajutise ligipääsu tühistamine on tõendatud?"
+      },
+      "isolation": {
+        "title": "Taristu ja eraldatus",
+        "question": "Kas rike võib mõjutada teisi teenuseid või taastekeskkonda?"
+      },
+      "secrets": {
+        "title": "Saladused ja pääsuandmed",
+        "question": "Kas taastamine võib uuesti aktiveerida vanu pääsuandmeid või tühistatud õigusi?"
+      },
+      "supplyChain": {
+        "title": "Tarkvara tarneahel",
+        "question": "Kas kasutusel oleva versiooni päritolu on usaldusväärne? Millised teadaolevad nõrkused seda mõjutavad?"
+      },
+      "backups": {
+        "title": "Varukoopiad",
+        "question": "Kas koopiad on eraldatud ja terviklikud? Millal meeskond viimati tõestas, et suudab need taastada?"
+      },
+      "privacy": {
+        "title": "Privaatsus",
+        "question": "Kas andmete kasutus, ligipääs, asukoht ja säilitamine vastavad organisatsiooni reeglitele?"
+      },
+      "response": {
+        "title": "Intsidentidele reageerimine",
+        "question": "Kui kiiresti suudab meeskond simuleeritud intsidendi tuvastada, selle teadmiseks võtta ja levikut piirata?"
+      },
+      "restoredService": {
+        "title": "Taastatud teenus",
+        "question": "Kas andmed on pärast taasteharjutust terviklikud ning ligipääsukontroll ja seire toimivad?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Üks Control Plane · kolm tulemust",
