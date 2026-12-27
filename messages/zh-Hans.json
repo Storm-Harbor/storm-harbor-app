@@ -60,7 +60,7 @@
     "openVideo": "打开视频",
     "pauseScenarios": "暂停预览轮播",
     "playScenarios": "继续预览轮播",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "演示已上线 · 恢复引擎开发中",
     "title": "如果现在一切都停了，",
     "titleAccent": "多久才能恢复运营？",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "网络安全 · 规划中的演练",
-    "title": "现在恢复接单安全吗？",
-    "body": "团队将能单独评估服务面临的网络攻击风险，也能在恢复演练中同步评估。评估将区分哪些防护措施有效、哪些失效，以及哪些环节缺少证据。",
-    "recovery": "达到恢复目标",
-    "recoveryDetail": "在这个示例中，结账功能在 24 分钟后恢复。停机时间和数据损失都在约定范围内。",
-    "risk": "访问风险",
-    "riskDetail": "紧急账户的授权已到期，却仍可访问系统。",
-    "decision": "由负责人决策",
-    "decisionDetail": "服务负责人决定暂停接单，直到团队撤销访问权限并确认修复有效。"
+    "title": "您的服务面临多大的网络攻击风险？",
+    "body": "团队将能在事件发生前评估每项服务及其依赖项的风险。评估既可单独开展，也可纳入灾难恢复演练。",
+    "exposure": {
+      "title": "风险暴露与业务影响",
+      "detail": "哪些已知威胁可能中断业务、危及数据或阻碍恢复？"
+    },
+    "safeguards": {
+      "title": "防护措施的有效性",
+      "detail": "哪些防护措施有效，哪些失效，哪些仍缺乏可靠证据？"
+    },
+    "priorities": {
+      "title": "整改优先级",
+      "detail": "团队评估剩余风险，确定整改顺序、负责人、期限和复测安排。"
+    },
+    "open": "查看 8 个评估领域",
+    "caption": "演练将评估什么？",
+    "close": "关闭",
+    "intro": "团队将使用获准采用的最新证据，评估服务、依赖项和恢复环境。",
+    "note": "如果 10 项资产中有 8 项具备有效的评估结果，另 2 项仍缺少证据。即使覆盖面很广，一项严重缺陷也可能阻碍安全恢复。",
+    "areas": {
+      "identity": {
+        "title": "身份与权限",
+        "question": "谁有权恢复服务？是否有证据表明临时访问权限已撤销？"
+      },
+      "isolation": {
+        "title": "基础设施与隔离",
+        "question": "故障是否可能波及其他服务或恢复环境？"
+      },
+      "secrets": {
+        "title": "密钥与凭据",
+        "question": "还原是否会重新启用旧凭据或已撤销的访问权限？"
+      },
+      "supplyChain": {
+        "title": "软件供应链",
+        "question": "已部署版本的来源是否可信？哪些已知漏洞会影响该版本？"
+      },
+      "backups": {
+        "title": "备份",
+        "question": "备份是否隔离且完整？团队上次验证可以还原备份是什么时候？"
+      },
+      "privacy": {
+        "title": "隐私",
+        "question": "数据的使用、访问、存放地点和保留期限是否符合组织规定？"
+      },
+      "response": {
+        "title": "事件响应",
+        "question": "团队需要多长时间才能发现、确认并遏制模拟事件？"
+      },
+      "restoredService": {
+        "title": "恢复后的服务",
+        "question": "模拟恢复后数据是否完整，访问控制和监控是否正常运行？"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "一个 Control Plane · 三种成果",

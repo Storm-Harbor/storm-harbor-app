@@ -60,7 +60,7 @@
     "openVideo": "Otwórz film",
     "pauseScenarios": "Wstrzymaj zmianę obrazów",
     "playScenarios": "Wznów zmianę obrazów",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo dostępne · Silnik w fazie rozwoju",
     "title": "Gdyby teraz wszystko stanęło, ile czasu zajęłoby",
     "titleAccent": "wznowienie pracy?",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "Cyberbezpieczeństwo · Planowane ćwiczenie",
-    "title": "Czy można już bezpiecznie przyjmować zamówienia?",
-    "body": "Zespoły będą mogły oceniać narażenie na cyberataki niezależnie lub w trakcie ćwiczeń odtwarzania usług. Ocena pokaże, które zabezpieczenia zadziałały, które zawiodły i gdzie brakuje dowodów.",
-    "recovery": "Cele odtworzenia osiągnięte",
-    "recoveryDetail": "W tym przykładzie obsługa zamówień działa ponownie po 24 minutach. Czas przestoju i utrata danych mieszczą się w uzgodnionych granicach.",
-    "risk": "Ryzyko związane z dostępem",
-    "riskDetail": "Konto awaryjne nadal ma dostęp mimo wygaśnięcia uprawnień.",
-    "decision": "Decyzja człowieka",
-    "decisionDetail": "Osoba odpowiedzialna za usługę wstrzymuje przyjmowanie zamówień do czasu, aż zespół cofnie dostęp i sprawdzi skuteczność poprawki."
+    "title": "Jak bardzo Twoje usługi są narażone na cyberataki?",
+    "body": "Jeszcze przed incydentem zespół będzie mógł ocenić ryzyko dotyczące usług i ich zależności, osobno lub w ramach ćwiczenia odtwarzania po awarii.",
+    "exposure": {
+      "title": "Narażenie i wpływ na biznes",
+      "detail": "Które znane zagrożenia mogą zakłócić pracę, narazić dane lub uniemożliwić odtworzenie usług?"
+    },
+    "safeguards": {
+      "title": "Skuteczność zabezpieczeń",
+      "detail": "Które zabezpieczenia zadziałały, które zawiodły i gdzie brakuje wiarygodnych dowodów?"
+    },
+    "priorities": {
+      "title": "Priorytety napraw",
+      "detail": "Zespół ocenia ryzyko rezydualne, ustala kolejność napraw i wyznacza osoby odpowiedzialne, terminy i ponowne testy."
+    },
+    "open": "Poznaj 8 obszarów oceny",
+    "caption": "Co obejmie ćwiczenie?",
+    "close": "Zamknij",
+    "intro": "Zespół wykorzysta aktualne, zatwierdzone dowody do oceny usługi, jej zależności i środowiska odtworzeniowego.",
+    "note": "Jeśli 8 z 10 zasobów ma aktualną ocenę, brakuje dowodów dla 2 pozostałych. Nawet przy szerokim zakresie kontroli jedna krytyczna luka może uniemożliwić bezpieczne odtworzenie.",
+    "areas": {
+      "identity": {
+        "title": "Tożsamość i uprawnienia",
+        "question": "Kto może odtworzyć usługę? Czy potwierdzono odebranie tymczasowego dostępu?"
+      },
+      "isolation": {
+        "title": "Infrastruktura i izolacja",
+        "question": "Czy awaria może wpłynąć na inne usługi lub środowisko odtworzeniowe?"
+      },
+      "secrets": {
+        "title": "Sekrety i dane dostępowe",
+        "question": "Czy przywrócenie może ponownie aktywować stare dane logowania lub odebrane uprawnienia?"
+      },
+      "supplyChain": {
+        "title": "Łańcuch dostaw oprogramowania",
+        "question": "Czy używana wersja pochodzi z zaufanego źródła? Które znane podatności jej dotyczą?"
+      },
+      "backups": {
+        "title": "Kopie zapasowe",
+        "question": "Czy kopie są odizolowane i nienaruszone? Kiedy zespół ostatnio potwierdził możliwość ich przywrócenia?"
+      },
+      "privacy": {
+        "title": "Prywatność",
+        "question": "Czy wykorzystanie danych, dostęp do nich, ich lokalizacja i przechowywanie są zgodne z zasadami organizacji?"
+      },
+      "response": {
+        "title": "Reagowanie na incydenty",
+        "question": "Ile czasu zajmuje zespołowi wykrycie, potwierdzenie i ograniczenie skutków symulowanego incydentu?"
+      },
+      "restoredService": {
+        "title": "Odtworzona usługa",
+        "question": "Czy po symulacji dane są nienaruszone i działają mechanizmy kontroli dostępu oraz monitorowania?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Jeden Control Plane · trzy rezultaty",

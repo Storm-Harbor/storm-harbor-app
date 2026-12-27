@@ -60,7 +60,7 @@
     "openVideo": "Ouvrir la vidéo",
     "pauseScenarios": "Mettre le défilement en pause",
     "playScenarios": "Reprendre le défilement",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Démo disponible · Moteur en développement",
     "title": "Si tout s’arrêtait, combien de temps pour",
     "titleAccent": "reprendre l’activité ?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Cybersécurité · Exercice prévu",
-    "title": "Peut-on à nouveau accepter des commandes en toute sécurité ?",
-    "body": "Les équipes pourront évaluer leur exposition aux cyberattaques séparément ou lors d’un exercice de reprise. Le bilan distinguera les protections efficaces, les défaillances et les points pour lesquels il manque des preuves.",
-    "recovery": "Objectifs de reprise atteints",
-    "recoveryDetail": "Dans cet exemple, le paiement fonctionne à nouveau en 24 minutes. La durée de l’interruption et la perte de données restent dans les limites convenues.",
-    "risk": "Risque lié aux accès",
-    "riskDetail": "Un compte d’urgence conserve ses droits après l’expiration de l’autorisation.",
-    "decision": "Décision humaine",
-    "decisionDetail": "La personne responsable du service maintient les paiements suspendus jusqu’à ce que l’équipe révoque les droits et vérifie la correction."
+    "title": "À quels risques de cyberattaque vos services sont-ils exposés ?",
+    "body": "Avant tout incident, votre équipe pourra évaluer les risques pour chaque service et ses dépendances, séparément ou lors d’un exercice de reprise d’activité.",
+    "exposure": {
+      "title": "Exposition et impact sur l’activité",
+      "detail": "Quelles menaces connues pourraient interrompre l’activité, compromettre les données ou empêcher la reprise ?"
+    },
+    "safeguards": {
+      "title": "Efficacité des défenses",
+      "detail": "Quelles protections ont fonctionné ? Lesquelles ont échoué ? Où manque-t-il des preuves fiables ?"
+    },
+    "priorities": {
+      "title": "Priorités de correction",
+      "detail": "L’équipe évalue le risque résiduel, hiérarchise les corrections et désigne les responsables, les échéances et les tests à refaire."
+    },
+    "open": "Explorer les 8 axes de l’évaluation",
+    "caption": "Que va évaluer l’exercice ?",
+    "close": "Fermer",
+    "intro": "L’équipe s’appuiera sur des preuves récentes et autorisées pour évaluer le service, ses dépendances et l’environnement de reprise.",
+    "note": "Si 8 actifs sur 10 ont fait l’objet d’un examen récent, il manque des preuves pour les 2 autres. Même avec une large couverture, une seule défaillance critique peut empêcher une reprise sûre.",
+    "areas": {
+      "identity": {
+        "title": "Identités et privilèges",
+        "question": "Qui peut rétablir le service ? La révocation des accès temporaires est-elle attestée ?"
+      },
+      "isolation": {
+        "title": "Infrastructure et isolation",
+        "question": "Une défaillance peut-elle se propager à d’autres services ou à l’environnement de reprise ?"
+      },
+      "secrets": {
+        "title": "Secrets et identifiants",
+        "question": "La restauration risque-t-elle de réactiver d’anciens identifiants ou des accès révoqués ?"
+      },
+      "supplyChain": {
+        "title": "Chaîne d’approvisionnement logicielle",
+        "question": "La version déployée provient-elle d’une source fiable ? Quelles vulnérabilités connues la concernent ?"
+      },
+      "backups": {
+        "title": "Sauvegardes",
+        "question": "Sont-elles isolées et intactes ? Quand l’équipe a-t-elle prouvé qu’elle pouvait les restaurer ?"
+      },
+      "privacy": {
+        "title": "Vie privée",
+        "question": "L’utilisation, l’accès, la localisation et la conservation des données respectent-ils les règles de l’organisation ?"
+      },
+      "response": {
+        "title": "Réponse aux incidents",
+        "question": "Combien de temps faut-il pour détecter, prendre en compte et contenir l’incident simulé ?"
+      },
+      "restoredService": {
+        "title": "Service rétabli",
+        "question": "Après la simulation, les données sont-elles intactes ? Les contrôles d’accès et la supervision fonctionnent-ils ?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Un Control Plane · trois résultats",

@@ -60,7 +60,7 @@
     "openVideo": "Open video",
     "pauseScenarios": "Pause preview rotation",
     "playScenarios": "Resume preview rotation",
-    "eyebrow": "Open Source Disaster Recovery",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Live demo · Recovery engine in development",
     "title": "If everything stopped now, how fast could you",
     "titleAccent": "get back online?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Cybersecurity · Planned exercise",
-    "title": "Is it safe to take orders again?",
-    "body": "Teams will be able to assess exposure to cyberattacks in a separate review or during a recovery exercise. The review will show which safeguards worked, which failed and where evidence is missing.",
-    "recovery": "Recovery targets met",
-    "recoveryDetail": "In this example, checkout is back in 24 minutes. Both downtime and data loss are within the agreed limits.",
-    "risk": "Access risk",
-    "riskDetail": "An emergency account still works after its access should have expired.",
-    "decision": "Human decision",
-    "decisionDetail": "The service owner keeps checkout closed until the team revokes access and verifies the fix."
+    "title": "How exposed are your services to cyberattacks?",
+    "body": "Your team will be able to assess risks to each service and its dependencies before an incident, either independently or as part of a disaster recovery exercise.",
+    "exposure": {
+      "title": "Exposure and business impact",
+      "detail": "Which known threats could disrupt operations, compromise data or prevent recovery?"
+    },
+    "safeguards": {
+      "title": "Effectiveness of your defenses",
+      "detail": "Which safeguards worked, which failed and where is reliable evidence still missing?"
+    },
+    "priorities": {
+      "title": "What to fix first",
+      "detail": "Your team weighs the remaining risk, sets priorities and assigns an owner, a deadline and a retest to each gap."
+    },
+    "open": "Explore the 8 assessment areas",
+    "caption": "What will the exercise assess?",
+    "close": "Close",
+    "intro": "The team will review current, authorized evidence for each service, its dependencies and the recovery environment.",
+    "note": "Coverage shows how much was reviewed. If 8 out of 10 assets have a current review, 2 still lack one. A single critical failure can prevent safe recovery.",
+    "areas": {
+      "identity": {
+        "title": "Identity and privileges",
+        "question": "Who can recover the service? Was temporary access demonstrably revoked?"
+      },
+      "isolation": {
+        "title": "Infrastructure and isolation",
+        "question": "Could a failure spread to other services or to the recovery environment?"
+      },
+      "secrets": {
+        "title": "Secrets and credentials",
+        "question": "Could a restore reactivate old credentials or access that was already revoked?"
+      },
+      "supplyChain": {
+        "title": "Software supply chain",
+        "question": "Is the deployed release from a trusted source? Which known vulnerabilities apply to it?"
+      },
+      "backups": {
+        "title": "Backups",
+        "question": "Are backups isolated and intact? When did the team last prove it could restore them?"
+      },
+      "privacy": {
+        "title": "Privacy",
+        "question": "Do data use, access, location and retention comply with the organization’s rules?"
+      },
+      "response": {
+        "title": "Incident response",
+        "question": "How long does it take the team to detect, acknowledge and contain the simulated incident?"
+      },
+      "restoredService": {
+        "title": "Restored service",
+        "question": "After a simulated recovery, is the data intact and do access controls and monitoring still work?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "One Control Plane · three outcomes",

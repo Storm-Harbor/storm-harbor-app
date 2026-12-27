@@ -227,11 +227,12 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   gap: 1.1em;
-  font: 600 clamp(.7rem, .87vw, 1rem)/1.5 system-ui, sans-serif;
+  font: 600 clamp(.7rem, .87vw, 1rem)/1.55 system-ui, sans-serif;
   color: #f3fbff;
   text-transform: uppercase;
-  letter-spacing: .29em;
+  letter-spacing: .18em;
 }
+.hero-kicker bdi { text-wrap: balance; }
 
 .hero-kicker::before {
   content: "";
@@ -460,7 +461,7 @@ summary:focus-visible {
   }
   .hero-harbor::after { background: linear-gradient(transparent 20%, #0314212b 28%, #051321eb 62%, #051321); }
   .hero-content { text-align: center; }
-  .hero-kicker { justify-content: center; font-size: clamp(.58rem, 1.7cqw, .78rem); letter-spacing: .19em; }
+  .hero-kicker { justify-content: center; font-size: clamp(.685rem, 1.7cqw, .78rem); letter-spacing: .135em; }
   .hero-kicker::before { display: none; }
   .hero-layout .hero-content h1 {
     max-width: 100%;
@@ -492,6 +493,11 @@ summary:focus-visible {
   .lens-steps { min-height: 13cqw; }
   .lens-checks > div { min-height: 7.6cqw; }
   .lens-checks svg { width: 3cqw; height: 3cqw; }
+}
+
+@media (max-width: 500px) {
+  .hero-kicker { letter-spacing: .15em; }
+  .hero-kicker bdi { text-wrap: wrap; max-width: 24em; }
 }
 
 .film-dialog {
@@ -537,7 +543,7 @@ summary:focus-visible {
   box-shadow: 0 0 0 4px white;
 }
 
-body:has(.film-dialog[open]) { overflow: hidden; }
+body:has(.film-dialog[open], #cyber-areas[open]) { overflow: hidden; }
 
 .lens-tour { background: #091829; }
 .lens-tour .section-body { color: #b5c7db; }
@@ -762,6 +768,245 @@ body:has(.film-dialog[open]) { overflow: hidden; }
   background-clip: text;
   color: transparent;
   -webkit-background-clip: text;
+}
+
+/* Keep the checkpoint in view opposite the copy, or above it on narrow screens. */
+#cyber-resilience {
+  position: relative;
+  isolation: isolate;
+  background: #031321;
+  overflow: hidden;
+  border-block: 1px solid #aacbef26;
+}
+.cyber-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+.cyber-scene img { object-fit: cover; object-position: 32% 32%; }
+.cyber-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 32%, #03132138 42%, #031321cc 53%, #0313216e 75%);
+}
+[dir="rtl"] .cyber-scene { transform: scaleX(-1); }
+.cyber-copy {
+  width: min(100%, var(--landing-width));
+  padding-block: clamp(52px, 4.35vw, 94px);
+  margin-inline: auto;
+  padding-inline-start: min(51.5vw, 865px);
+  padding-inline-end: min(5.5vw, 92px);
+  min-height: min(55vw, 950px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cyber-eyebrow {
+  text-transform: uppercase;
+  display: flex;
+  gap: 1.05em;
+  align-items: center;
+  font: 650 clamp(11px, .84vw, 15px)/1.55 system-ui, sans-serif;
+  letter-spacing: .18em;
+  color: #58edfa;
+  text-wrap: balance;
+}
+.cyber-copy .cyber-eyebrow::before {
+  content: "";
+  width: 2.55em;
+  height: 3px;
+  flex: none;
+  background: currentColor;
+}
+#cyber-title {
+  color: white;
+  font: 630 clamp(42px, 3.85vw, 66px)/1.065 system-ui, sans-serif;
+  letter-spacing: -.036em;
+  text-wrap: balance;
+  margin: 1.15rem 0 0;
+}
+.cyber-copy p {
+  margin: 1.3rem 0 0;
+  color: #d5e4ee;
+  font-size: clamp(16px, 1.22vw, 21px);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.cyber-copy dl { margin: clamp(1.45rem, 2.1vw, 2.2rem) 0 0; }
+.cyber-copy dl > div {
+  position: relative;
+  padding: clamp(1rem, 1.18vw, 1.4rem) 0;
+  padding-inline-start: clamp(2.6rem, 3.3vw, 3.6rem);
+  border-top: 1px solid rgba(184, 216, 240, .21);
+  --signal: #ffc077;
+}
+.cyber-copy dl > div:nth-child(2) { --signal: #66edd2; }
+.cyber-copy dl > div:last-child { --signal: #74d7ff; padding-bottom: 0; }
+.cyber-copy dt {
+  color: var(--signal);
+  font-size: clamp(16px, 1.19vw, 22px);
+  font-weight: 650;
+  line-height: 1.42;
+}
+.cyber-copy dt svg {
+  position: absolute;
+  inset-inline-start: 0;
+  width: clamp(1.55rem, 1.93vw, 2.1rem);
+  height: auto;
+}
+.cyber-copy dd {
+  font-size: clamp(15px, 1.08vw, 19px);
+  line-height: 1.52;
+  text-wrap: pretty;
+  color: #d8e6f0;
+  margin: 5px 0 0;
+}
+#cyber-resilience :is(p, dt, dd, .cyber-eyebrow) { overflow-wrap: anywhere; }
+#cyber-resilience:lang(ar, he, ur, hi) :is(.cyber-eyebrow, h2) { letter-spacing: normal; line-height: 1.3; }
+@media (min-width: 1880px) {
+  .cyber-scene {
+    width: 1880px;
+    margin-inline: auto;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 85%, transparent);
+  }
+}
+@media (min-width: 921px) and (max-width: 1220px) {
+  .cyber-scene {
+    height: min(65.25vw, 100%);
+    margin-block: auto;
+    mask-image: linear-gradient(transparent, black 17%, black 82%, transparent);
+  }
+  .cyber-copy { padding-inline: 50% 4.5%; }
+}
+@media (max-width: 920px) {
+  .cyber-scene { inset: 0 0 auto; height: min(86vw, 560px); }
+  .cyber-scene img { object-position: 3% 30%; }
+  .cyber-scene::after { background: linear-gradient(180deg, transparent 63%, rgba(3, 19, 33, .28) 75%, #031321 100%); }
+  .cyber-copy {
+    max-width: 680px;
+    min-height: 0;
+    padding: min(76vw, 484px) clamp(22px, 6vw, 48px) 52px;
+  }
+  #cyber-title {
+    font-size: clamp(34px, 8.75vw, 52px);
+    margin-top: 1rem;
+    text-wrap: pretty;
+  }
+  .cyber-eyebrow { font-size: clamp(10px, 2.6vw, 12px); letter-spacing: .135em; }
+  .cyber-copy p { margin-top: 1rem; }
+}
+@media (max-width: 500px) {
+  .cyber-scene img { object-position: 0 30%; }
+  .cyber-copy dt svg { width: 23px; }
+  .cyber-copy dl > div { padding-inline-start: 35px; }
+}
+.cyber-open {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  align-self: flex-start;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 17px;
+  border-radius: 6px;
+  border: 1px solid #5ae6f9aa;
+  color: #7decfc;
+  background: rgba(7, 40, 52, .56);
+  font: 600 clamp(14px, 1vw, 17px)/1.45 system-ui;
+  text-align: start;
+  margin-top: 1.55rem;
+  cursor: pointer;
+}
+.cyber-open:hover, .cyber-open:focus-visible { background: #74efff; color: #05131f; }
+
+/* Assessment details use a native modal and keep the close control in view. */
+#cyber-areas {
+  padding: 0;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  background: #071b2b;
+  color: #ebf8ff;
+  border: 1px solid #73d5ea4a;
+  border-radius: 14px;
+  max-width: min(1000px, 93vw);
+  max-height: 91dvh;
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 40px 130px #0009;
+  overscroll-behavior: contain;
+}
+#cyber-areas::backdrop { background: #010a15ce; backdrop-filter: blur(7px); }
+.cyber-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  padding: 16px clamp(22px, 3vw, 40px);
+  background: #071b2bf7;
+  z-index: 1;
+}
+.cyber-bar .cyber-eyebrow {
+  font: 650 12px/1.5 system-ui;
+  color: #5ae8fa;
+  letter-spacing: .14em;
+}
+.cyber-bar button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid #74d7ff70;
+  width: 44px;
+  height: 44px;
+}
+.cyber-bar button:hover { background: #236082; }
+.cyber-content { padding: 0 clamp(22px, 3vw, 40px) 30px; }
+#cyber-areas h3 {
+  font: 640 clamp(26px, 3vw, 42px)/1.16 system-ui;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+#cyber-areas p {
+  font-size: clamp(15px, 1vw, 17px);
+  color: #c7dce9;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+#cyber-areas ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+  margin-block: 22px 10px;
+}
+#cyber-areas ol li {
+  display: flex;
+  gap: 14px;
+  padding-block: 16px;
+  border-top: 1px solid #7eb7d33c;
+}
+#cyber-areas li span { font: 600 14px/1.7 ui-monospace, monospace; color: #57dff2; }
+#cyber-areas h4 {
+  color: #f3fbff;
+  font-size: 17px;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+.cyber-note {
+  padding: 14px 18px;
+  background: #0d2b3a;
+  border-inline-start: 3px solid #ffc077;
+}
+@media (max-width: 750px) {
+  #cyber-areas ol { grid-template-columns: auto; }
+  .cyber-bar .cyber-eyebrow { font-size: 10px; }
+  #cyber-areas h4 { font-size: 16px; }
+  #cyber-areas ol li { gap: 10px; }
 }
 
 .section-shell {

@@ -60,7 +60,7 @@
     "openVideo": "Apri il video",
     "pauseScenarios": "Metti in pausa la rotazione delle immagini",
     "playScenarios": "Riprendi la rotazione delle immagini",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo disponibile · Motore in sviluppo",
     "title": "Se tutto si fermasse ora, quanto tempo servirebbe",
     "titleAccent": "per ripartire?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Cybersicurezza · Esercitazione prevista",
-    "title": "È sicuro tornare ad accettare ordini?",
-    "body": "I team potranno valutare l’esposizione agli attacchi informatici separatamente o durante un’esercitazione di ripristino. La verifica mostrerà quali protezioni hanno funzionato, quali hanno fallito e dove mancano riscontri.",
-    "recovery": "Obiettivi di ripristino raggiunti",
-    "recoveryDetail": "In questo esempio, il pagamento torna a funzionare in 24 minuti. La durata dell’interruzione e la perdita di dati rientrano nei limiti concordati.",
-    "risk": "Rischio di accesso",
-    "riskDetail": "Un account di emergenza mantiene l’accesso dopo la scadenza dell’autorizzazione.",
-    "decision": "Decisione umana",
-    "decisionDetail": "Il responsabile del servizio mantiene i pagamenti sospesi finché il team non revoca l’accesso e verifica la correzione."
+    "title": "Quanto sono esposti i tuoi servizi agli attacchi informatici?",
+    "body": "Prima di un incidente, il team potrà valutare i rischi per ogni servizio e le sue dipendenze, separatamente o durante un’esercitazione di disaster recovery.",
+    "exposure": {
+      "title": "Esposizione e impatto aziendale",
+      "detail": "Quali minacce note potrebbero fermare le attività, compromettere i dati o impedire il ripristino?"
+    },
+    "safeguards": {
+      "title": "Efficacia delle difese",
+      "detail": "Quali protezioni hanno funzionato, quali hanno fallito e dove mancano prove affidabili?"
+    },
+    "priorities": {
+      "title": "Priorità di intervento",
+      "detail": "Il team valuta il rischio residuo, stabilisce le priorità e assegna responsabili, scadenze e nuove verifiche."
+    },
+    "open": "Esplora le 8 aree di valutazione",
+    "caption": "Che cosa valuterà l’esercitazione?",
+    "close": "Chiudi",
+    "intro": "Il team userà prove aggiornate e autorizzate per valutare il servizio, le sue dipendenze e l’ambiente di ripristino.",
+    "note": "Se 8 risorse su 10 hanno una valutazione aggiornata, mancano prove sulle altre 2. Anche con un’ampia copertura, un solo problema critico può impedire un ripristino sicuro.",
+    "areas": {
+      "identity": {
+        "title": "Identità e privilegi",
+        "question": "Chi può ripristinare il servizio? È documentata la revoca dell’accesso temporaneo?"
+      },
+      "isolation": {
+        "title": "Infrastruttura e isolamento",
+        "question": "Un guasto può coinvolgere altri servizi o l’ambiente di ripristino?"
+      },
+      "secrets": {
+        "title": "Segreti e credenziali",
+        "question": "Il ripristino può riattivare vecchie credenziali o accessi revocati?"
+      },
+      "supplyChain": {
+        "title": "Filiera del software",
+        "question": "La versione in uso ha un’origine affidabile? Quali vulnerabilità note la riguardano?"
+      },
+      "backups": {
+        "title": "Backup",
+        "question": "Le copie sono isolate e integre? Quando il team ha dimostrato di poterle ripristinare?"
+      },
+      "privacy": {
+        "title": "Privacy",
+        "question": "Uso, accesso, ubicazione e conservazione dei dati rispettano le regole aziendali?"
+      },
+      "response": {
+        "title": "Risposta agli incidenti",
+        "question": "Quanto tempo impiega il team a rilevare, prendere in carico e contenere l’incidente simulato?"
+      },
+      "restoredService": {
+        "title": "Servizio ripristinato",
+        "question": "Dopo la simulazione, i dati sono integri? I controlli di accesso e il monitoraggio funzionano?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Un Control Plane · tre risultati",

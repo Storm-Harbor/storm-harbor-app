@@ -60,7 +60,7 @@
     "openVideo": "Obre el vídeo",
     "pauseScenarios": "Atura la rotació d’imatges",
     "playScenarios": "Reprèn la rotació d’imatges",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo disponible · Motor en desenvolupament",
     "title": "Si tot s’aturés ara, quant trigaries",
     "titleAccent": "a tornar a operar?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Ciberseguretat · Exercici previst",
-    "title": "És segur tornar a acceptar comandes?",
-    "body": "Els equips podran avaluar l’exposició a ciberatacs per separat o durant un exercici de recuperació. La revisió indicarà quines mesures de protecció han funcionat, quines han fallat i on falten proves.",
-    "recovery": "Objectius de recuperació assolits",
-    "recoveryDetail": "En aquest exemple, el procés de compra torna a funcionar en 24 minuts. La interrupció i la pèrdua de dades es mantenen dins dels límits acordats.",
-    "risk": "Risc d’accés",
-    "riskDetail": "Un compte d’emergència conserva l’accés un cop vençut el termini autoritzat.",
-    "decision": "Decisió humana",
-    "decisionDetail": "La persona responsable del servei manté les compres suspeses fins que l’equip revoqui l’accés i comprovi la correcció."
+    "title": "Fins a quin punt estan exposats els teus serveis a ciberatacs?",
+    "body": "Abans d’un incident, l’equip podrà avaluar els riscos de cada servei i les seves dependències, per separat o en un exercici de recuperació davant de desastres.",
+    "exposure": {
+      "title": "Exposició i impacte en el negoci",
+      "detail": "Quines amenaces conegudes poden interrompre l’activitat, comprometre dades o impedir la recuperació?"
+    },
+    "safeguards": {
+      "title": "Eficàcia de les defenses",
+      "detail": "Quines proteccions han funcionat, quines han fallat i on falten proves fiables?"
+    },
+    "priorities": {
+      "title": "Prioritats de correcció",
+      "detail": "L’equip valora el risc residual, decideix què cal corregir primer i assigna responsables, terminis i noves proves."
+    },
+    "open": "Explora les 8 àrees de l’avaluació",
+    "caption": "Què s’avaluarà durant l’exercici?",
+    "close": "Tanca",
+    "intro": "L’equip farà servir proves autoritzades i actuals per avaluar el servei, les dependències i l’entorn de recuperació.",
+    "note": "Si 8 de 10 actius tenen una revisió vigent, falten proves dels altres 2. Fins i tot amb una cobertura àmplia, una sola fallada crítica pot impedir una recuperació segura.",
+    "areas": {
+      "identity": {
+        "title": "Identitat i privilegis",
+        "question": "Qui pot recuperar el servei? Hi ha proves de la revocació de l’accés temporal?"
+      },
+      "isolation": {
+        "title": "Infraestructura i aïllament",
+        "question": "Una fallada pot afectar altres serveis o l’entorn de recuperació?"
+      },
+      "secrets": {
+        "title": "Secrets i credencials",
+        "question": "La restauració pot reactivar credencials antigues o accessos revocats?"
+      },
+      "supplyChain": {
+        "title": "Cadena de subministrament de programari",
+        "question": "És fiable l’origen de la versió desplegada? Quines vulnerabilitats conegudes l’afecten?"
+      },
+      "backups": {
+        "title": "Còpies de seguretat",
+        "question": "Estan aïllades i íntegres? Quan va demostrar l’equip que les pot restaurar?"
+      },
+      "privacy": {
+        "title": "Privadesa",
+        "question": "L’ús, l’accés, la ubicació i la conservació de les dades respecten les normes de l’organització?"
+      },
+      "response": {
+        "title": "Resposta a incidents",
+        "question": "Quant triga l’equip a detectar, reconèixer i contenir l’incident simulat?"
+      },
+      "restoredService": {
+        "title": "Servei restaurat",
+        "question": "Després de la recuperació simulada, es manté la integritat de les dades i funcionen els controls d’accés i el monitoratge?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Un Control Plane · tres resultats",
