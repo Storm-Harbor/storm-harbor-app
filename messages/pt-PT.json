@@ -60,7 +60,7 @@
     "openVideo": "Abrir vídeo",
     "pauseScenarios": "Pausar a rotação das imagens",
     "playScenarios": "Retomar a rotação das imagens",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo disponível · Motor em desenvolvimento",
     "title": "Se tudo parasse agora, quanto tempo levaria",
     "titleAccent": "a voltar a operar?",
@@ -105,14 +105,59 @@
   },
   "cyber": {
     "eyebrow": "Cibersegurança · Exercício previsto",
-    "title": "É seguro voltar a aceitar encomendas?",
-    "body": "As equipas poderão avaliar a exposição a ciberataques em separado ou durante um exercício de recuperação. A análise mostrará que medidas de proteção funcionaram, quais falharam e onde faltam provas.",
-    "recovery": "Objetivos de recuperação cumpridos",
-    "recoveryDetail": "Neste exemplo, o pagamento volta a funcionar em 24 minutos. O tempo de indisponibilidade e a perda de dados ficam dentro dos limites acordados.",
-    "risk": "Risco de acesso",
-    "riskDetail": "Uma conta de emergência mantém o acesso depois de terminar o prazo autorizado.",
-    "decision": "Decisão humana",
-    "decisionDetail": "O responsável pelo serviço mantém os pagamentos suspensos até a equipa revogar o acesso e confirmar a correção."
+    "title": "Até que ponto estão os seus serviços expostos a ataques?",
+    "body": "Antes de um incidente, a sua equipa poderá avaliar os riscos de cada serviço e das suas dependências. A análise poderá decorrer em separado ou integrar um exercício de recuperação de desastres.",
+    "exposure": {
+      "title": "Exposição e impacto no negócio",
+      "detail": "Que ameaças conhecidas podem interromper a atividade, comprometer dados ou impedir a recuperação?"
+    },
+    "safeguards": {
+      "title": "Eficácia das defesas",
+      "detail": "Que proteções funcionaram, quais falharam e onde faltam provas fiáveis?"
+    },
+    "priorities": {
+      "title": "Prioridades de correção",
+      "detail": "A equipa avalia o risco que subsiste, decide o que corrigir primeiro e define responsáveis, prazos e novos testes."
+    },
+    "open": "Explorar as 8 áreas da avaliação",
+    "caption": "O que vai ser avaliado no exercício?",
+    "close": "Fechar",
+    "intro": "A equipa utilizará provas atuais e autorizadas para avaliar o serviço, as suas dependências e o ambiente de recuperação.",
+    "note": "Se 8 em cada 10 ativos têm uma avaliação atual, faltam provas sobre os outros 2. Mesmo com uma cobertura ampla, uma única falha crítica pode impedir uma recuperação segura.",
+    "areas": {
+      "identity": {
+        "title": "Identidade e privilégios",
+        "question": "Quem pode recuperar o serviço? Há provas de que o acesso temporário foi revogado?"
+      },
+      "isolation": {
+        "title": "Infraestrutura e isolamento",
+        "question": "Uma falha num ambiente pode afetar outros serviços ou o ambiente de recuperação?"
+      },
+      "secrets": {
+        "title": "Segredos e credenciais",
+        "question": "O restauro pode reativar credenciais antigas ou acessos já revogados?"
+      },
+      "supplyChain": {
+        "title": "Cadeia de fornecimento de software",
+        "question": "A versão em utilização tem uma origem de confiança? Que vulnerabilidades conhecidas se lhe aplicam?"
+      },
+      "backups": {
+        "title": "Cópias de segurança",
+        "question": "Estão isoladas e íntegras? Quando comprovou a equipa que as consegue restaurar?"
+      },
+      "privacy": {
+        "title": "Privacidade",
+        "question": "A utilização, o acesso, a localização e a conservação dos dados respeitam as regras da organização?"
+      },
+      "response": {
+        "title": "Resposta a incidentes",
+        "question": "Quanto tempo demora a equipa a detetar, reconhecer e conter o incidente simulado?"
+      },
+      "restoredService": {
+        "title": "Serviço restaurado",
+        "question": "Após a recuperação simulada, os dados mantêm-se íntegros e os controlos de acesso e a monitorização funcionam?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Um Control Plane · três resultados",

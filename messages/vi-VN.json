@@ -60,7 +60,7 @@
     "openVideo": "Mở video",
     "pauseScenarios": "Tạm dừng chuyển ảnh",
     "playScenarios": "Tiếp tục chuyển ảnh",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Đã có demo · Công cụ khôi phục đang được phát triển",
     "title": "Nếu mọi thứ dừng lại ngay lúc này, cần bao lâu",
     "titleAccent": "để hoạt động trở lại?",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "An ninh mạng · Diễn tập dự kiến",
-    "title": "Đã an toàn để nhận đơn hàng trở lại chưa?",
-    "body": "Các nhóm sẽ có thể đánh giá mức độ phơi nhiễm trước các cuộc tấn công mạng riêng biệt hoặc trong buổi diễn tập khôi phục. Kết quả sẽ cho biết biện pháp nào hiệu quả, biện pháp nào thất bại và khâu nào còn thiếu bằng chứng.",
-    "recovery": "Đạt mục tiêu khôi phục",
-    "recoveryDetail": "Trong ví dụ này, chức năng thanh toán hoạt động trở lại sau 24 phút. Thời gian gián đoạn và lượng dữ liệu bị mất đều nằm trong giới hạn đã thống nhất.",
-    "risk": "Rủi ro truy cập",
-    "riskDetail": "Tài khoản khẩn cấp vẫn truy cập được dù quyền đã hết hạn.",
-    "decision": "Quyết định của người phụ trách",
-    "decisionDetail": "Người phụ trách dịch vụ tiếp tục tạm ngừng nhận đơn cho đến khi nhóm thu hồi quyền truy cập và xác minh kết quả."
+    "title": "Dịch vụ của bạn đối mặt với nguy cơ tấn công mạng nào?",
+    "body": "Trước khi xảy ra sự cố, nhóm của bạn sẽ có thể đánh giá rủi ro của từng dịch vụ và các thành phần phụ thuộc, riêng biệt hoặc trong buổi diễn tập khôi phục sau thảm họa.",
+    "exposure": {
+      "title": "Nguy cơ và tác động kinh doanh",
+      "detail": "Những mối đe dọa đã biết nào có thể làm gián đoạn hoạt động, gây hại cho dữ liệu hoặc cản trở việc khôi phục?"
+    },
+    "safeguards": {
+      "title": "Hiệu quả của các biện pháp bảo vệ",
+      "detail": "Biện pháp nào có tác dụng, biện pháp nào thất bại và ở đâu còn thiếu bằng chứng đáng tin cậy?"
+    },
+    "priorities": {
+      "title": "Ưu tiên khắc phục",
+      "detail": "Nhóm đánh giá rủi ro còn lại, xếp thứ tự ưu tiên, chỉ định người phụ trách, thời hạn và lần kiểm tra lại."
+    },
+    "open": "Khám phá 8 lĩnh vực đánh giá",
+    "caption": "Buổi diễn tập sẽ đánh giá những gì?",
+    "close": "Đóng",
+    "intro": "Nhóm sẽ dùng bằng chứng cập nhật và được phép sử dụng để đánh giá dịch vụ, các thành phần phụ thuộc và môi trường khôi phục.",
+    "note": "Nếu 8 trong 10 tài sản có kết quả đánh giá còn hiệu lực thì 2 tài sản còn lại vẫn thiếu bằng chứng. Dù phạm vi đánh giá rộng, chỉ một thiếu sót nghiêm trọng cũng có thể ngăn việc khôi phục an toàn.",
+    "areas": {
+      "identity": {
+        "title": "Danh tính và đặc quyền",
+        "question": "Ai có thể khôi phục dịch vụ? Có bằng chứng cho thấy quyền truy cập tạm thời đã bị thu hồi không?"
+      },
+      "isolation": {
+        "title": "Hạ tầng và cách ly",
+        "question": "Sự cố có thể lan sang dịch vụ khác hoặc môi trường khôi phục không?"
+      },
+      "secrets": {
+        "title": "Thông tin bí mật và thông tin xác thực",
+        "question": "Việc khôi phục có thể kích hoạt lại thông tin xác thực cũ hoặc quyền truy cập đã thu hồi không?"
+      },
+      "supplyChain": {
+        "title": "Chuỗi cung ứng phần mềm",
+        "question": "Phiên bản đang dùng có nguồn gốc đáng tin cậy không? Những lỗ hổng đã biết nào ảnh hưởng đến phiên bản này?"
+      },
+      "backups": {
+        "title": "Bản sao lưu",
+        "question": "Các bản sao có được cách ly và còn nguyên vẹn không? Lần gần nhất nhóm chứng minh có thể khôi phục chúng là khi nào?"
+      },
+      "privacy": {
+        "title": "Quyền riêng tư",
+        "question": "Việc sử dụng, truy cập, vị trí và thời hạn lưu giữ dữ liệu có phù hợp với quy định của tổ chức không?"
+      },
+      "response": {
+        "title": "Ứng phó sự cố",
+        "question": "Nhóm cần bao lâu để phát hiện, xác nhận và khoanh vùng sự cố mô phỏng?"
+      },
+      "restoredService": {
+        "title": "Dịch vụ đã khôi phục",
+        "question": "Sau buổi diễn tập, dữ liệu có còn nguyên vẹn, các cơ chế kiểm soát truy cập và giám sát có hoạt động không?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Một Control Plane · ba kết quả",

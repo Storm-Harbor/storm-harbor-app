@@ -60,7 +60,7 @@
     "openVideo": "Maak video oop",
     "pauseScenarios": "Onderbreek die beeldwisseling",
     "playScenarios": "Hervat die beeldwisseling",
-    "eyebrow": "Disaster Recovery Open Source",
+    "eyebrow": "Open Source Disaster Recovery and Cybersecurity",
     "status": "Demo beskikbaar · Herstelenjin in ontwikkeling",
     "title": "As alles nou stop, hoe lank sal dit neem",
     "titleAccent": "om weer aan die gang te kom?",
@@ -107,14 +107,59 @@
   },
   "cyber": {
     "eyebrow": "Kuberveiligheid · Beplande oefening",
-    "title": "Is dit veilig om weer bestellings te aanvaar?",
-    "body": "Spanne sal hul blootstelling aan kuberaanvalle afsonderlik of tydens ’n hersteloefening kan beoordeel. Die beoordeling sal wys watter beskermingsmaatreëls gewerk het, watter misluk het en waar bewyse ontbreek.",
-    "recovery": "Hersteldoelwitte bereik",
-    "recoveryDetail": "In hierdie voorbeeld werk die betaalstelsel weer ná 24 minute. Stilstand en dataverlies bly binne die ooreengekome perke.",
-    "risk": "Toegangsrisiko",
-    "riskDetail": "’n Noodrekening het steeds toegang nadat die magtiging verval het.",
-    "decision": "Menslike besluit",
-    "decisionDetail": "Die diensverantwoordelike hou bestellings terug totdat die span die toegang ingetrek en die regstelling bevestig het."
+    "title": "Hoe blootgestel is jou dienste aan kuberaanvalle?",
+    "body": "Jou span sal voor ’n voorval die risiko’s vir elke diens en sy afhanklikhede kan beoordeel, afsonderlik of as deel van ’n ramphersteloefening.",
+    "exposure": {
+      "title": "Blootstelling en sake-impak",
+      "detail": "Watter bekende bedreigings kan bedrywighede ontwrig, data in gevaar stel of herstel verhinder?"
+    },
+    "safeguards": {
+      "title": "Doeltreffendheid van beskerming",
+      "detail": "Watter maatreëls het gewerk, watter het misluk en waar ontbreek betroubare bewyse?"
+    },
+    "priorities": {
+      "title": "Wat moet eerste reggestel word?",
+      "detail": "Die span beoordeel die oorblywende risiko, bepaal prioriteite en wys verantwoordelikes, sperdatums en hertoetse aan."
+    },
+    "open": "Verken die 8 beoordelingsgebiede",
+    "caption": "Wat sal die oefening beoordeel?",
+    "close": "Sluit",
+    "intro": "Die span sal die diens, sy afhanklikhede en die herstelomgewing aan die hand van goedgekeurde, onlangse bewyse beoordeel.",
+    "note": "As 8 uit 10 bates onlangs nagegaan is, ontbreek bewyse vir die ander 2. Selfs met wye dekking kan een kritieke gebrek veilige herstel verhinder.",
+    "areas": {
+      "identity": {
+        "title": "Identiteit en toegangsregte",
+        "question": "Wie kan die diens herstel? Is daar bewys dat tydelike toegang herroep is?"
+      },
+      "isolation": {
+        "title": "Infrastruktuur en isolasie",
+        "question": "Kan ’n fout ander dienste of die herstelomgewing raak?"
+      },
+      "secrets": {
+        "title": "Geheime en aanmeldbesonderhede",
+        "question": "Kan herstel ou aanmeldbesonderhede of herroepe toegang heraktiveer?"
+      },
+      "supplyChain": {
+        "title": "Sagtewarevoorsieningsketting",
+        "question": "Kom die weergawe in gebruik van ’n betroubare bron? Watter bekende kwesbaarhede raak dit?"
+      },
+      "backups": {
+        "title": "Rugsteunkopieë",
+        "question": "Is die kopieë geïsoleer en ongeskonde? Wanneer het die span laas bewys dat hulle dit kan herstel?"
+      },
+      "privacy": {
+        "title": "Privaatheid",
+        "question": "Voldoen die gebruik, toegang, ligging en bewaring van data aan die organisasie se reëls?"
+      },
+      "response": {
+        "title": "Voorvalreaksie",
+        "question": "Hoe lank neem dit om die nagebootste voorval op te spoor, te erken en te beperk?"
+      },
+      "restoredService": {
+        "title": "Herstelde diens",
+        "question": "Is die data ná die simulasie ongeskonde en werk die toegangsbeheer en monitering?"
+      }
+    }
   },
   "capabilities": {
     "eyebrow": "Een Control Plane · drie uitkomste",

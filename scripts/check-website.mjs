@@ -46,7 +46,8 @@ for (const locale of locales) {
   assert.ok(html.includes('href="#contact"'), `${locale}: missing contact navigation`);
   assert.ok(html.includes("/footer-lighthouse.webp"), `${locale}: missing footer scenery`);
   assert.doesNotMatch(html, /id="support"|href="#support"|community\/sponsorship|name="amount"/);
-  for (const section of ["lens-demo", "contact", "recovery-story", "get-started", "questions"]) {
+  assert.match(html, /src="[^"]*\/_next\/static\/media\/security-campus-4k\.[\w-]+\.webp"/, `${locale}: missing security campus`);
+  for (const section of ["lens-demo", "contact", "recovery-story", "cyber-resilience", "cyber-areas", "get-started", "questions"]) {
     assert.ok(html.includes(`id="${section}"`), `${locale}: missing product journey ${section}`);
   }
   assert.ok(html.includes("Storm Harbor") && html.includes("DigitalOcean"), `${locale}: product and multicloud content must be rendered`);
