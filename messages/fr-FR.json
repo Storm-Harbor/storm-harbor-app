@@ -103,6 +103,17 @@
     "body": "Une interruption est un événement métier. Une base, un fournisseur d’identité ou une permission manquante peut arrêter un service malgré les sauvegardes. Storm Harbor est conçu pour relier ces dépendances à un parcours explicite, des responsables et des contrôles utiles au service.",
     "question": "Ce service peut-il être restauré maintenant, dans les RTO et RPO convenus ?"
   },
+  "cyber": {
+    "eyebrow": "Cybersécurité · Exercice prévu",
+    "title": "Peut-on à nouveau accepter des commandes en toute sécurité ?",
+    "body": "Les équipes pourront évaluer leur exposition aux cyberattaques séparément ou lors d’un exercice de reprise. Le bilan distinguera les protections efficaces, les défaillances et les points pour lesquels il manque des preuves.",
+    "recovery": "Objectifs de reprise atteints",
+    "recoveryDetail": "Dans cet exemple, le paiement fonctionne à nouveau en 24 minutes. La durée de l’interruption et la perte de données restent dans les limites convenues.",
+    "risk": "Risque lié aux accès",
+    "riskDetail": "Un compte d’urgence conserve ses droits après l’expiration de l’autorisation.",
+    "decision": "Décision humaine",
+    "decisionDetail": "La personne responsable du service maintient les paiements suspendus jusqu’à ce que l’équipe révoque les droits et vérifie la correction."
+  },
   "capabilities": {
     "eyebrow": "Un Control Plane · trois résultats",
     "title": "Connaître. Prouver. Restaurer.",

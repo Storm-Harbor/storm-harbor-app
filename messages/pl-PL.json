@@ -105,6 +105,17 @@
     "body": "Przestój dotyczy biznesu. Baza danych, dostawca tożsamości lub brak uprawnień może zatrzymać usługę mimo kopii zapasowych. Projekt Storm Harbor łączy te zależności z jasną ścieżką, właścicielami i kontrolami istotnymi dla usługi.",
     "question": "Czy usługę można teraz odtworzyć w uzgodnionych granicach RTO i RPO?"
   },
+  "cyber": {
+    "eyebrow": "Cyberbezpieczeństwo · Planowane ćwiczenie",
+    "title": "Czy można już bezpiecznie przyjmować zamówienia?",
+    "body": "Zespoły będą mogły oceniać narażenie na cyberataki niezależnie lub w trakcie ćwiczeń odtwarzania usług. Ocena pokaże, które zabezpieczenia zadziałały, które zawiodły i gdzie brakuje dowodów.",
+    "recovery": "Cele odtworzenia osiągnięte",
+    "recoveryDetail": "W tym przykładzie obsługa zamówień działa ponownie po 24 minutach. Czas przestoju i utrata danych mieszczą się w uzgodnionych granicach.",
+    "risk": "Ryzyko związane z dostępem",
+    "riskDetail": "Konto awaryjne nadal ma dostęp mimo wygaśnięcia uprawnień.",
+    "decision": "Decyzja człowieka",
+    "decisionDetail": "Osoba odpowiedzialna za usługę wstrzymuje przyjmowanie zamówień do czasu, aż zespół cofnie dostęp i sprawdzi skuteczność poprawki."
+  },
   "capabilities": {
     "eyebrow": "Jeden Control Plane · trzy rezultaty",
     "title": "Poznaj. Udowodnij. Odzyskaj.",

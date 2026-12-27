@@ -103,6 +103,17 @@
     "body": "A indisponibilidade afeta o negócio. Uma base de dados, um fornecedor de identidade ou uma permissão ausente pode parar todo um serviço mesmo com backups. O projeto do Storm Harbor conecta essas dependências a uma jornada explícita, responsáveis definidos e verificações relevantes para o serviço.",
     "question": "Este serviço pode ser recuperado agora, dentro do RTO e RPO acordados?"
   },
+  "cyber": {
+    "eyebrow": "Cibersegurança · Exercício previsto",
+    "title": "É seguro voltar a aceitar encomendas?",
+    "body": "As equipas poderão avaliar a exposição a ciberataques em separado ou durante um exercício de recuperação. A análise mostrará que medidas de proteção funcionaram, quais falharam e onde faltam provas.",
+    "recovery": "Objetivos de recuperação cumpridos",
+    "recoveryDetail": "Neste exemplo, o pagamento volta a funcionar em 24 minutos. O tempo de indisponibilidade e a perda de dados ficam dentro dos limites acordados.",
+    "risk": "Risco de acesso",
+    "riskDetail": "Uma conta de emergência mantém o acesso depois de terminar o prazo autorizado.",
+    "decision": "Decisão humana",
+    "decisionDetail": "O responsável pelo serviço mantém os pagamentos suspensos até a equipa revogar o acesso e confirmar a correção."
+  },
   "capabilities": {
     "eyebrow": "Um Control Plane · três resultados",
     "title": "Conheça. Comprove. Recupere.",
