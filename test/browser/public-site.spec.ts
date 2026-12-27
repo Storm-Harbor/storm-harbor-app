@@ -117,6 +117,12 @@ for (const locale of locales) {
     await explore.click();
     await expect(areas).toHaveCSS("direction", localeDirection(locale));
     expect(await areas.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    const numberLines = await areas.locator("li > span").evaluateAll(numbers => numbers.map(number => {
+      const range = document.createRange();
+      range.selectNodeContents(number);
+      return range.getClientRects().length;
+    }));
+    expect(numberLines).toEqual(keys.map(() => 1));
     await areas.locator(".cyber-note").scrollIntoViewIfNeeded();
     await expect(close).toBeInViewport();
     await close.click();
