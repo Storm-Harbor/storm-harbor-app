@@ -2,7 +2,7 @@
 
 import {useRef, useState, useSyncExternalStore} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {allowsImpactPreview, calculateBusinessImpact, impactCurrencies, readImpactNumber, suggestedImpactCurrency, type ImpactCurrency, type ImpactResult} from '@/lib/business-impact';
+import {allowsImpactPreview, calculateBusinessImpact, impactCurrencies, readImpactNumber, suggestedImpactCurrency, type ImpactCurrency, type ImpactResult, type ImpactCosts} from '@/lib/business-impact';
 import {publicLinks} from '@/lib/public-links';
 
 /**
@@ -11,6 +11,8 @@ import {publicLinks} from '@/lib/public-links';
  * it neither requests an email nor simulates server validation or CRM delivery.
  */
 const subscribePreview = () => () => {};
+const costFields = ['employees', 'employeeRate', 'productivity', 'recoveryRate', 'overtimeRate', 'incidentFixed'] as const;
+const emptyCosts = () => Object.fromEntries(costFields.map(key => [key, ''])) as Record<typeof costFields[number], string>;
 
 export function BusinessImpactCalculator() {
   const t = useTranslations('impact');
@@ -25,6 +27,7 @@ export function BusinessImpactCalculator() {
   const [customHours, setCustomHours] = useState('');
   const [currency, setCurrency] = useState<ImpactCurrency>(() => suggestedImpactCurrency(locale));
   const [result, setResult] = useState<ImpactResult | null>(null);
+  const [costValues, setCostValues] = useState(emptyCosts);
   const [error, setError] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -36,15 +39,16 @@ export function BusinessImpactCalculator() {
     event.preventDefault();
     if (!preview) return;
     const operatingHours = readImpactNumber(hours === 'custom' ? customHours : hours);
+    const costs: ImpactCosts = Object.fromEntries(costFields.filter(key => costValues[key] !== '').map(key => [key, readImpactNumber(costValues[key])]));
     const next = calculateBusinessImpact(mode === 'transactions'
-      ? {mode, operatingHours, transactions: readImpactNumber(transactions), ticket: readImpactNumber(ticket)}
-      : {mode, operatingHours, monthlyRevenue: readImpactNumber(revenue)});
+      ? {mode, operatingHours, costs, transactions: readImpactNumber(transactions), ticket: readImpactNumber(ticket)}
+      : {mode, operatingHours, costs, monthlyRevenue: readImpactNumber(revenue)});
     setResult(next); setError(!next);
     if (next) requestAnimationFrame(() => resultRef.current?.focus());
   }
   function reset() {
     setTransactions(''); setTicket(''); setRevenue(''); setCustomHours('');
-    setHours('8'); invalidate();
+    setHours('8'); setCostValues(emptyCosts()); invalidate();
     requestAnimationFrame(() => formRef.current?.querySelector<HTMLInputElement>('input')?.focus());
   }
   return (
@@ -105,7 +109,18 @@ export function BusinessImpactCalculator() {
                   {impactCurrencies.map(code => <option key={code} value={code}>{code}</option>)}
                 </select>
                 <p className="impact-helper">{t('noExchange')}</p>
-                {error && <p className="impact-error" role="alert">{t('invalid')}</p>}
+                <details className="impact-cost-options">
+                  <summary>{t('costsTitle')}</summary>
+                  <p className="impact-helper">{t('costsHelp')}</p>
+                  <div className="impact-cost-fields">
+                    {costFields.map(key => <div key={key}>
+                      <label htmlFor={`impact-${key}`}>{t(key)}</label>
+                      <input id={`impact-${key}`} type="number" inputMode={key === 'employees' ? 'numeric' : 'decimal'} min="0" max={key === 'productivity' ? 100 : undefined} step={key === 'employees' ? '1' : 'any'} value={costValues[key]} onChange={event => {setCostValues(previous => ({...previous, [key]: event.target.value})); invalidate();}} aria-describedby="impact-cost-help" />
+                    </div>)}
+                  </div>
+                  <p id="impact-cost-help" className="impact-helper">{t('incidentHelp')}</p>
+                </details>
+                {error && <p className="impact-error" role="alert">{t('invalid')} {t('costInvalid')}</p>}
                 <button type="submit" className="impact-primary">{t('calculate')}</button>
                 <p className="impact-privacy">{t('localOnly')}</p>
               </form>
@@ -114,22 +129,38 @@ export function BusinessImpactCalculator() {
                   <div className="impact-report-brand">Storm Harbor · {t('eyebrow')}</div>
                   <h3>{t('resultsTitle')}</h3>
                   <div className="impact-hourly"><span>{t('hourly')}</span><strong data-testid="impact-hourly" dir="auto">{money(result.hourly)}</strong></div>
-                  <h4>{t('exposure')}</h4>
+                  <dl className="impact-cost-summary">
+                    <div><dt>{t('workforce')} · {t('hours', {value: number(1)})}</dt><dd data-testid="impact-workforce-hourly">{result.hasWorkforce ? money(result.workforceHourly) : t('notProvided')}</dd></div>
+                    <div><dt>{t('extraCosts')} · {t('hours', {value: number(1)})}</dt><dd data-testid="impact-extra-hourly">{result.hasHourlyExtras ? money(result.extraHourly) : t('notProvided')}</dd></div>
+                  </dl>
+                  <h4>{t('combined')}</h4>
                   <p className="impact-helper">{t('affectedHours')}</p>
                   <ul className="impact-bars">
                     {result.scenarios.map((scenario, i) => <li key={scenario.hours}>
-                      <div><span>{scenario.hours === .5 ? t('halfHour') : t('hours', {value: number(scenario.hours)})}</span><strong dir="auto" data-testid={`impact-exposure-${scenario.hours}`}>{money(scenario.exposure)}</strong></div>
-                      <div className="impact-bar-track" aria-hidden="true"><div className={`impact-bar impact-bar-${i}`} style={{width: `${scenario.hours / 24 * 100}%`}} /></div>
+                      <details className="impact-scenario-detail">
+                        <summary aria-label={`${scenario.hours === .5 ? t('halfHour') : t('hours', {value: number(scenario.hours)})} — ${t('breakdown')}`} title={t('breakdown')}>
+                          <div className="impact-scenario-heading"><span>{scenario.hours === .5 ? t('halfHour') : t('hours', {value: number(scenario.hours)})} <span className="impact-expand-icon" aria-hidden="true">+</span></span><strong dir="auto" data-testid={`impact-exposure-${scenario.hours}`}>{money(scenario.total)}</strong></div>
+                          <div className="impact-bar-track" aria-hidden="true"><div className={`impact-bar impact-bar-${i}`} style={{width: `${scenario.total / result.scenarios[4].total * 100}%`}} /></div>
+                        </summary>
+                        <dl><div><dt>{t('exposure')}</dt><dd>{money(scenario.exposure)}</dd></div>
+                        <div><dt>{t('extraCosts')}</dt><dd>{result.hasExtras ? money(scenario.extraCosts) : t('notProvided')}</dd></div>
+                        <div><dt>{t('workforce')}</dt><dd>{result.hasWorkforce ? money(scenario.workforce) : t('notProvided')}</dd></div></dl>
+                      </details>
                     </li>)}
                   </ul>
                   <aside className="impact-comparison">
                     <h4>{t('comparison')}</h4>
-                    <div className="impact-comparison-values"><span>{t('hours', {value: number(8)})}<b dir="auto">{money(result.hourly * 8)}</b></span><span className="impact-comparison-arrow" aria-hidden="true">→</span><span>{t('hours', {value: number(1)})}<b dir="auto">{money(result.hourly)}</b></span></div>
+                    <div className="impact-comparison-values"><span>{t('hours', {value: number(8)})}<b dir="auto">{money(result.scenarios[3].total)}</b></span><span className="impact-comparison-arrow" aria-hidden="true">→</span><span>{t('hours', {value: number(1)})}<b dir="auto">{money(result.scenarios[1].total)}</b></span></div>
                     <p>{t('difference')} <strong dir="auto">{money(result.difference)}</strong></p>
                     <p className="impact-helper">{t('hypothetical')}</p>
                   </aside>
                   <p className="impact-assumptions">{t('assumptions')}</p>
                   <p className="impact-assumptions">{t('disclaimer')}</p>
+                  <details className="impact-method"><summary>{t('sources')}</summary>
+                    <p className="impact-assumptions">{t('costAssumptions')}</p>
+                    <p className="impact-assumptions">{t('notEstimated')}</p>
+                    <p className="impact-sources"><a href="https://www.oregon.gov/delc/Documents/delc-ready-business-impact-analysis-worksheet.pdf" target="_blank" rel="noreferrer">Ready.gov — BIA</a> · <a href="https://doi.org/10.6028/NIST.SP.800-184" target="_blank" rel="noreferrer">NIST SP 800-184</a></p>
+                  </details>
                   <div className="impact-report-actions"><button type="button" onClick={() => window.print()}>{t('print')}</button><button type="button" onClick={reset}>{t('reset')}</button></div>
                 </div> : <div className="impact-empty">
                   <span aria-hidden="true" className="impact-empty-icon">↗</span><h3>{t('emptyTitle')}</h3><p>{t('emptyBody')}</p>
