@@ -1,3 +1,4 @@
+import {BusinessImpactCalculator} from "./BusinessImpactCalculator";
 import {useTranslations} from "next-intl";
 import {PresentationVideo} from "./PresentationVideo";
 import {
@@ -73,6 +74,7 @@ export function HomePage() {
                 {t("hero.demo")}<ArrowUpRightIcon className="size-5 shrink-0" />
               </a>
               <PresentationVideo />
+              <a href="#business-impact" className="button button-ghost impact-hero-link">{t("impact.heroCta")}<ArrowRightIcon className="size-5 rtl:rotate-180" /></a>
             </div>
             <ul className="hero-benefits">
               <li><CodeIcon /><bdi lang="en" translate="no">{t("nav.openSource")}</bdi></li>
@@ -84,6 +86,8 @@ export function HomePage() {
           <LensPanel />
         </div>
       </section>
+
+      <BusinessImpactCalculator />
 
       <section id="lens-demo" className="lens-tour border-b border-white/10">
         <div className="lens-layout py-16 lg:py-24">

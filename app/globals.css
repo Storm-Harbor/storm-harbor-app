@@ -1859,3 +1859,89 @@ body:has(.film-dialog[open], #cyber-areas[open]) { overflow: hidden; }
   .story-art { width: clamp(54px, 20cqw, 90px); }
   .order-diagram .story-state { font-size: .74rem; gap: .3rem; }
 }
+
+/* Business impact calculator. Shared tokens follow the public harbor theme. */
+.impact-section{background:radial-gradient(ellipse at 86% 0%,#123b4c 0,transparent 52%),#0a1a25;border-block:1px solid #6be4e32b;scroll-margin-top:90px;color:#d4e4ee}
+.impact-shell{max-width:1320px;margin:auto;padding:80px 48px}
+.impact-eyebrow{display:block;color:#78e7df;font-size:12px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.impact-heading{max-width:870px;margin-bottom:38px}
+.impact-heading h2{color:#f2f8fc;font-size:clamp(2rem,4vw,3.8rem);line-height:1.13;font-weight:650;letter-spacing:-.035em;text-wrap:balance}
+.impact-heading p{font-size:17px;line-height:1.8;color:#a6bbc9;max-width:720px;margin-top:22px}
+.impact-gate{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid #365566;border-radius:20px;background:#102633b3;overflow:hidden}
+.impact-gate-copy{padding:40px}
+.impact-gate h3{font-size:26px;color:white;font-weight:600;line-height:1.3;margin:16px 0}
+.impact-gate-copy>p{line-height:1.8;color:#b1c6d3;font-size:15px}
+.impact-gate-icon{display:inline-flex;border:1px solid #5ecfc3;padding:6px 15px;border-radius:50%;font-size:28px;color:#8ef6e6}
+.impact-gate-action{padding:40px;background:#07182270;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.impact-section label,.impact-section legend{font-size:13px;font-weight:600;color:#c5d8e5;display:block}
+.impact-section input:not([type=radio]),.impact-section select{width:100%;border:1px solid #416176;border-radius:8px;min-height:48px;padding:10px 13px;background:#0b1c28;color:#fff;font-size:16px;box-sizing:border-box}
+.impact-section select{color-scheme:dark}
+.impact-section input:disabled{opacity:.5}
+.impact-section input:focus-visible,.impact-section select:focus-visible,.impact-section button:focus-visible,.impact-section a:focus-visible{outline:2px solid #8ef6e6;outline-offset:4px}
+.impact-primary,.impact-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:650;text-align:center;line-height:1.4;cursor:pointer}
+.impact-primary{background:#83ede1;color:#05202a;border:1px solid #83ede1}
+.impact-primary:hover{background:#b4fff3}
+.impact-secondary{background:transparent;color:#9beae4;border:1px solid #4d858e}
+.impact-secondary:hover{background:#143845}
+.impact-section button:disabled{opacity:.5;cursor:not-allowed}
+.impact-privacy,.impact-helper,.impact-status{font-size:12px!important;line-height:1.7;color:#9fb8c8!important}
+.impact-privacy{margin-top:16px}
+.impact-preview-option{border-top:1px solid #46616f;margin-top:8px;padding-top:16px}
+.impact-preview-option p,.impact-preview-banner{font-size:12px;line-height:1.7;color:#ffdea4}
+.impact-preview-option button{margin-top:12px}
+.impact-preview-banner{border:1px solid #97703966;background:#45382055;border-radius:8px;padding:12px 18px;margin-bottom:20px}
+.impact-workspace{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);border:1px solid #355766;border-radius:20px;overflow:hidden;background:#0a1c29}
+.impact-inputs{padding:32px;background:#112735;display:flex;flex-direction:column;gap:12px;border-inline-end:1px solid #355766}
+.impact-inputs>h3,.impact-results h3{font-size:23px;font-weight:600;line-height:1.4;color:#fff;margin-bottom:10px}
+.impact-inputs label:not(.impact-mode label){margin-top:9px}
+.impact-mode{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.impact-mode legend{margin-bottom:10px}
+.impact-mode label{display:flex;align-items:center;gap:9px;padding:12px 10px;border:1px solid #456471;border-radius:8px;font-size:12px;cursor:pointer}
+.impact-mode label:has(input:checked){border-color:#85e7db;background:#1a4149;color:#b7fff1}
+.impact-mode input{accent-color:#83ede1;flex-shrink:0}
+.impact-money-input{display:flex;border:1px solid #416176;border-radius:8px;background:#0b1c28;align-items:center;overflow:hidden}
+.impact-money-input input{border:0!important;min-width:0;background:transparent!important}
+.impact-money-input span{padding-inline:12px;color:#7cb2bc;font-size:12px}
+.impact-money-input:focus-within{outline:2px solid #8ef6e6;outline-offset:4px}
+.impact-money-input input:focus-visible{outline:0!important}
+.impact-error{color:#ffd4c5;font-size:13px;line-height:1.6}
+.impact-inputs>.impact-primary{margin-top:12px;width:100%}
+.impact-results{padding:36px 38px;min-width:0;outline-offset:-4px}
+.impact-report-brand{display:none}
+.impact-hourly{margin:24px 0 28px;padding-bottom:24px;border-bottom:1px solid #365160}
+.impact-hourly span{display:block;color:#a3bac7;font-size:13px;margin-bottom:6px}
+.impact-hourly strong{display:block;color:#91f2e4;font-size:clamp(1.7rem,3vw,2.7rem);font-weight:600;overflow-wrap:anywhere;letter-spacing:-.03em}
+.impact-results h4{font-size:14px;font-weight:650;line-height:1.5;color:#e3eff5}
+.impact-bars{padding:0;list-style:none;margin:23px 0 28px;display:grid;gap:20px}
+.impact-bars li>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;margin-bottom:8px}
+.impact-bars strong{color:#fff;font-size:15px;overflow-wrap:anywhere;text-align:end;min-width:0}
+.impact-bar-track{height:8px;background:#203440;border-radius:9px;overflow:hidden}
+.impact-bar{height:100%;border-radius:9px;transition:width .25s ease}
+.impact-bar-0{background:#74dfd5}.impact-bar-1{background:#50c4e7}.impact-bar-2{background:#6ea8ef}.impact-bar-3{background:#e2c073}.impact-bar-4{background:#ef9c7e}
+.impact-comparison{border:1px solid #457771;border-radius:12px;background:#12332f66;padding:20px;margin-top:30px}
+.impact-comparison-values{display:flex;align-items:center;gap:18px;margin:18px 0;justify-content:space-between}
+.impact-comparison-values>span:not(.impact-comparison-arrow){font-size:12px;color:#a3c6c6;min-width:0}
+.impact-comparison-values b{display:block;font-size:clamp(1rem,2vw,1.35rem);font-weight:600;color:#fff;margin-top:6px;overflow-wrap:anywhere}
+.impact-comparison-values>span:last-child b{color:#94f5df}
+.impact-comparison-arrow{font-size:22px;color:#7cc3bb}
+[dir=rtl] .impact-comparison-arrow{transform:rotate(180deg)}
+.impact-comparison>p{font-size:13px;line-height:1.7;margin-top:12px}
+.impact-comparison p strong{color:#94f5df;display:inline-block}
+.impact-assumptions{font-size:12px;line-height:1.8;color:#a5bbc9;margin-top:18px}
+.impact-report-actions{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid #355160;margin-top:22px;padding-top:16px}
+.impact-report-actions button{color:#98e9e3;font-size:13px;text-decoration:underline;text-underline-offset:4px;padding-block:6px;cursor:pointer}
+.impact-empty{display:flex;flex-direction:column;justify-content:center;min-height:580px;max-width:440px;margin:auto}
+.impact-empty-icon{font-size:44px;color:#65bbb4;margin-bottom:12px}
+.impact-empty p{font-size:15px;line-height:1.8;color:#9db6c6}
+.impact-empty-bars{display:grid;gap:16px;margin:35px 0 28px;opacity:.22}
+.impact-empty-bars i{display:block;height:8px;background:#65d5ca;border-radius:8px}
+.impact-conversion{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:36px;padding:32px 0 0;border-top:1px solid #355766}
+.impact-conversion h3{font-size:25px;line-height:1.35;color:#fff;max-width:600px}
+.impact-conversion p{font-size:14px;color:#a2bccb;line-height:1.8;margin-top:16px}
+.impact-conversion-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.impact-conversion-actions>a:last-child{font-size:14px;text-align:center;color:#acece7;padding:12px}
+.hero-actions .impact-hero-link{border-color:#6ce3d6;color:#a3fff0}
+@media(max-width:850px){.impact-shell{padding:56px 24px}.impact-workspace,.impact-gate{grid-template-columns:1fr}.impact-gate-copy,.impact-gate-action{padding:28px}.impact-inputs{border-inline-end:0;border-bottom:1px solid #355766}.impact-empty{min-height:300px}.impact-conversion{grid-template-columns:1fr;gap:24px}.impact-results{padding:30px}.impact-gate-copy .impact-privacy{max-width:650px}}
+@media(max-width:480px){.impact-shell{padding:44px 18px}.impact-inputs,.impact-results{padding:23px 18px}.impact-gate-copy,.impact-gate-action{padding:24px 18px}.impact-heading h2{font-size:32px}.impact-mode{grid-template-columns:1fr}.impact-comparison{padding:16px 12px}.impact-comparison-values{gap:9px}.impact-bars strong{font-size:14px}.impact-bars li>div:first-child{gap:9px}}
+@media(prefers-reduced-motion:reduce){.impact-bar{transition:none}}
+@media print{html:has(#impact-report),body:has(#impact-report){background:#fff!important;color:#111!important}body:has(#impact-report) *:not(:has(#impact-report)):not(#impact-report):not(#impact-report *){display:none!important}body:has(#impact-report) *:has(#impact-report){display:block!important;position:static!important;padding:0!important;margin:0!important;border:0!important;background:white!important;overflow:visible!important;width:auto!important;min-height:0!important}#impact-report{position:static;width:100%;padding:24px;background:white;color:#111;direction:inherit}#impact-report *{color:#111!important}#impact-report .impact-report-brand{display:block;font-size:12px;margin-bottom:20px}#impact-report .impact-report-actions{display:none}#impact-report .impact-comparison{background:#f1f5f4;border-color:#aaa;break-inside:avoid}#impact-report .impact-bars li{break-inside:avoid}#impact-report .impact-bar-track{print-color-adjust:exact;-webkit-print-color-adjust:exact}#impact-report h3{font-size:22px}#impact-report .impact-hourly strong{font-size:28px}#impact-report .impact-bars{gap:12px}#impact-report .impact-assumptions{font-size:10px}}
