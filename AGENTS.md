@@ -9,3 +9,13 @@ Maintain all configured website locales and catalog/interpolation parity. The we
 Use the owning issue, Storm Harbor Project #1, issue branch and manually reviewed/merged PR. The default/integration branch is `develop`; production is `master`. New issue branches start from fetched/updated `master` and target `develop`. Only a separate same-repository `develop` PR may target `master`. Pages publication is master-only; develop validates without deploying. Keep pre-existing `next-env.d.ts` changes out of the delivery. Generated files and `._*` metadata are not source.
 
 Relevant commands: `yarn check`, `yarn build:website`, `yarn check:website`, `yarn test:website`. `PAGES_BASE_PATH` and `WEBSITE_URL` select hosting paths. Browser acceptance must run against the final static output. Record source-coverage gaps of the legacy authenticated app in its Go migration; static publication does not qualify that application.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

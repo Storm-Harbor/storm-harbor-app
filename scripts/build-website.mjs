@@ -14,6 +14,11 @@ const siteUrl = new URL(process.env.WEBSITE_URL || `https://storm-harbor.github.
 siteUrl.pathname = `${siteUrl.pathname.replace(/\/$/, "")}/`;
 if (siteUrl.protocol !== "https:") throw new Error("WEBSITE_URL must use HTTPS");
 
+// A local calculator preview must never be built for public hosting.
+if (process.env.NEXT_PUBLIC_IMPACT_PREVIEW === "true" && !["localhost", "127.0.0.1", "[::1]"].includes(siteUrl.hostname)) {
+  throw new Error("Calculator preview requires a loopback WEBSITE_URL; public builds must not enable it");
+}
+
 await mkdir(resolve(root, "website/public"), {recursive: true});
 for (const asset of ["logo.png", "lighthouse.webp", "footer-lighthouse.webp", "third-party-notices.txt", "lens-previews"]) {
   await cp(resolve(root, "public", asset), resolve(root, "website/public", asset), {recursive: true});

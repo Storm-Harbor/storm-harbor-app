@@ -475,7 +475,7 @@ test("optional diagram failure retains accessible step inspection", async ({page
   // React is hydrated; block only subsequent optional chunks before scrolling.
   await page.route("**/_next/static/chunks/**", route => route.abort());
   await page.locator("#recovery-story").scrollIntoViewIfNeeded();
-  await expect(page.getByRole("status")).toHaveText(messages.business.unavailable);
+  await expect(page.locator("#recovery-story").getByRole("status")).toHaveText(messages.business.unavailable);
   await page.locator("#recovery-story").getByRole("button", {name: /Customer orders$/}).click();
   await expect(page.locator(".story-detail p")).toHaveText(messages.business.serviceDetail);
   await expect(page.locator('#recovery-story a[href="https://lens.stormharbor.io"]')).toBeVisible();
